@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worldqo Ratings — Rate Anything. Honestly.</title>
+<meta name="description" content="Worldqo Ratings is a public opinion board where anyone can rate any product, brand or service worldwide — phones, food, airlines, hospitals, apps and more — with honest star ratings and real customer opinions.">
+<link rel="canonical" href="https://mytechiemuse.github.io/worldqo/">
+<meta property="og:title" content="Worldqo Ratings — Rate Anything. Honestly.">
+<meta property="og:description" content="Rate any product, brand or service worldwide. Honest star ratings and real opinions about the things you buy and use every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mytechiemuse.github.io/worldqo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171923'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23C9A227' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Worldqo Ratings",
+  "alternateName": "Worldqo",
+  "url": "https://mytechiemuse.github.io/worldqo/",
+  "description": "A public opinion board to rate any product, brand or service worldwide — honestly.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://mytechiemuse.github.io/worldqo/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-568221988675690" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF6EE; --surface:#FFFFFF; --surface2:#F4EEE0; --ink:#171923; --muted:#5D6172;
+  --gold:#B8912A; --gold-bright:#C9A227; --border:#E5DCC6; --chip:#F2EBD8; --chip-ink:#4A4433;
+  --star:#D9A41B; --danger:#B3382E; --ok:#2E7D4F; --shadow:0 6px 24px rgba(23,25,35,.08);
+  --held:#FFF4D6;
+}
+html[data-theme="dark"]{
+  --bg:#0F1119; --surface:#191C28; --surface2:#1F2334; --ink:#F2EDDF; --muted:#A3A8BC;
+  --gold:#C9A227; --gold-bright:#D9B83E; --border:#2C3044; --chip:#232739; --chip-ink:#D8D2BE;
+  --star:#D9A41B; --danger:#E07A6E; --ok:#6FCF97; --shadow:0 6px 24px rgba(0,0,0,.35);
+  --held:#33301C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Public Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+
+/* ---------- Top bar ---------- */
+.topbar{background:var(--ink);color:#F5EFDD}
+html[data-theme="dark"] .topbar{background:#08090F}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;letter-spacing:.02em}
+.topbar .clock{font-weight:700;font-variant-numeric:tabular-nums}
+.brandbar{max-width:1180px;margin:0 auto;padding:18px 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:46px;height:46px;border-radius:12px;background:#171923;color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-size:1.65rem;font-weight:800;box-shadow:var(--shadow);flex:none}
+html[data-theme="dark"] .logo-mark{background:#232739}
+.logo-name{font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;font-weight:800;line-height:1}
+.logo-name span{color:var(--gold)}
+.logo-tag{font-size:.78rem;color:var(--muted);margin-top:3px}
+.theme-btn{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.85rem;box-shadow:var(--shadow)}
+.hero{max-width:1180px;margin:0 auto;padding:10px 16px 4px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);margin:.35em 0 .15em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto;font-size:1rem;line-height:1.55}
+.hero-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 16px;box-shadow:var(--shadow);font-size:.85rem}
+.stat b{color:var(--gold);font-size:1rem}
+
+/* ---------- Controls ---------- */
+.controls{max-width:1180px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap}
+.search-wrap{flex:1 1 260px;display:flex;gap:10px}
+.search-wrap input[type="search"]{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:.95rem;box-shadow:var(--shadow);min-width:0}
+.controls select{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:.95rem;box-shadow:var(--shadow);max-width:100%}
+.catbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:12px 0 10px;margin-top:14px;border-bottom:1px solid var(--border)}
+.catbar-inner{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catbar-inner::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--border);background:var(--chip);color:var(--chip-ink);padding:8px 15px;border-radius:999px;font-size:.87rem;font-weight:600;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.chip:hover{border-color:var(--gold)}
+.chip.active{background:#171923;color:#F5EFDD;border-color:#171923}
+html[data-theme="dark"] .chip.active{background:var(--gold-bright);color:#171923;border-color:var(--gold-bright)}
+.subbar{max-width:1180px;margin:14px auto 0;padding:0 16px;display:none;gap:8px;flex-wrap:wrap}
+.subbar.show{display:flex}
+.subchip{border:1px dashed var(--gold);background:transparent;color:var(--gold);padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:600}
+.subchip.active{background:var(--gold);color:#fff}
+
+/* ---------- Grid & cards ---------- */
+main{max-width:1180px;margin:0 auto;padding:20px 16px 30px}
+.section-title{font-size:1.35rem;margin:6px 0 14px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s ease,border-color .18s ease;text-align:left;width:100%;color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card-top{display:flex;gap:12px;align-items:center}
+.monogram{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#23242f,#171923);color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.2rem;flex:none;border:1px solid rgba(201,162,39,.45)}
+html[data-theme="dark"] .monogram{background:linear-gradient(145deg,#2A2E42,#1B1E2B)}
+.card h3{margin:0;font-size:1.12rem;line-height:1.25}
+.card .sub{font-size:.76rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.card p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5;flex:1}
+.stars{color:var(--star);letter-spacing:2px;font-size:1rem;line-height:1}
+.stars .dim{color:var(--border)}
+.rate-line{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.rate-line .num{font-weight:800}
+.rate-line .cnt{color:var(--muted)}
+.place{font-size:.8rem;color:var(--muted)}
+.empty{background:var(--surface2);border:1px dashed var(--border);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;color:var(--ink);margin-bottom:6px}
+
+/* ---------- Detail ---------- */
+.detail{display:none}
+.detail.show{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.back-btn{background:none;border:none;color:var(--gold);font-weight:700;font-size:.95rem;padding:6px 0}
+.detail-head{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.detail-head .monogram{width:64px;height:64px;font-size:1.5rem;border-radius:16px}
+.detail-head h2{margin:0 0 4px;font-size:1.6rem}
+.detail-head .sub{font-size:.78rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.detail-head p{color:var(--muted);line-height:1.55;margin:8px 0 0;max-width:640px}
+.detail-score{margin-left:auto;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 18px;min-width:130px}
+.detail-score .big-num{font-family:'Playfair Display',Georgia,serif;font-size:2rem;font-weight:800}
+.opinions{margin-top:22px}
+.opinion{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.opinion h4{margin:0 0 4px;font-size:1rem;font-family:'Public Sans',sans-serif;font-weight:700}
+.opinion .meta{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.opinion p{margin:0;color:var(--ink);line-height:1.55;font-size:.93rem;opacity:.92}
+.report-btn{margin-top:10px;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.78rem}
+.report-btn.done{color:var(--ok);border-color:var(--ok);cursor:default}
+.held-box{background:var(--held);border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:12px;font-size:.9rem}
+
+/* ---------- Form ---------- */
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:22px}
+.form-card h3{margin:0 0 4px;font-size:1.3rem}
+.form-card .hint{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
+.field input[type="text"],.field textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:.95rem;font-family:inherit}
+.field textarea{resize:vertical;min-height:84px}
+.star-pick{display:flex;gap:6px}
+.star-pick button{background:none;border:none;font-size:1.7rem;line-height:1;color:var(--border);padding:2px;transition:transform .12s ease}
+.star-pick button.on{color:var(--star)}
+.star-pick button:hover{transform:scale(1.15)}
+.submit-btn{background:#171923;color:#F5EFDD;border:none;border-radius:12px;padding:13px 26px;font-weight:700;font-size:.98rem}
+html[data-theme="dark"] .submit-btn{background:var(--gold-bright);color:#171923}
+.form-msg{margin-top:12px;font-size:.9rem;font-weight:600;display:none}
+.form-msg.err{display:block;color:var(--danger)}
+.form-msg.ok{display:block;color:var(--ok)}
+.form-msg.held{display:block;color:var(--gold)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surface2)}
+.foot-inner{max-width:1180px;margin:0 auto;padding:28px 16px 36px}
+.foot-inner h3{margin:0 0 10px;font-size:1.15rem}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 26px;font-size:.9rem;color:var(--muted);line-height:1.5;margin:0;padding-left:18px}
+.disclaimer{margin-top:20px;font-size:.84rem;color:var(--muted);line-height:1.6;border-top:1px dashed var(--border);padding-top:16px}
+.foot-brand{margin-top:14px;font-size:.85rem;color:var(--muted)}
+.foot-brand b{color:var(--ink)}
+@media (max-width:560px){
+  .detail-score{margin-left:0}
+  .brandbar{padding-top:14px}
+  .logo-name{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div id="today-date">—</div>
+    <div class="clock" id="live-clock">—</div>
+  </div>
+</div>
+
+<div class="brandbar">
+  <a class="logo" href="#" id="logo-home">
+    <div class="logo-mark">W</div>
+    <div>
+      <div class="logo-name">World<span>qo</span> Ratings</div>
+      <div class="logo-tag">World + Quick Opinion — rate anything, honestly.</div>
+    </div>
+  </a>
+  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light mode">🌙 Dark</button>
+</div>
+
+<div class="hero" id="hero">
+  <h1>Rate Anything. <em>Honestly.</em></h1>
+  <p>Phones, food, airlines, hospitals, apps, jewellery — if people buy it or use it, it can be rated here. Read real opinions, share yours, help the next person choose well.</p>
+  <div class="hero-stats">
+    <div class="stat"><b id="stat-items">24</b> items listed</div>
+    <div class="stat"><b>16</b> categories</div>
+    <div class="stat"><b id="stat-opinions">0</b> opinions shared</div>
+  </div>
+</div>
+
+<div class="controls" id="controls">
+  <div class="search-wrap">
+    <input type="search" id="search" placeholder="Search anything — a phone, a brand, a restaurant…" aria-label="Search items">
+  </div>
+  <select id="country-filter" aria-label="Filter by country">
+    <option value="">🌍 All countries</option>
+  </select>
+</div>
+
+<div class="catbar">
+  <div class="catbar-inner" id="cat-row"></div>
+</div>
+<div class="subbar" id="sub-row"></div>
+
+<main>
+  <section id="board-view">
+    <h2 class="section-title" id="board-title">All items</h2>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty-state" style="display:none">
+      <div class="big">No items yet</div>
+      <div>Nothing is listed here yet. New items are added every day — check back soon, or browse another category.</div>
+    </div>
+  </section>
+
+  <section class="detail" id="detail-view">
+    <button class="back-btn" id="back-btn" type="button">← Back to all items</button>
+    <div class="detail-head" id="detail-head"></div>
+
+    <div class="form-card">
+      <h3>Share your opinion</h3>
+      <p class="hint">Used it? Bought it? Visited it? Tell people the truth about it — good or bad. Keep it honest and respectful.</p>
+      <form id="opinion-form" novalidate>
+        <div class="field">
+          <label for="f-name">Your display name</label>
+          <input type="text" id="f-name" maxlength="40" placeholder="e.g. Ahmed K." autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Your rating</label>
+          <div class="star-pick" id="star-pick" role="radiogroup" aria-label="Choose a star rating">
+            <button type="button" data-v="1" aria-label="1 star">★</button>
+            <button type="button" data-v="2" aria-label="2 stars">★</button>
+            <button type="button" data-v="3" aria-label="3 stars">★</button>
+            <button type="button" data-v="4" aria-label="4 stars">★</button>
+            <button type="button" data-v="5" aria-label="5 stars">★</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-headline">Headline</label>
+          <input type="text" id="f-headline" maxlength="90" placeholder="Sum it up in one line" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-details">Details</label>
+          <textarea id="f-details" maxlength="1200" placeholder="What was good? What was bad? Would you choose it again?"></textarea>
+        </div>
+        <button class="submit-btn" type="submit">Post my opinion</button>
+        <div class="form-msg" id="form-msg"></div>
+      </form>
+    </div>
+
+    <div class="opinions">
+      <h3 class="serif" style="font-size:1.3rem;margin:0 0 14px">Opinions</h3>
+      <div id="held-list"></div>
+      <div id="opinion-list"></div>
+      <div class="empty" id="no-opinions">
+        <div class="big">No opinions yet</div>
+        <div>Nobody has rated this yet. Be the first to share an honest opinion.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <h3>Board rules — simple and fair</h3>
+    <ul class="rules">
+      <li>Share only your own real experience — no fake ratings, good or bad.</li>
+      <li>Be honest, but keep it respectful. Abusive posts are refused.</li>
+      <li>Never post phone numbers, email addresses or anyone's private details — such posts are held for review and not published.</li>
+      <li>One honest opinion per experience helps everyone more than ten loud ones.</li>
+      <li>See something wrong? Use the Report button on any opinion and it will be checked.</li>
+    </ul>
+    <p class="disclaimer">Worldqo Ratings is a public opinion board. All ratings and opinions published here are the views of their individual authors, not of Worldqo, and Worldqo does not endorse or verify them. Ratings reflect personal experiences, which can differ from person to person. Brand logos and names belong to their respective owners; their use here identifies the subject of public reviews only and implies no affiliation or endorsement.</p>
+    <p class="foot-brand">© <span id="year"></span> <b>Worldqo Ratings</b> — World + Quick Opinion. Built for honest buyers, everywhere.</p>
+  </div>
+</footer>
+<script>
+"use strict";
+/* ================= Worldqo Ratings — static board ================= */
+var CATEGORIES = ["Movies","Mobiles & Electronics","Fashion Brands","Online Shopping","Food & Restaurants","Apps & Services","Cars & Bikes","Hotels, Airlines & Travel","Home Appliances","Hospitals & Healthcare","Insurance","Companies & MNCs","Banks & Finance","Education","Real Estate","Other"];
+var EXTRA_SUBCHIPS = {"Hotels, Airlines & Travel":["Flights","Hotels","Holiday Packages","Travel Booking Sites"]};
+var COUNTRIES = ["United Arab Emirates","India","Saudi Arabia","Qatar","Kuwait","Oman","Bahrain","Pakistan","Bangladesh","Sri Lanka","Philippines","Egypt","United Kingdom","United States","Canada","Australia","Singapore","Malaysia","South Africa","Nigeria","Kenya","Other"];
+
+var ITEMS = [
+{id:"xiaomi-17t",name:"Xiaomi 17T",cat:"Mobiles & Electronics",sub:"Phones",blurb:"A flagship-style smartphone — rate the phone itself: battery, camera, screen, value for money."},
+{id:"britannia-biscuits",name:"Britannia Biscuits",cat:"Food & Restaurants",sub:"Grocery & Snacks",blurb:"A much-loved biscuit range — taste, freshness and price, rated by the people who eat them."},
+{id:"kfc",name:"KFC",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"The fried-chicken chain — rate the food, the outlets, the delivery."},
+{id:"mcdonalds",name:"McDonald's",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"The burger chain — food, fries, outlets and service, rated by customers."},
+{id:"burberry",name:"Burberry",cat:"Fashion Brands",sub:"Luxury",blurb:"A British luxury fashion house — clothing, bags and accessories."},
+{id:"louis-vuitton",name:"Louis Vuitton",cat:"Fashion Brands",sub:"Luxury",blurb:"A French luxury fashion house — bags, clothing and accessories."},
+{id:"noon",name:"noon",cat:"Online Shopping",sub:"Marketplaces",blurb:"A Middle East online shopping platform — listings, delivery and service, rated by shoppers."},
+{id:"amazon",name:"Amazon",cat:"Online Shopping",sub:"Marketplaces",blurb:"The global online shopping platform — listings, delivery and service, rated by shoppers."},
+{id:"temu",name:"Temu",cat:"Online Shopping",sub:"Marketplaces",blurb:"A budget online shopping platform; is it useful? Tell everyone."},
+{id:"netflix",name:"Netflix",cat:"Apps & Services",sub:"Streaming",blurb:"The streaming service — rate the shows, the price, the app."},
+{id:"amazon-prime-video",name:"Amazon Prime Video",cat:"Apps & Services",sub:"Streaming",blurb:"A streaming service — the shows, the price and the app, rated by its viewers."},
+{id:"chicking",name:"Chicking",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"A fried-chicken chain with outlets across the UAE and beyond."},
+{id:"aster-hospital",name:"Aster Hospital",cat:"Hospitals & Healthcare",sub:"Hospitals",blurb:"Hospitals and clinics — care, billing and how patients are treated."},
+{id:"sukoon-insurance",name:"Sukoon Insurance",cat:"Insurance",sub:"Health Insurance",blurb:"Health, motor and life insurance in the UAE — claims and service, rated by customers."},
+{id:"tcs",name:"TCS",cat:"Companies & MNCs",sub:"IT & Technology",blurb:"A global IT services giant — rated as a service provider and as a workplace."},
+{id:"emirates",name:"Emirates",cat:"Hotels, Airlines & Travel",sub:"Flights",blurb:"A major international airline — flights, service, baggage and refunds, rated by passengers."},
+{id:"toyota-innova",name:"Toyota Innova",cat:"Cars & Bikes",sub:"Cars",blurb:"A family MPV — space, comfort, running costs and resale value, rated by owners."},
+{id:"rolex",name:"Rolex",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — craftsmanship, waiting lists and resale value, rated by owners."},
+{id:"omega",name:"Omega",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — movements, design and value, rated by owners."},
+{id:"seiko",name:"Seiko",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — from everyday quartz to Grand Seiko, rated by owners."},
+{id:"casio",name:"Casio",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — G-Shock toughness and everyday value, rated by owners."},
+{id:"tanishq",name:"Tanishq",cat:"Fashion Brands",sub:"Jewellery",blurb:"An Indian jewellery house — gold, diamonds, making charges and exchange value, rated by buyers."},
+{id:"joyalukkas",name:"Joyalukkas",cat:"Fashion Brands",sub:"Jewellery",blurb:"A jewellery house with stores across the Gulf and India — gold rates, designs and service, rated by buyers."},
+{id:"cartier",name:"Cartier",cat:"Fashion Brands",sub:"Jewellery",blurb:"A French luxury jewellery house — pieces, boutiques and after-sales care, rated by buyers."}
+];
+
+/* ---------- local storage (static launch: opinions live in this browser) ---------- */
+var LS_OP="worldqo-opinions-v1", LS_HELD="worldqo-held-v1", LS_REP="worldqo-reports-v1", LS_THEME="worldqo-theme";
+function lsGet(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var opinions = lsGet(LS_OP,{});      /* itemId -> [ {name,stars,headline,details,ts} ] */
+var heldPosts = lsGet(LS_HELD,{});   /* itemId -> [ held opinion ] */
+var reports = lsGet(LS_REP,{});      /* "itemId|ts" -> true */
+
+/* ---------- moderation (client-side rules) ---------- */
+var ABUSE = ["idiot","moron","stupid","dumb","bastard","bitch","fuck","shit","whore","scumbag","loser","retard","bloody fool","shut up","hate you","son of a"];
+function hasAbuse(text){
+  var t=" "+String(text).toLowerCase()+" ";
+  for(var i=0;i<ABUSE.length;i++){ if(t.indexOf(ABUSE[i])!==-1) return true; }
+  return false;
+}
+function hasContact(text){
+  var t=String(text);
+  if(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)) return true;   /* email */
+  var digits=t.replace(/[^\d]/g,"");
+  if(/(\+?\d[\d\s().-]{6,}\d)/.test(t) && digits.length>=7) return true;      /* phone-like */
+  return false;
+}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function monogram(name){
+  var words=String(name).replace(/[^A-Za-z0-9& ]/g," ").split(/\s+/).filter(function(w){return w.length>0;});
+  var out="";
+  for(var i=0;i<words.length && out.length<2;i++){ if(/[A-Za-z]/.test(words[i].charAt(0))) out+=words[i].charAt(0).toUpperCase(); }
+  return out||"W";
+}
+function itemOpinions(id){return opinions[id]||[];}
+function avgStars(id){
+  var list=itemOpinions(id); if(!list.length) return 0;
+  var s=0; for(var i=0;i<list.length;i++) s+=list[i].stars;
+  return s/list.length;
+}
+function starsHTML(avg){
+  var full=Math.round(avg), out="";
+  for(var i=1;i<=5;i++) out+='<span class="'+(i<=full?"":"dim")+'">★</span>';
+  return '<span class="stars">'+out+'</span>';
+}
+function totalOpinions(){var n=0;for(var k in opinions) n+=opinions[k].length;return n;}
+
+/* ---------- theme ---------- */
+var themeBtn=document.getElementById("theme-toggle");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  themeBtn.textContent = t==="dark" ? "☀️ Light" : "🌙 Dark";
+}
+applyTheme(lsGet(LS_THEME,"light")==="dark"?"dark":"light");
+themeBtn.addEventListener("click",function(){
+  var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  applyTheme(next); lsSet(LS_THEME,next);
+});
+
+/* ---------- live date + clock ---------- */
+function tickClock(){
+  var now=new Date();
+  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("today-date").textContent = days[now.getDay()]+", "+now.getDate()+" "+months[now.getMonth()]+" "+now.getFullYear();
+  var h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
+  var ap=h>=12?"PM":"AM"; h=h%12; if(h===0)h=12;
+  function p(n){return (n<10?"0":"")+n;}
+  document.getElementById("live-clock").textContent = p(h)+":"+p(m)+":"+p(s)+" "+ap;
+}
+tickClock(); setInterval(tickClock,1000);
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* ---------- state ---------- */
+var state={cat:"All",sub:"All",q:"",country:"",item:null};
+var grid=document.getElementById("grid"), emptyState=document.getElementById("empty-state"),
+    boardTitle=document.getElementById("board-title"), boardView=document.getElementById("board-view"),
+    detailView=document.getElementById("detail-view"), subRow=document.getElementById("sub-row");
+
+/* country filter options */
+var countrySel=document.getElementById("country-filter");
+COUNTRIES.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;countrySel.appendChild(o);});
+countrySel.addEventListener("change",function(){state.country=this.value;renderBoard();});
+document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();renderBoard();});
+
+/* ---------- category chips ---------- */
+var catRow=document.getElementById("cat-row");
+function renderCats(){
+  catRow.innerHTML="";
+  ["All"].concat(CATEGORIES).forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"+(state.cat===c?" active":""); b.textContent=c;
+    b.addEventListener("click",function(){state.cat=c;state.sub="All";renderCats();renderSubs();renderBoard();});
+    catRow.appendChild(b);
+  });
+}
+function subsFor(cat){
+  var seen={}, out=[];
+  ITEMS.forEach(function(it){ if(it.cat===cat && !seen[it.sub]){seen[it.sub]=1;out.push(it.sub);} });
+  (EXTRA_SUBCHIPS[cat]||[]).forEach(function(s){ if(!seen[s]){seen[s]=1;out.push(s);} });
+  return out;
+}
+function renderSubs(){
+  subRow.innerHTML="";
+  if(state.cat==="All"){ subRow.className="subbar"; return; }
+  var subs=subsFor(state.cat);
+  if(!subs.length){ subRow.className="subbar"; return; }
+  subRow.className="subbar show";
+  ["All"].concat(subs).forEach(function(s){
+    var b=document.createElement("button");
+    b.type="button"; b.className="subchip"+(state.sub===s?" active":""); b.textContent=s==="All"?"All in "+state.cat:s;
+    b.addEventListener("click",function(){state.sub=s;renderSubs();renderBoard();});
+    subRow.appendChild(b);
+  });
+}
+
+/* ---------- board ---------- */
+function itemMatches(it){
+  if(state.cat!=="All" && it.cat!==state.cat) return false;
+  if(state.sub!=="All" && it.sub!==state.sub) return false;
+  if(state.country && it.country && it.country!==state.country) return false;
+  if(state.q){
+    var hay=(it.name+" "+it.cat+" "+it.sub+" "+it.blurb).toLowerCase();
+    if(hay.indexOf(state.q)===-1) return false;
+  }
+  return true;
+}
+function renderBoard(){
+  document.getElementById("stat-opinions").textContent=totalOpinions();
+  document.getElementById("stat-items").textContent=ITEMS.length;
+  var list=ITEMS.filter(itemMatches);
+  boardTitle.textContent = state.cat==="All" ? (state.q?"Search results":"All items") : state.cat;
+  grid.innerHTML="";
+  list.forEach(function(it){
+    var n=itemOpinions(it.id).length, avg=avgStars(it.id);
+    var card=document.createElement("button");
+    card.type="button"; card.className="card";
+    card.innerHTML=
+      '<div class="card-top"><div class="monogram">'+esc(monogram(it.name))+'</div>'+
+      '<div><h3>'+esc(it.name)+'</h3><div class="sub">'+esc(it.sub)+'</div></div></div>'+
+      '<p>'+esc(it.blurb)+'</p>'+
+      (it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+
+      '<div class="rate-line">'+starsHTML(avg)+
+      (n? '<span class="num">'+avg.toFixed(1)+'</span><span class="cnt">'+n+' rating'+(n===1?"":"s")+'</span>'
+         : '<span class="cnt">No ratings yet — be the first</span>')+'</div>';
+    card.addEventListener("click",function(){openItem(it.id);});
+    grid.appendChild(card);
+  });
+  emptyState.style.display=list.length?"none":"block";
+  grid.style.display=list.length?"grid":"none";
+}
+
+/* ---------- detail view ---------- */
+var currentItem=null, pickedStars=0;
+var starPick=document.getElementById("star-pick");
+starPick.querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){
+    pickedStars=parseInt(b.getAttribute("data-v"),10);
+    starPick.querySelectorAll("button").forEach(function(x){
+      x.classList.toggle("on",parseInt(x.getAttribute("data-v"),10)<=pickedStars);
+    });
+  });
+});
+function openItem(id){
+  var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
+  if(!it) return;
+  currentItem=it; state.item=id;
+  boardView.style.display="none";
+  document.getElementById("hero").style.display="none";
+  document.getElementById("controls").style.display="none";
+  subRow.className="subbar";
+  detailView.classList.add("show");
+  var n=itemOpinions(id).length, avg=avgStars(id);
+  document.getElementById("detail-head").innerHTML=
+    '<div class="monogram">'+esc(monogram(it.name))+'</div>'+
+    '<div style="flex:1;min-width:220px"><div class="sub">'+esc(it.cat)+' · '+esc(it.sub)+'</div>'+
+    '<h2>'+esc(it.name)+'</h2>'+(it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+
+    '<p>'+esc(it.blurb)+'</p></div>'+
+    '<div class="detail-score"><div class="big-num">'+(n?avg.toFixed(1):"—")+'</div>'+starsHTML(avg)+
+    '<div style="font-size:.82rem;color:var(--muted);margin-top:4px">'+(n? n+' rating'+(n===1?"":"s") : "No ratings yet")+'</div></div>';
+  renderOpinions();
+  window.scrollTo({top:0});
+}
+function closeItem(){
+  currentItem=null; state.item=null;
+  detailView.classList.remove("show");
+  boardView.style.display="";
+  document.getElementById("hero").style.display="";
+  document.getElementById("controls").style.display="";
+  renderSubs(); renderBoard();
+}
+document.getElementById("back-btn").addEventListener("click",closeItem);
+document.getElementById("logo-home").addEventListener("click",function(e){e.preventDefault();if(currentItem)closeItem();window.scrollTo({top:0});});
+
+function renderOpinions(){
+  var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list");
+  list.innerHTML=""; heldBox.innerHTML="";
+  var ops=itemOpinions(currentItem.id).slice().sort(function(a,b){return b.ts-a.ts;});
+  document.getElementById("no-opinions").style.display=ops.length?"none":"block";
+  ops.forEach(function(op){
+    var key=currentItem.id+"|"+op.ts, reported=!!reports[key];
+    var d=document.createElement("div"); d.className="opinion";
+    d.innerHTML='<div class="meta">'+starsHTML(op.stars)+'</div>'+
+      '<h4>'+esc(op.headline)+'</h4>'+
+      '<div class="meta">by '+esc(op.name)+' · '+new Date(op.ts).toLocaleDateString()+'</div>'+
+      (op.details?'<p>'+esc(op.details)+'</p>':'')+
+      '<button type="button" class="report-btn'+(reported?" done":"")+'">'+(reported?"✓ Reported":"⚑ Report")+'</button>';
+    var btn=d.querySelector(".report-btn");
+    if(!reported){
+      btn.addEventListener("click",function(){
+        reports[key]=true; lsSet(LS_REP,reports);
+        btn.textContent="✓ Reported"; btn.classList.add("done");
+      });
+    }
+    list.appendChild(d);
+  });
+  (heldPosts[currentItem.id]||[]).forEach(function(op){
+    var d=document.createElement("div"); d.className="held-box";
+    d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion (“"+esc(op.headline)+"”) appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. Please post again without them.";
+    heldBox.appendChild(d);
+  });
+}
+
+/* ---------- opinion form + moderation ---------- */
+var form=document.getElementById("opinion-form"), formMsg=document.getElementById("form-msg");
+function showMsg(kind,text){ formMsg.className="form-msg "+kind; formMsg.textContent=text; }
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!currentItem) return;
+  var name=document.getElementById("f-name").value.trim(),
+      headline=document.getElementById("f-headline").value.trim(),
+      details=document.getElementById("f-details").value.trim();
+  if(!name){ showMsg("err","Please add your display name."); return; }
+  if(!pickedStars){ showMsg("err","Please tap the stars to choose your rating."); return; }
+  if(!headline){ showMsg("err","Please add a one-line headline."); return; }
+  var allText=name+" "+headline+" "+details;
+  if(hasAbuse(allText)){
+    showMsg("err","Your opinion wasn't posted — please keep the language respectful. Honest is welcome; abusive is not.");
+    return;
+  }
+  var op={name:name,stars:pickedStars,headline:headline,details:details,ts:Date.now()};
+  if(hasContact(allText)){
+    if(!heldPosts[currentItem.id]) heldPosts[currentItem.id]=[];
+    heldPosts[currentItem.id].push(op); lsSet(LS_HELD,heldPosts);
+    showMsg("held","⏳ Held for review: your post seems to contain a phone number or email, so it has not been published. Please remove the contact details and post again.");
+    renderOpinions(); return;
+  }
+  if(!opinions[currentItem.id]) opinions[currentItem.id]=[];
+  opinions[currentItem.id].push(op); lsSet(LS_OP,opinions);
+  showMsg("ok","✓ Thank you — your opinion is live below.");
+  form.reset(); pickedStars=0;
+  starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+  openItem(currentItem.id);
+  showMsg("ok","✓ Thank you — your opinion is live below.");
+});
+
+/* ---------- init ---------- */
+renderCats(); renderSubs(); renderBoard();
+</script>
+</body>
+</html>
