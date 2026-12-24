@@ -142,6 +142,18 @@ html[data-theme="dark"] .monogram{background:linear-gradient(145deg,#2A2E42,#1B1
 .opinion p{margin:0;color:var(--ink);line-height:1.55;font-size:.93rem;opacity:.92}
 .report-btn{margin-top:10px;background:none;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:.78rem}
 .report-btn.done{color:var(--ok);border-color:var(--ok);cursor:default}
+.own-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.own-btn{margin-top:10px;background:none;border:1px solid var(--gold);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:.78rem;cursor:pointer}
+.own-btn.danger{border-color:var(--danger);color:var(--danger)}
+.edited-mark{font-style:italic}
+.edit-box{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px}
+.edit-box .star-pick button{font-size:1.9rem;min-width:42px;min-height:42px;padding:4px}
+.edit-box input[type="text"],.edit-box textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit;margin-bottom:10px}
+.edit-box textarea{resize:vertical;min-height:90px}
+.edit-msg{font-size:.88rem;font-weight:600;display:none;margin-top:8px}
+.edit-msg.err{display:block;color:var(--danger)}
+.edit-msg.ok{display:block;color:var(--ok)}
+.edit-msg.held{display:block;color:var(--gold)}
 .held-box{background:var(--held);border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:12px;font-size:.9rem}
 
 /* ---------- Form ---------- */
@@ -574,6 +586,11 @@ function closeItem(){
 document.getElementById("back-btn").addEventListener("click",closeItem);
 document.getElementById("logo-home").addEventListener("click",function(e){e.preventDefault();if(currentItem)closeItem();window.scrollTo({top:0});});
 
+function isLocalOp(op){
+  var arr=opinions[currentItem.id]||[];
+  for(var i=0;i<arr.length;i++){ if(arr[i]===op) return true; }
+  return false;
+}
 function renderOpinions(){
   var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list");
   list.innerHTML=""; heldBox.innerHTML="";
@@ -581,12 +598,16 @@ function renderOpinions(){
   document.getElementById("no-opinions").style.display=ops.length?"none":"block";
   ops.forEach(function(op){
     var key=op.remoteId ? currentItem.id+"|r"+op.remoteId : currentItem.id+"|"+op.ts, reported=!!reports[key];
+    var mine=isLocalOp(op);
     var d=document.createElement("div"); d.className="opinion";
     d.innerHTML='<div class="meta">'+starsHTML(op.stars)+'</div>'+
       '<h4>'+esc(op.headline)+'</h4>'+
-      '<div class="meta">by '+esc(op.name)+' · '+new Date(op.ts).toLocaleDateString()+'</div>'+
+      '<div class="meta">by '+esc(op.name)+' · '+new Date(op.ts).toLocaleDateString()+(op.edited?' · <span class="edited-mark">edited</span>':'')+'</div>'+
       (op.details?'<p>'+esc(op.details)+'</p>':'')+
-      '<button type="button" class="report-btn'+(reported?" done":"")+'">'+(reported?"✓ Reported":"⚑ Report")+'</button>';
+      '<div class="own-actions">'+
+      '<button type="button" class="report-btn'+(reported?" done":"")+'">'+(reported?"✓ Reported":"⚑ Report")+'</button>'+
+      (mine?'<button type="button" class="own-btn edit-btn">✎ Edit</button><button type="button" class="own-btn danger del-btn">🗑 Delete</button>':'')+
+      '</div>';
     var btn=d.querySelector(".report-btn");
     if(!reported){
       btn.addEventListener("click",function(){
@@ -597,12 +618,85 @@ function renderOpinions(){
         }
       });
     }
+    if(mine){
+      d.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"local"); });
+      d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"local"); });
+    }
     list.appendChild(d);
   });
   (heldPosts[currentItem.id]||[]).forEach(function(op){
     var d=document.createElement("div"); d.className="held-box";
-    d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion (“"+esc(op.headline)+"”) appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. Please post again without them.";
+    d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion (“"+esc(op.headline)+"”) appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
+      '<div class="own-actions"><button type="button" class="own-btn edit-btn">✎ Edit</button><button type="button" class="own-btn danger del-btn">🗑 Delete</button></div>';
+    d.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"held"); });
+    d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"held"); });
     heldBox.appendChild(d);
+  });
+}
+
+/* ---------- edit / delete your own opinions (posts saved in this browser) ---------- */
+function removeFrom(arr,op){
+  for(var i=0;i<arr.length;i++){ if(arr[i]===op){ arr.splice(i,1); return true; } }
+  return false;
+}
+function deleteOpinion(op,source){
+  if(!confirm("Delete your opinion? This cannot be undone.")) return;
+  var id=currentItem.id;
+  if(source==="held"){ removeFrom(heldPosts[id]||[],op); lsSet(LS_HELD,heldPosts); }
+  else { removeFrom(opinions[id]||[],op); lsSet(LS_OP,opinions); }
+  renderDetailHead(currentItem); renderOpinions();
+  showMsg("ok","✓ Your opinion was deleted.");
+}
+function openEditor(card,op,source){
+  if(card.querySelector(".edit-box")) return;
+  var box=document.createElement("div"); box.className="edit-box";
+  box.innerHTML=
+    '<div class="field"><label>Your display name</label><input type="text" class="e-name" maxlength="40" value="'+esc(op.name)+'"></div>'+
+    '<div class="field"><label>Your rating</label><div class="star-pick e-stars" role="radiogroup" aria-label="Edit your star rating">'+
+    [1,2,3,4,5].map(function(v){return '<button type="button" data-v="'+v+'" aria-label="'+v+(v===1?" star":" stars")+'">★</button>';}).join("")+
+    '</div></div>'+
+    '<div class="field"><label>Headline</label><input type="text" class="e-headline" maxlength="90" value="'+esc(op.headline)+'"></div>'+
+    '<div class="field"><label>Details</label><textarea class="e-details" maxlength="1200">'+esc(op.details||"")+'</textarea></div>'+
+    '<div class="own-actions"><button type="button" class="own-btn save-btn">Save changes</button><button type="button" class="own-btn cancel-btn">Cancel</button></div>'+
+    '<div class="edit-msg"></div>';
+  card.appendChild(box);
+  var editStars=op.stars;
+  var starBtns=box.querySelectorAll(".e-stars button");
+  function paintStars(){ starBtns.forEach(function(x){ x.classList.toggle("on",parseInt(x.getAttribute("data-v"),10)<=editStars); }); }
+  starBtns.forEach(function(b){ b.addEventListener("click",function(){ editStars=parseInt(b.getAttribute("data-v"),10); paintStars(); }); });
+  paintStars();
+  var msg=box.querySelector(".edit-msg");
+  function eMsg(kind,text){ msg.className="edit-msg "+kind; msg.textContent=text; }
+  box.querySelector(".cancel-btn").addEventListener("click",function(){ renderOpinions(); });
+  box.querySelector(".save-btn").addEventListener("click",function(){
+    var name=box.querySelector(".e-name").value.trim(),
+        headline=box.querySelector(".e-headline").value.trim(),
+        details=box.querySelector(".e-details").value.trim();
+    if(!name){ eMsg("err","Please add your display name."); return; }
+    if(!editStars){ eMsg("err","Please tap the stars to choose your rating."); return; }
+    if(!headline){ eMsg("err","Please add a one-line headline."); return; }
+    var allText=name+" "+headline+" "+details;
+    if(hasAbuse(allText)){ eMsg("err","That wording can't be saved — please keep the language respectful. Honest is welcome; abusive is not."); return; }
+    var id=currentItem.id;
+    op.name=name; op.stars=editStars; op.headline=headline; op.details=details;
+    op.edited=true; op.editedTs=Date.now();
+    if(hasContact(allText)){
+      removeFrom(opinions[id]||[],op);
+      if(source!=="held"){ if(!heldPosts[id]) heldPosts[id]=[]; heldPosts[id].push(op); }
+      lsSet(LS_OP,opinions); lsSet(LS_HELD,heldPosts);
+      renderDetailHead(currentItem); renderOpinions();
+      showMsg("held","⏳ Held for review: your edited post seems to contain a phone number or email, so it has not been published. Edit it again to remove the contact details.");
+      return;
+    }
+    if(source==="held"){
+      removeFrom(heldPosts[id]||[],op);
+      if(!opinions[id]) opinions[id]=[];
+      opinions[id].push(op);
+      lsSet(LS_HELD,heldPosts);
+    }
+    lsSet(LS_OP,opinions);
+    renderDetailHead(currentItem); renderOpinions();
+    showMsg("ok","✓ Your opinion was updated.");
   });
 }
 
