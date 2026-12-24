@@ -89,6 +89,10 @@ html[data-theme="dark"] .logo-mark{background:#232739}
 .catbar{position:sticky;top:0;z-index:40;background:var(--bg);padding:12px 0 10px;margin-top:14px;border-bottom:1px solid var(--border)}
 .catbar-inner{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .catbar-inner::-webkit-scrollbar{display:none}
+.catwrap{position:relative;max-width:1180px;margin:0 auto}
+.sarrow{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);color:var(--gold);font-size:18px;font-weight:800;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:45;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sarrow.show{display:flex}
+.sarrow.l{left:4px}.sarrow.r{right:4px}
 .chip{flex:none;border:1px solid var(--border);background:var(--chip);color:var(--chip-ink);padding:8px 15px;border-radius:999px;font-size:.87rem;font-weight:600;white-space:nowrap;transition:background .18s ease,color .18s ease}
 .chip:hover{border-color:var(--gold)}
 .chip.active{background:#171923;color:#F5EFDD;border-color:#171923}
@@ -213,7 +217,7 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
 </div>
 
 <div class="catbar">
-  <div class="catbar-inner" id="cat-row"></div>
+  <div class="catwrap"><div class="catbar-inner" id="cat-row"></div><button class="sarrow l" id="catL" type="button" aria-label="Scroll categories left">&#8249;</button><button class="sarrow r" id="catR" type="button" aria-label="Scroll categories right">&#8250;</button></div>
 </div>
 <div class="subbar" id="sub-row"></div>
 
@@ -595,6 +599,10 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+
+<script>
+(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);l.addEventListener('click',function(){row.scrollBy({left:-row.clientWidth*0.7,behavior:'smooth'});});r.addEventListener('click',function(){row.scrollBy({left:row.clientWidth*0.7,behavior:'smooth'});});u();setTimeout(u,400);setTimeout(u,1200);setTimeout(u,2500);}wire(document.getElementById('cat-row'),document.getElementById('catL'),document.getElementById('catR'));})();
 </script>
 </body>
 </html>
