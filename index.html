@@ -226,8 +226,9 @@ html[data-theme="dark"] .monogram{background:linear-gradient(145deg,#2A2E42,#1B1
 .field label{display:block;font-weight:700;font-size:.98rem;margin-bottom:7px}
 .field input[type="text"],.field textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:1.05rem;font-family:inherit}
 .field textarea{resize:vertical;min-height:132px}
-.star-pick{display:flex;gap:10px;flex-wrap:wrap}
-.star-pick button{background:none;border:none;font-size:2.7rem;line-height:1;color:var(--border);padding:8px;min-width:54px;min-height:54px;transition:transform .12s ease}
+.star-pick{display:flex;gap:6px;flex-wrap:nowrap;max-width:100%}
+.star-pick button{background:none;border:none;box-sizing:border-box;font-size:2.4rem;line-height:1;color:var(--border);padding:6px;min-width:48px;min-height:48px;flex:0 0 auto;transition:transform .12s ease}
+@media (max-width:380px){.star-pick{gap:4px}.star-pick button{font-size:2.05rem;min-width:44px;min-height:44px;padding:4px}}
 .star-pick button.on{color:var(--star)}
 .star-pick button:hover{transform:scale(1.15)}
 .submit-btn{background:#171923;color:#F5EFDD;border:none;border-radius:14px;padding:16px 36px;font-weight:700;font-size:1.08rem;cursor:pointer}
