@@ -175,6 +175,17 @@ html[data-theme="dark"] .submit-btn{background:var(--gold-bright);color:#171923}
 .form-msg.ok{display:block;color:var(--ok)}
 .form-msg.held{display:block;color:var(--gold)} .next-bar{margin-top:22px;background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)} .next-bar .nb-title{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;font-weight:800;margin-bottom:4px} .next-bar .nb-sub{color:var(--muted);margin-bottom:14px;font-size:.95rem} .nb-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center} .nb-back{background:none;border:1px solid var(--border);color:var(--ink);border-radius:14px;padding:15px 24px;font-weight:700;font-size:1rem;cursor:pointer}
 
+/* ---------- House ad (Gearqo only — owner rule) ---------- */
+.house-ad{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,#0b1530,#14161c);border:1px solid #cfa14f;box-shadow:var(--shadow);text-decoration:none}
+.house-ad .ad-tag{position:absolute;top:10px;right:14px;font-size:.62rem;font-weight:700;letter-spacing:.18em;color:#e9c883;border:1px solid rgba(233,200,131,.55);border-radius:6px;padding:2px 7px}
+.house-ad .ha-ic{flex:none;width:58px;height:58px;border-radius:15px;background:rgba(233,200,131,.12);border:1px solid rgba(233,200,131,.4);display:flex;align-items:center;justify-content:center}
+.house-ad .ha-ic svg{width:32px;height:32px}
+.house-ad .ha-txt{flex:1;min-width:210px}
+.house-ad .ha-name{display:block;font-size:1.32rem;font-weight:800;color:#e9c883;letter-spacing:.01em}
+.house-ad .ha-line{display:block;margin-top:3px;color:#d7dee9;font-size:.94rem;line-height:1.5}
+.house-ad .ha-cta{flex:none;background:linear-gradient(180deg,#f7e7bb,#cfa14f);color:#171106;font-weight:800;font-size:.98rem;border-radius:12px;padding:13px 22px}
+@media (max-width:560px){.house-ad{padding:18px}.house-ad .ha-cta{width:100%;text-align:center}}
+
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surface2)}
 .foot-inner{max-width:1180px;margin:0 auto;padding:28px 16px 36px}
@@ -241,6 +252,15 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
       <div class="big">No items yet</div>
       <div>Nothing is listed here yet. New items are added every day — check back soon, or browse another category.</div>
     </div>
+    <a class="house-ad" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 100+ free tools for every profession">
+      <span class="ad-tag">AD</span>
+      <span class="ha-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e9c883" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
+      <span class="ha-txt">
+        <span class="ha-name">Gearqo</span>
+        <span class="ha-line">100+ free tools for every profession — calculators, converters, image, PDF &amp; office tools. Runs right in your browser: no sign-up, nothing uploaded.</span>
+      </span>
+      <span class="ha-cta">Try it free →</span>
+    </a>
   </section>
 
   <section class="detail" id="detail-view">
