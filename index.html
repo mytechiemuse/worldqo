@@ -146,22 +146,22 @@ html[data-theme="dark"] .monogram{background:linear-gradient(145deg,#2A2E42,#1B1
 
 /* ---------- Form ---------- */
 .form-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-top:22px}
-.form-card h3{margin:0 0 4px;font-size:1.3rem}
+.form-card h3{margin:0 0 4px;font-size:1.45rem}
 .form-card .hint{color:var(--muted);font-size:.88rem;margin:0 0 14px}
 .field{margin-bottom:14px}
-.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
-.field input[type="text"],.field textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:.95rem;font-family:inherit}
-.field textarea{resize:vertical;min-height:84px}
-.star-pick{display:flex;gap:6px}
-.star-pick button{background:none;border:none;font-size:1.7rem;line-height:1;color:var(--border);padding:2px;transition:transform .12s ease}
+.field label{display:block;font-weight:700;font-size:.98rem;margin-bottom:7px}
+.field input[type="text"],.field textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:1.05rem;font-family:inherit}
+.field textarea{resize:vertical;min-height:132px}
+.star-pick{display:flex;gap:10px;flex-wrap:wrap}
+.star-pick button{background:none;border:none;font-size:2.7rem;line-height:1;color:var(--border);padding:8px;min-width:54px;min-height:54px;transition:transform .12s ease}
 .star-pick button.on{color:var(--star)}
 .star-pick button:hover{transform:scale(1.15)}
-.submit-btn{background:#171923;color:#F5EFDD;border:none;border-radius:12px;padding:13px 26px;font-weight:700;font-size:.98rem}
+.submit-btn{background:#171923;color:#F5EFDD;border:none;border-radius:14px;padding:16px 36px;font-weight:700;font-size:1.08rem;cursor:pointer}
 html[data-theme="dark"] .submit-btn{background:var(--gold-bright);color:#171923}
 .form-msg{margin-top:12px;font-size:.9rem;font-weight:600;display:none}
 .form-msg.err{display:block;color:var(--danger)}
 .form-msg.ok{display:block;color:var(--ok)}
-.form-msg.held{display:block;color:var(--gold)}
+.form-msg.held{display:block;color:var(--gold)} .next-bar{margin-top:22px;background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)} .next-bar .nb-title{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;font-weight:800;margin-bottom:4px} .next-bar .nb-sub{color:var(--muted);margin-bottom:14px;font-size:.95rem} .nb-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center} .nb-back{background:none;border:1px solid var(--border);color:var(--ink);border-radius:14px;padding:15px 24px;font-weight:700;font-size:1rem;cursor:pointer}
 
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surface2)}
@@ -264,6 +264,15 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
         <button class="submit-btn" type="submit">Post my opinion</button>
         <div class="form-msg" id="form-msg"></div>
       </form>
+    </div>
+
+    <div class="next-bar" id="next-bar" hidden>
+      <div class="nb-title">⭐ Rate another item</div>
+      <div class="nb-sub" id="next-sub"></div>
+      <div class="nb-row">
+        <button type="button" class="submit-btn" id="next-btn"></button>
+        <button type="button" class="nb-back" id="next-back">All items</button>
+      </div>
     </div>
 
     <div class="opinions">
@@ -548,6 +557,7 @@ function openItem(id){
   detailView.classList.add("show");
   renderDetailHead(it);
   renderOpinions();
+  document.getElementById("next-bar").hidden=true;
   loadRemoteOpinions(it,function(ok){
     if(ok && currentItem && currentItem.id===it.id){ renderDetailHead(it); renderOpinions(); }
   });
@@ -599,6 +609,11 @@ function renderOpinions(){
 /* ---------- opinion form + moderation ---------- */
 var form=document.getElementById("opinion-form"), formMsg=document.getElementById("form-msg");
 function showMsg(kind,text){ formMsg.className="form-msg "+kind; formMsg.textContent=text; }
+ var nextTargetId=null;
+ function nextItemAfter(it){ var i=ITEMS.indexOf(it); return ITEMS[(i+1)%ITEMS.length]; }
+ function showNextBar(){ var bar=document.getElementById("next-bar"); if(!bar||!currentItem) return; var nx=nextItemAfter(currentItem); nextTargetId=nx.id; document.getElementById("next-sub").textContent="Next up: "+nx.name+" \u2014 tap below to rate it now, no need to go back."; document.getElementById("next-btn").textContent="Rate "+nx.name+" \u2192"; bar.hidden=false; }
+ document.getElementById("next-btn").addEventListener("click",function(){ if(nextTargetId) openItem(nextTargetId); });
+ document.getElementById("next-back").addEventListener("click",function(){ closeItem(); });
 form.addEventListener("submit",function(e){
   e.preventDefault();
   if(!currentItem) return;
@@ -627,7 +642,7 @@ form.addEventListener("submit",function(e){
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
     if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
-    showMsg("ok","✓ Thank you — your opinion is live below.");
+    showMsg("ok","✓ Thank you — your opinion is live below."); showNextBar();
   }
   function finishRemotePost(newId){
     op.remoteId=newId; op.remote=true;
@@ -636,7 +651,7 @@ form.addEventListener("submit",function(e){
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
     if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
-    showMsg("ok","✓ Thank you — your opinion is live below for everyone.");
+    showMsg("ok","✓ Thank you — your opinion is live below for everyone."); showNextBar();
   }
   if(typeof fetch!=="function"){ finishLocalPost(); return; }
   showMsg("ok","Posting…");
