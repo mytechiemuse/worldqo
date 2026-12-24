@@ -211,14 +211,12 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
   <div class="search-wrap">
     <input type="search" id="search" placeholder="Search anything — a phone, a brand, a restaurant…" aria-label="Search items">
   </div>
-  <select id="country-filter" aria-label="Filter by country">
-    <option value="">🌍 All countries</option>
-  </select>
 </div>
 
 <div class="catbar">
   <div class="catwrap"><span class="catslot"><button class="sarrow l" id="catL" type="button" aria-label="Scroll categories left">&#8249;</button></span><div class="catbar-inner" id="cat-row"></div><span class="catslot"><button class="sarrow r" id="catR" type="button" aria-label="Scroll categories right">&#8250;</button></span></div>
 </div>
+<div class="catbar" id="country-bar"><div class="catwrap"><span class="catslot"><button class="sarrow l" id="ctryL" type="button" aria-label="Scroll countries left">&#8249;</button></span><div class="catbar-inner" id="ctry-row"></div><span class="catslot"><button class="sarrow r" id="ctryR" type="button" aria-label="Scroll countries right">&#8250;</button></span></div></div>
 <div class="subbar" id="sub-row"></div>
 
 <main>
@@ -306,44 +304,44 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
 /* ================= Worldqo Ratings — static board ================= */
 var CATEGORIES = ["Movies","Mobiles & Electronics","Fashion Brands","Online Shopping","Food & Restaurants","Apps & Services","Cars & Bikes","Hotels, Airlines & Travel","Home Appliances","Hospitals & Healthcare","Insurance","Companies & MNCs","Banks & Finance","Education","Real Estate","Other"];
 var EXTRA_SUBCHIPS = {"Hotels, Airlines & Travel":["Flights","Hotels","Holiday Packages","Travel Booking Sites"]};
-var COUNTRIES = ["United Arab Emirates","India","Saudi Arabia","Qatar","Kuwait","Oman","Bahrain","Pakistan","Bangladesh","Sri Lanka","Philippines","Egypt","United Kingdom","United States","Canada","Australia","Singapore","Malaysia","South Africa","Nigeria","Kenya","Other"];
+var COUNTRIES = ["Worldwide","UAE","India","USA","UK","Saudi Arabia","Qatar","Kuwait","Oman","Singapore","Malaysia","Sri Lanka","Pakistan","Bangladesh","Canada","Australia"];
 
 var ITEMS = [
-{id:"xiaomi-17t",name:"Xiaomi 17T",cat:"Mobiles & Electronics",sub:"Phones",blurb:"A flagship-style smartphone — rate the phone itself: battery, camera, screen, value for money."},
-{id:"britannia-biscuits",name:"Britannia",cat:"Food & Restaurants",sub:"Grocery & Snacks",blurb:"A much-loved range of biscuits — taste, freshness and price, rated by the people who eat them."},
-{id:"kfc",name:"KFC",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"The fried-chicken chain — rate the food, the outlets, the delivery."},
-{id:"mcdonalds",name:"McDonald's",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"The burger chain — food, fries, outlets and service, rated by customers."},
-{id:"burberry",name:"Burberry",cat:"Fashion Brands",sub:"Luxury",blurb:"A British luxury fashion house — clothing, bags and accessories."},
-{id:"louis-vuitton",name:"Louis Vuitton",cat:"Fashion Brands",sub:"Luxury",blurb:"A French luxury fashion house — bags, clothing and accessories."},
-{id:"noon",name:"noon",cat:"Online Shopping",sub:"Marketplaces",blurb:"A Middle East online shopping platform — listings, delivery and service, rated by shoppers."},
-{id:"amazon",name:"Amazon",cat:"Online Shopping",sub:"Marketplaces",blurb:"The global online shopping platform — listings, delivery and service, rated by shoppers."},
-{id:"temu",name:"Temu",cat:"Online Shopping",sub:"Marketplaces",blurb:"A budget online shopping platform; is it useful? Tell everyone."},
-{id:"netflix",name:"Netflix",cat:"Apps & Services",sub:"Streaming",blurb:"The streaming service — rate the shows, the price, the app."},
-{id:"amazon-prime-video",name:"Prime Video",cat:"Apps & Services",sub:"Streaming",blurb:"A streaming service — the shows, the price and the app, rated by its viewers."},
-{id:"chicking",name:"Chicking",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"A fried-chicken chain with outlets across the UAE and beyond."},
-{id:"aster-hospital",name:"Aster Hospitals",cat:"Hospitals & Healthcare",sub:"Hospitals",blurb:"Hospitals and clinics — care, billing and how patients are treated."},
-{id:"sukoon-insurance",name:"Sukoon Insurance",cat:"Insurance",sub:"Health Insurance",blurb:"Health, motor and life insurance in the UAE — claims and service, rated by customers."},
-{id:"tcs",name:"TCS",cat:"Companies & MNCs",sub:"IT & Technology",blurb:"A global IT services giant — rated as a service provider and as a workplace."},
-{id:"emirates",name:"Emirates",cat:"Hotels, Airlines & Travel",sub:"Flights",blurb:"A major international airline — flights, service, baggage and refunds, rated by passengers."},
-{id:"toyota-innova",name:"Toyota Innova",cat:"Cars & Bikes",sub:"Cars",blurb:"A family MPV — space, comfort, running costs and resale value, rated by owners."},
-{id:"rolex",name:"Rolex",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — craftsmanship, waiting lists and resale value, rated by owners."},
-{id:"omega",name:"Omega",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — movements, design and value, rated by owners."},
-{id:"seiko",name:"Seiko",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — from everyday quartz to Grand Seiko, rated by owners."},
-{id:"casio",name:"Casio",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — G-Shock toughness and everyday value, rated by owners."},
-{id:"tanishq",name:"Tanishq",cat:"Fashion Brands",sub:"Jewellery",blurb:"An Indian jewellery house — gold, diamonds, making charges and exchange value, rated by buyers."},
-{id:"joyalukkas",name:"Joyalukkas",cat:"Fashion Brands",sub:"Jewellery",blurb:"A jewellery house with stores across the Gulf and India — gold rates, designs and service, rated by buyers."},
-{id:"cartier",name:"Cartier",cat:"Fashion Brands",sub:"Jewellery",blurb:"A French luxury jewellery house — pieces, boutiques and after-sales care, rated by buyers."},
-{id:"jailer",name:"Jailer",cat:"Movies",sub:"Tamil Cinema",blurb:"Rajinikanth's blockbuster — story, songs, mass moments and the theatre experience, rated by fans."},
-{id:"avengers-endgame",name:"Avengers: Endgame",cat:"Movies",sub:"Hollywood",blurb:"The Marvel finale — story, spectacle and rewatch value, rated by moviegoers."},
-{id:"dyson-v15-detect",name:"Dyson V15 Detect",cat:"Home Appliances",sub:"Vacuum Cleaners",blurb:"A cordless vacuum — suction, battery and price, rated by owners."},
-{id:"philips-air-fryer",name:"Philips Airfryer",cat:"Home Appliances",sub:"Kitchen Appliances",blurb:"The air fryer — cooking results, ease of cleaning and value, rated by home cooks."},
-{id:"emirates-nbd",name:"Emirates NBD",cat:"Banks & Finance",sub:"Banks",blurb:"A leading UAE bank — app, service, fees and loans, rated by customers."},
-{id:"hdfc-bank",name:"HDFC Bank",cat:"Banks & Finance",sub:"Banks",blurb:"One of India's largest banks — service, app and charges, rated by customers."},
-{id:"coursera",name:"Coursera",cat:"Education",sub:"Online Learning",blurb:"Online courses — course quality, certificates and price, rated by learners."},
-{id:"emaar-properties",name:"Emaar Properties",cat:"Real Estate",sub:"Developers",blurb:"A Dubai property developer — build quality, handover and service, rated by buyers and tenants."},
-{id:"talabat",name:"Talabat",cat:"Apps & Services",sub:"Food Delivery",blurb:"A food delivery app — delivery time, prices and refunds, rated by customers."},
-{id:"samsung-galaxy-s25-ultra",name:"Samsung Galaxy S25 Ultra",cat:"Mobiles & Electronics",sub:"Phones",blurb:"A flagship smartphone — camera, battery, S Pen and value, rated by owners."},
-{id:"apollo-pharmacy",name:"Apollo Pharmacy",cat:"Hospitals & Healthcare",sub:"Pharmacies",blurb:"A large pharmacy chain — medicine availability, billing and staff service, rated by its customers."}
+{id:"xiaomi-17t",country:"Worldwide",name:"Xiaomi 17T",cat:"Mobiles & Electronics",sub:"Phones",blurb:"A flagship-style smartphone — rate the phone itself: battery, camera, screen, value for money."},
+{id:"britannia-biscuits",country:"India",name:"Britannia",cat:"Food & Restaurants",sub:"Grocery & Snacks",blurb:"A much-loved range of biscuits — taste, freshness and price, rated by the people who eat them."},
+{id:"kfc",country:"Worldwide",name:"KFC",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"The fried-chicken chain — rate the food, the outlets, the delivery."},
+{id:"mcdonalds",country:"Worldwide",name:"McDonald's",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"The burger chain — food, fries, outlets and service, rated by customers."},
+{id:"burberry",country:"Worldwide",name:"Burberry",cat:"Fashion Brands",sub:"Luxury",blurb:"A British luxury fashion house — clothing, bags and accessories."},
+{id:"louis-vuitton",country:"Worldwide",name:"Louis Vuitton",cat:"Fashion Brands",sub:"Luxury",blurb:"A French luxury fashion house — bags, clothing and accessories."},
+{id:"noon",country:"UAE",name:"noon",cat:"Online Shopping",sub:"Marketplaces",blurb:"A Middle East online shopping platform — listings, delivery and service, rated by shoppers."},
+{id:"amazon",country:"Worldwide",name:"Amazon",cat:"Online Shopping",sub:"Marketplaces",blurb:"The global online shopping platform — listings, delivery and service, rated by shoppers."},
+{id:"temu",country:"Worldwide",name:"Temu",cat:"Online Shopping",sub:"Marketplaces",blurb:"A budget online shopping platform; is it useful? Tell everyone."},
+{id:"netflix",country:"Worldwide",name:"Netflix",cat:"Apps & Services",sub:"Streaming",blurb:"The streaming service — rate the shows, the price, the app."},
+{id:"amazon-prime-video",country:"Worldwide",name:"Prime Video",cat:"Apps & Services",sub:"Streaming",blurb:"A streaming service — the shows, the price and the app, rated by its viewers."},
+{id:"chicking",country:"UAE",name:"Chicking",cat:"Food & Restaurants",sub:"Fast-Food Chains",blurb:"A fried-chicken chain with outlets across the UAE and beyond."},
+{id:"aster-hospital",country:"UAE",name:"Aster Hospitals",cat:"Hospitals & Healthcare",sub:"Hospitals",blurb:"Hospitals and clinics — care, billing and how patients are treated."},
+{id:"sukoon-insurance",country:"UAE",name:"Sukoon Insurance",cat:"Insurance",sub:"Health Insurance",blurb:"Health, motor and life insurance in the UAE — claims and service, rated by customers."},
+{id:"tcs",country:"India",name:"TCS",cat:"Companies & MNCs",sub:"IT & Technology",blurb:"A global IT services giant — rated as a service provider and as a workplace."},
+{id:"emirates",country:"UAE",name:"Emirates",cat:"Hotels, Airlines & Travel",sub:"Flights",blurb:"A major international airline — flights, service, baggage and refunds, rated by passengers."},
+{id:"toyota-innova",country:"Worldwide",name:"Toyota Innova",cat:"Cars & Bikes",sub:"Cars",blurb:"A family MPV — space, comfort, running costs and resale value, rated by owners."},
+{id:"rolex",country:"Worldwide",name:"Rolex",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — craftsmanship, waiting lists and resale value, rated by owners."},
+{id:"omega",country:"Worldwide",name:"Omega",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — movements, design and value, rated by owners."},
+{id:"seiko",country:"Worldwide",name:"Seiko",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — from everyday quartz to Grand Seiko, rated by owners."},
+{id:"casio",country:"Worldwide",name:"Casio",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — G-Shock toughness and everyday value, rated by owners."},
+{id:"tanishq",country:"India",name:"Tanishq",cat:"Fashion Brands",sub:"Jewellery",blurb:"An Indian jewellery house — gold, diamonds, making charges and exchange value, rated by buyers."},
+{id:"joyalukkas",country:"India",name:"Joyalukkas",cat:"Fashion Brands",sub:"Jewellery",blurb:"A jewellery house with stores across the Gulf and India — gold rates, designs and service, rated by buyers."},
+{id:"cartier",country:"Worldwide",name:"Cartier",cat:"Fashion Brands",sub:"Jewellery",blurb:"A French luxury jewellery house — pieces, boutiques and after-sales care, rated by buyers."},
+{id:"jailer",country:"India",name:"Jailer",cat:"Movies",sub:"Tamil Cinema",blurb:"Rajinikanth's blockbuster — story, songs, mass moments and the theatre experience, rated by fans."},
+{id:"avengers-endgame",country:"Worldwide",name:"Avengers: Endgame",cat:"Movies",sub:"Hollywood",blurb:"The Marvel finale — story, spectacle and rewatch value, rated by moviegoers."},
+{id:"dyson-v15-detect",country:"Worldwide",name:"Dyson V15 Detect",cat:"Home Appliances",sub:"Vacuum Cleaners",blurb:"A cordless vacuum — suction, battery and price, rated by owners."},
+{id:"philips-air-fryer",country:"Worldwide",name:"Philips Airfryer",cat:"Home Appliances",sub:"Kitchen Appliances",blurb:"The air fryer — cooking results, ease of cleaning and value, rated by home cooks."},
+{id:"emirates-nbd",country:"UAE",name:"Emirates NBD",cat:"Banks & Finance",sub:"Banks",blurb:"A leading UAE bank — app, service, fees and loans, rated by customers."},
+{id:"hdfc-bank",country:"India",name:"HDFC Bank",cat:"Banks & Finance",sub:"Banks",blurb:"One of India's largest banks — service, app and charges, rated by customers."},
+{id:"coursera",country:"Worldwide",name:"Coursera",cat:"Education",sub:"Online Learning",blurb:"Online courses — course quality, certificates and price, rated by learners."},
+{id:"emaar-properties",country:"UAE",name:"Emaar Properties",cat:"Real Estate",sub:"Developers",blurb:"A Dubai property developer — build quality, handover and service, rated by buyers and tenants."},
+{id:"talabat",country:"UAE",name:"Talabat",cat:"Apps & Services",sub:"Food Delivery",blurb:"A food delivery app — delivery time, prices and refunds, rated by customers."},
+{id:"samsung-galaxy-s25-ultra",country:"Worldwide",name:"Samsung Galaxy S25 Ultra",cat:"Mobiles & Electronics",sub:"Phones",blurb:"A flagship smartphone — camera, battery, S Pen and value, rated by owners."},
+{id:"apollo-pharmacy",country:"India",name:"Apollo Pharmacy",cat:"Hospitals & Healthcare",sub:"Pharmacies",blurb:"A large pharmacy chain — medicine availability, billing and staff service, rated by its customers."}
 ];
 
 /* ---------- local storage (static launch: opinions live in this browser) ---------- */
@@ -452,10 +450,18 @@ var grid=document.getElementById("grid"), emptyState=document.getElementById("em
     boardTitle=document.getElementById("board-title"), boardView=document.getElementById("board-view"),
     detailView=document.getElementById("detail-view"), subRow=document.getElementById("sub-row");
 
-/* country filter options */
-var countrySel=document.getElementById("country-filter");
-COUNTRIES.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;countrySel.appendChild(o);});
-countrySel.addEventListener("change",function(){state.country=this.value;renderBoard();});
+/* country filter chips (All + curated countries) */
+var ctryRow=document.getElementById("ctry-row");
+function renderCountries(){
+  ctryRow.innerHTML="";
+  [{v:"",t:"🌍 All countries"}].concat(COUNTRIES.map(function(c){return{v:c,t:c};})).forEach(function(o){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"+(state.country===o.v?" active":""); b.textContent=o.t;
+    b.addEventListener("click",function(){state.country=o.v;renderCountries();renderBoard();});
+    ctryRow.appendChild(b);
+  });
+}
+renderCountries();
 document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();renderBoard();});
 
 /* ---------- category chips ---------- */
@@ -514,7 +520,7 @@ function renderBoard(){
       '<div class="card-top"><div class="monogram">'+esc(monogram(it.name))+'</div>'+
       '<div><h3>'+esc(it.name)+'</h3><div class="sub">'+esc(it.sub)+'</div></div></div>'+
       '<p>'+esc(it.blurb)+'</p>'+
-      (it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+
+      (it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+(it.country?'<div class="place">🌍 '+esc(it.country)+'</div>':'')+
       '<div class="rate-line">'+starsHTML(avg)+
       (n? '<span class="num">'+avg.toFixed(1)+'</span><span class="cnt">'+n+' rating'+(n===1?"":"s")+'</span>'
          : '<span class="cnt">No ratings yet — be the first</span>')+'</div>';
@@ -541,7 +547,7 @@ function renderDetailHead(it){
   document.getElementById("detail-head").innerHTML=
     '+logoTile(it)+'+
     '<div style="flex:1;min-width:220px"><div class="sub">'+esc(it.cat)+' · '+esc(it.sub)+'</div>'+
-    '<h2>'+esc(it.name)+'</h2>'+(it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+
+    '<h2>'+esc(it.name)+'</h2>'+(it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+(it.country?'<div class="place">🌍 '+esc(it.country)+'</div>':'')+
     '<p>'+esc(it.blurb)+'</p></div>'+
     '<div class="detail-score"><div class="big-num">'+(n?avg.toFixed(1):"—")+'</div>'+starsHTML(avg)+
     '<div style="font-size:.82rem;color:var(--muted);margin-top:4px">'+(n? n+' rating'+(n===1?"":"s") : "No ratings yet")+'</div></div>';
@@ -680,7 +686,7 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script>
-(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);function pos(el){return el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;}function step(d){var kids=row.children,stops=[],i,cur=row.scrollLeft,target=null;for(i=0;i<kids.length;i++){stops.push(Math.max(0,pos(kids[i])-6));}if(d>0){for(i=0;i<stops.length;i++){if(stops[i]>cur+4){target=stops[i];break;}}}else{for(i=stops.length-1;i>=0;i--){if(stops[i]<cur-4){target=stops[i];break;}}}if(target===null){target=d>0?row.scrollWidth-row.clientWidth:0;}row.scrollTo({left:target,behavior:'smooth'});setTimeout(function(){if(Math.abs(row.scrollLeft-target)>2){row.scrollTo({left:target,behavior:'auto'});if(Math.abs(row.scrollLeft-target)>2){row.scrollLeft=target;}}},500);}l.addEventListener('click',function(){step(-1);});r.addEventListener('click',function(){step(1);});u();setTimeout(u,400);setTimeout(u,1200);setTimeout(u,2500);}wire(document.getElementById('cat-row'),document.getElementById('catL'),document.getElementById('catR'));})();
+(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);function pos(el){return el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;}function step(d){var kids=row.children,stops=[],i,cur=row.scrollLeft,target=null;for(i=0;i<kids.length;i++){stops.push(Math.max(0,pos(kids[i])-6));}if(d>0){for(i=0;i<stops.length;i++){if(stops[i]>cur+4){target=stops[i];break;}}}else{for(i=stops.length-1;i>=0;i--){if(stops[i]<cur-4){target=stops[i];break;}}}if(target===null){target=d>0?row.scrollWidth-row.clientWidth:0;}row.scrollTo({left:target,behavior:'smooth'});setTimeout(function(){if(Math.abs(row.scrollLeft-target)>2){row.scrollTo({left:target,behavior:'auto'});if(Math.abs(row.scrollLeft-target)>2){row.scrollLeft=target;}}},500);}l.addEventListener('click',function(){step(-1);});r.addEventListener('click',function(){step(1);});u();setTimeout(u,400);setTimeout(u,1200);setTimeout(u,2500);}wire(document.getElementById('cat-row'),document.getElementById('catL'),document.getElementById('catR'));wire(document.getElementById('ctry-row'),document.getElementById('ctryL'),document.getElementById('ctryR'));})();
 </script>
 
 <style>
