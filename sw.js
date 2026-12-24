@@ -1,11 +1,11 @@
-/* Worldqo Ratings — service worker (worldqo-v12)
+/* Worldqo Ratings — service worker (worldqo-v13)
    The board must never get stuck stale: the document is NETWORK-FIRST
    (fresh page wins whenever online; the cache is only an offline fallback).
    Same-origin static assets (icons, manifest) are cache-first.
    Cross-origin requests go straight to the network, never intercepted. */
 'use strict';
 
-var CACHE = 'worldqo-v12';
+var CACHE = 'worldqo-v13';
 var CORE = [
   './',
   './index.html',
@@ -51,11 +51,13 @@ self.addEventListener('fetch', function (event) {
       fetch(request).then(function (response) {
         var copy = response.clone();
         caches.open(CACHE).then(function (cache) {
-          cache.put('./index.html', copy);
+          cache.put(request, copy);
         });
         return response;
       }).catch(function () {
-        return caches.match('./index.html');
+        return caches.match(request).then(function (hit) {
+          return hit || caches.match('./index.html');
+        });
       })
     );
     return;
