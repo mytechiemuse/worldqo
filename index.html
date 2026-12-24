@@ -186,6 +186,23 @@ html[data-theme="dark"] .submit-btn{background:var(--gold-bright);color:#171923}
 .house-ad .ha-cta{flex:none;background:linear-gradient(180deg,#f7e7bb,#cfa14f);color:#171106;font-weight:800;font-size:.98rem;border-radius:12px;padding:13px 22px}
 @media (max-width:560px){.house-ad{padding:18px}.house-ad .ha-cta{width:100%;text-align:center}}
 
+/* ---------- Side panels (Gearqo only — owner rule; slim, no box, no billboard) ---------- */
+.side-ad{display:none}
+@media (min-width:1560px){
+  .side-ad{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:fixed;top:50%;transform:translateY(-50%);width:136px;padding:6px 4px;z-index:30;background:transparent;border:0;box-shadow:none;text-decoration:none}
+  .side-ad-l{left:calc((100vw - 1180px)/4 - 68px)}
+  .side-ad-r{right:calc((100vw - 1180px)/4 - 68px)}
+  body.detail-open .side-ad{display:none}
+  .side-ad .sa-tag{font-size:.6rem;font-weight:700;letter-spacing:.18em;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:2px 7px}
+  .side-ad .sa-ic{width:54px;height:54px;border-radius:14px;background:#0b1530;border:1px solid rgba(201,162,39,.45);display:flex;align-items:center;justify-content:center}
+  .side-ad .sa-ic svg{width:30px;height:30px}
+  .side-ad .sa-name{font-size:1.28rem;font-weight:800;color:#0b1530;letter-spacing:.01em;line-height:1.1}
+  html[data-theme="dark"] .side-ad .sa-name{color:#e9c883}
+  .side-ad .sa-line{color:var(--muted);font-size:.85rem;line-height:1.5}
+  .side-ad .sa-cta{color:var(--gold);font-weight:800;font-size:.88rem}
+  .side-ad:hover .sa-name,.side-ad:hover .sa-cta{text-decoration:underline}
+}
+
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surface2)}
 .foot-inner{max-width:1180px;margin:0 auto;padding:28px 16px 36px}
@@ -318,6 +335,21 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
     </div>
   </section>
 </main>
+
+<a class="side-ad side-ad-l" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 100+ free tools for every profession">
+  <span class="sa-tag">AD</span>
+  <span class="sa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e9c883" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
+  <span class="sa-name">Gearqo</span>
+  <span class="sa-line">100+ free tools for every profession</span>
+  <span class="sa-cta">Try it free →</span>
+</a>
+<a class="side-ad side-ad-r" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 100+ free tools for every profession">
+  <span class="sa-tag">AD</span>
+  <span class="sa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e9c883" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
+  <span class="sa-name">Gearqo</span>
+  <span class="sa-line">100+ free tools for every profession</span>
+  <span class="sa-cta">Try it free →</span>
+</a>
 
 <footer>
   <div class="foot-inner">
@@ -834,6 +866,21 @@ document.getElementById('pwaHelpClose').addEventListener('click',function(){help
 help.addEventListener('click',function(e){if(e.target===help)help.style.display='none'});
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var d='0';try{d=localStorage.getItem(KEY)||'0'}catch(err){}if(d!=='1'){bar.style.display='flex';pill.style.display='none'}});
 window.addEventListener('appinstalled',function(){bar.style.display='none';pill.style.display='none'});
+})();
+</script>
+<script>
+/* Side ad panels: hide while an item detail (rating flow) is open — same behaviour as the bottom house ad. */
+(function(){
+  var dv=document.getElementById('detail-view'), bv=document.getElementById('board-view');
+  if(!dv||!bv) return;
+  function sync(){
+    var open=dv.classList.contains('show')||bv.style.display==='none';
+    document.body.classList.toggle('detail-open',open);
+  }
+  var mo=new MutationObserver(sync);
+  mo.observe(dv,{attributes:true,attributeFilter:['class']});
+  mo.observe(bv,{attributes:true,attributeFilter:['style']});
+  sync();
 })();
 </script>
 </body>
