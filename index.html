@@ -390,7 +390,7 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
   <div class="hero-stats">
     <div class="stat" data-goto="board" role="button" tabindex="0" title="See all items"><b id="stat-items">99</b> items listed</div>
     <div class="stat" data-goto="cats" role="button" tabindex="0" title="See the categories"><b>16</b> categories</div>
-    <div class="stat" data-goto="board" role="button" tabindex="0" title="See the board"><b id="stat-opinions">0</b> opinions shared</div>
+    <div class="stat" data-goto="board" role="button" tabindex="0" title="See the latest opinion"><b id="stat-opinions">0</b> opinions shared</div>
   </div>
 </div>
 
@@ -459,7 +459,7 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
           </div>
         </div>
         <div class="field">
-          <label for="f-headline">Headline</label>
+          <label for="f-headline">Headline (optional)</label>
           <input type="text" id="f-headline" maxlength="90" placeholder="Sum it up in one line" autocomplete="off">
         </div>
         <div class="field">
@@ -948,19 +948,23 @@ function monogram(name){
   for(var i=0;i<words.length && out.length<2;i++){ if(/[A-Za-z]/.test(words[i].charAt(0))) out+=words[i].charAt(0).toUpperCase(); }
   return out||"W";
 }
+function opTextKey(op){ return (String(op.headline||"")+"\n"+String(op.details||"")).trim(); }
 function itemOpinions(id){
   var out=[];
   (remoteOpinions[id]||[]).forEach(function(op){out.push(op);});
   (opinions[id]||[]).forEach(function(op){
     /* Skip a browser-local copy that is the same opinion as one already in the
-       shared database (same name + stars + headline) — otherwise a review that
-       exists in both places is counted and listed twice. */
+       shared database (same name + stars + headline/details text) — otherwise a
+       review that exists in both places is counted and listed twice. The text
+       comparison uses the combined headline+details key because the shared
+       database stores both in one comment field and splits on the first line,
+       so a details-only post comes back with its text in the headline slot. */
     var dup=false;
     for(var i=0;i<out.length;i++){
       var r=out[i];
       if(r.remote && String(r.name||"").trim().toLowerCase()===String(op.name||"").trim().toLowerCase()
         && r.stars===op.stars
-        && String(r.headline||"").trim()===String(op.headline||"").trim()){ dup=true; break; }
+        && opTextKey(r)===opTextKey(op)){ dup=true; break; }
     }
     if(!dup) out.push(op);
   });
@@ -1152,7 +1156,7 @@ function renderOpinions(){
     var mine=isLocalOp(op);
     var d=document.createElement("div"); d.className="opinion";
     d.innerHTML='<div class="meta">'+starsHTML(op.stars)+'</div>'+
-      '<h4>'+esc(op.headline)+'</h4>'+
+      (op.headline?'<h4>'+esc(op.headline)+'</h4>':'')+
       '<div class="meta">by '+esc(op.name)+' · '+new Date(op.ts).toLocaleDateString()+(op.edited?' · <span class="edited-mark">edited</span>':'')+'</div>'+
       (op.details?'<p>'+esc(op.details)+'</p>':'')+
       '<div class="own-actions">'+
@@ -1177,7 +1181,7 @@ function renderOpinions(){
   });
   (heldPosts[currentItem.id]||[]).forEach(function(op){
     var d=document.createElement("div"); d.className="held-box";
-    d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion (“"+esc(op.headline)+"”) appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
+    d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion"+(op.headline?" (“"+esc(op.headline)+"”)":"")+" appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
       '<div class="own-actions"><button type="button" class="own-btn edit-btn">✎ Edit</button><button type="button" class="own-btn danger del-btn">🗑 Delete</button></div>';
     d.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"held"); });
     d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"held"); });
@@ -1206,7 +1210,7 @@ function openEditor(card,op,source){
     '<div class="field"><label>Your rating</label><div class="star-pick e-stars" role="radiogroup" aria-label="Edit your star rating">'+
     [1,2,3,4,5].map(function(v){return '<button type="button" data-v="'+v+'" aria-label="'+v+(v===1?" star":" stars")+'">★</button>';}).join("")+
     '</div></div>'+
-    '<div class="field"><label>Headline</label><input type="text" class="e-headline" maxlength="90" value="'+esc(op.headline)+'"></div>'+
+    '<div class="field"><label>Headline (optional)</label><input type="text" class="e-headline" maxlength="90" value="'+esc(op.headline)+'"></div>'+
     '<div class="field"><label>Details</label><textarea class="e-details" maxlength="1200">'+esc(op.details||"")+'</textarea></div>'+
     '<div class="own-actions"><button type="button" class="own-btn save-btn">Save changes</button><button type="button" class="own-btn cancel-btn">Cancel</button></div>'+
     '<div class="edit-msg"></div>';
@@ -1225,7 +1229,6 @@ function openEditor(card,op,source){
         details=box.querySelector(".e-details").value.trim();
     if(!name){ eMsg("err","Please add your display name."); return; }
     if(!editStars){ eMsg("err","Please tap the stars to choose your rating."); return; }
-    if(!headline){ eMsg("err","Please add a one-line headline."); return; }
     var allText=name+" "+headline+" "+details;
     if(hasAbuse(allText)){ eMsg("err","That wording can't be saved — please keep the language respectful. Honest is welcome; abusive is not."); return; }
     var id=currentItem.id;
@@ -1267,7 +1270,6 @@ form.addEventListener("submit",function(e){
       details=document.getElementById("f-details").value.trim();
   if(!name){ showMsg("err","Please add your display name."); return; }
   if(!pickedStars){ showMsg("err","Please tap the stars to choose your rating."); return; }
-  if(!headline){ showMsg("err","Please add a one-line headline."); return; }
   var allText=name+" "+headline+" "+details;
   if(hasAbuse(allText)){
     showMsg("err","Your opinion wasn't posted — please keep the language respectful. Honest is welcome; abusive is not.");
@@ -1300,7 +1302,7 @@ form.addEventListener("submit",function(e){
   }
   if(typeof fetch!=="function"){ finishLocalPost(); return; }
   showMsg("ok","Posting…");
-  fetch(API_BASE+"/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({item:itemAtSubmit.name,name:name,rating:pickedStars,comment:headline+(details?"\n"+details:"")})})
+  fetch(API_BASE+"/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({item:itemAtSubmit.name,name:name,rating:pickedStars,comment:(headline&&details)?headline+"\n"+details:(headline||details)})})
     .then(function(r){ return r.json().catch(function(){return {};}).then(function(data){ return {ok:r.ok,data:data}; }); })
     .then(function(res){
       if(res.ok && res.data && res.data.ok){ finishRemotePost(res.data.id); }
@@ -1476,6 +1478,25 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
   try{
     document.querySelectorAll(".hero-stats .stat").forEach(function(chip){
       var go=function(){
+        /* The "opinions shared" chip must take the visitor TO an opinion, not
+           just to the board grid: when at least one opinion exists, open the
+           item with the most recent opinion and scroll its opinions into view.
+           With no opinions yet, it falls through to the board scroll below. */
+        if(chip.querySelector("#stat-opinions")){
+          try{
+            if(typeof totalOpinions==="function" && totalOpinions()>0 && typeof ITEMS!=="undefined" && typeof itemOpinions==="function" && typeof openItem==="function"){
+              var bestId=null, bestTs=-1;
+              ITEMS.forEach(function(it){
+                itemOpinions(it.id).forEach(function(op){ if(op.ts>bestTs){ bestTs=op.ts; bestId=it.id; } });
+              });
+              if(bestId){
+                openItem(bestId);
+                setTimeout(function(){ var ol=document.querySelector("#detail-view .opinions"); if(ol) ol.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}); },450);
+                return;
+              }
+            }
+          }catch(e){}
+        }
         var target=chip.getAttribute("data-goto")==="cats" ? document.querySelector(".catwrap") : $("board-view");
         try{
           if(typeof currentItem!=="undefined" && currentItem && typeof closeItem==="function"){
