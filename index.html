@@ -82,11 +82,17 @@ html[data-theme="dark"] .topbar{background:#08090F}
 .topbar .clock{font-weight:700;font-variant-numeric:tabular-nums}
 .brandbar{max-width:1180px;margin:0 auto;padding:18px 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.logo-mark{width:46px;height:46px;border-radius:12px;background:#171923;color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:'Sora',system-ui,sans-serif;font-size:1.65rem;font-weight:800;box-shadow:var(--shadow);flex:none}
+.logo-mark{width:58px;height:58px;border-radius:15px;background:#171923;color:var(--gold-bright);display:flex;align-items:center;justify-content:center;font-family:'Sora',system-ui,sans-serif;font-size:1.65rem;font-weight:800;box-shadow:0 12px 24px rgba(10,10,18,.32),0 3px 7px rgba(10,10,18,.28),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 5px rgba(0,0,0,.35);flex:none;position:relative;overflow:hidden}
+.logo-shine{position:absolute;top:-25%;bottom:-25%;left:0;width:42%;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,244,190,.55),rgba(255,255,255,0));transform:translateX(-160%) skewX(-18deg);pointer-events:none}
+.logo-mark.go .logo-shine{animation:wrShine 1.05s ease forwards}
+@keyframes wrShine{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(340%) skewX(-18deg)}}
+@media (prefers-reduced-motion: reduce){.logo-shine{display:none}}
 html[data-theme="dark"] .logo-mark{background:#232739}
 .logo-name{font-family:'Sora',system-ui,sans-serif;font-size:1.55rem;font-weight:800;line-height:1}
 .logo-name span{color:var(--gold)}
 .logo-tag{font-size:.78rem;color:var(--muted);margin-top:3px}
+.logo-tag .lt-h{color:var(--gold-bright);font-weight:700}
+@media (max-width:360px){.logo-tag{display:none}}
 .theme-btn{background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.85rem;box-shadow:var(--shadow)}
 .hero{max-width:1180px;margin:16px auto 0;padding:42px 24px 30px;text-align:center;position:relative;border-radius:26px;color:#F2EDDF;background-image:radial-gradient(660px 320px at 88% -70px,rgba(233,200,131,.22),transparent 62%),radial-gradient(580px 320px at 4% 118%,rgba(70,96,180,.22),transparent 62%),var(--grain-w),linear-gradient(155deg,#182036,#0C1120 62%,#090C16);border:1px solid rgba(201,162,39,.42);box-shadow:0 26px 56px rgba(10,13,24,.35),inset 0 1px 0 rgba(255,255,255,.09)}
 .hero h1{font-size:clamp(1.9rem,5vw,3rem);margin:.35em 0 .15em;font-weight:800}
@@ -95,6 +101,10 @@ html[data-theme="dark"] .logo-mark{background:#232739}
 .hero-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.25);font-size:.85rem;color:#E9E5D6}
 .stat b{color:var(--gold-bright);font-size:1rem}
+.stat{cursor:pointer;transition:background .15s ease,transform .15s ease}
+.stat:hover{background:rgba(255,255,255,.11)}
+.stat:active{transform:scale(.97)}
+.stat:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
 
 /* ---------- Controls ---------- */
 .controls{max-width:1180px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap}
@@ -350,10 +360,10 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
 
 <div class="brandbar">
   <a class="logo" href="#" id="logo-home">
-    <div class="logo-mark"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;border-radius:12px" role="img" aria-label="Worldqo Ratings logo"><defs><linearGradient id="wrGold" x1="0" y1="0" x2="0.22" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".25" stop-color="#f9e27e"/><stop offset=".48" stop-color="#eebd45"/><stop offset=".68" stop-color="#d19a26"/><stop offset=".85" stop-color="#a8741a"/><stop offset="1" stop-color="#7c5310"/></linearGradient><linearGradient id="wrStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedb0"/><stop offset=".55" stop-color="#eec95c"/><stop offset="1" stop-color="#a87b1d"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#171923"/><g fill="url(#wrStar)"><polygon points="10.50,11.40 11.03,12.67 12.40,12.78 11.36,13.68 11.68,15.02 10.50,14.30 9.32,15.02 9.64,13.68 8.60,12.78 9.97,12.67"/><polygon points="17.00,7.70 17.66,9.29 19.38,9.43 18.07,10.55 18.47,12.22 17.00,11.32 15.53,12.22 15.93,10.55 14.62,9.43 16.34,9.29"/><polygon points="24.00,6.00 24.79,7.91 26.85,8.07 25.28,9.42 25.76,11.43 24.00,10.35 22.24,11.43 22.72,9.42 21.15,8.07 23.21,7.91"/><polygon points="31.00,7.70 31.66,9.29 33.38,9.43 32.07,10.55 32.47,12.22 31.00,11.32 29.53,12.22 29.93,10.55 28.62,9.43 30.34,9.29"/><polygon points="37.50,11.40 38.03,12.67 39.40,12.78 38.36,13.68 38.68,15.02 37.50,14.30 36.32,15.02 36.64,13.68 35.60,12.78 36.97,12.67"/></g><text x="24" y="39" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="22.5" font-weight="900" letter-spacing="-0.5" fill="url(#wrGold)" style="filter:drop-shadow(0 1.2px 1px rgba(0,0,0,.5))">WR</text></svg></div>
+    <div class="logo-mark"><svg viewBox="0 0 48 48" width="100%" height="100%" style="display:block;border-radius:12px" role="img" aria-label="Worldqo Ratings logo"><defs><linearGradient id="wrGold" x1="0" y1="0" x2="0.22" y2="1"><stop offset="0" stop-color="#fff7cc"/><stop offset=".25" stop-color="#f9e27e"/><stop offset=".48" stop-color="#eebd45"/><stop offset=".68" stop-color="#d19a26"/><stop offset=".85" stop-color="#a8741a"/><stop offset="1" stop-color="#7c5310"/></linearGradient><linearGradient id="wrBevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/></linearGradient><linearGradient id="wrStar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffedb0"/><stop offset=".55" stop-color="#eec95c"/><stop offset="1" stop-color="#a87b1d"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#171923"/><g fill="url(#wrStar)"><polygon points="10.50,11.40 11.03,12.67 12.40,12.78 11.36,13.68 11.68,15.02 10.50,14.30 9.32,15.02 9.64,13.68 8.60,12.78 9.97,12.67"/><polygon points="17.00,7.70 17.66,9.29 19.38,9.43 18.07,10.55 18.47,12.22 17.00,11.32 15.53,12.22 15.93,10.55 14.62,9.43 16.34,9.29"/><polygon points="24.00,6.00 24.79,7.91 26.85,8.07 25.28,9.42 25.76,11.43 24.00,10.35 22.24,11.43 22.72,9.42 21.15,8.07 23.21,7.91"/><polygon points="31.00,7.70 31.66,9.29 33.38,9.43 32.07,10.55 32.47,12.22 31.00,11.32 29.53,12.22 29.93,10.55 28.62,9.43 30.34,9.29"/><polygon points="37.50,11.40 38.03,12.67 39.40,12.78 38.36,13.68 38.68,15.02 37.50,14.30 36.32,15.02 36.64,13.68 35.60,12.78 36.97,12.67"/></g><text x="24" y="39" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="22.5" font-weight="900" letter-spacing="-0.5" fill="#5f3f08" transform="translate(1,1.2)">WR</text><text x="24" y="39" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="22.5" font-weight="900" letter-spacing="-0.5" fill="url(#wrGold)" style="filter:drop-shadow(0 1.2px 1px rgba(0,0,0,.5))">WR</text><text x="24" y="39" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="22.5" font-weight="900" letter-spacing="-0.5" fill="url(#wrBevel)" opacity=".55">WR</text></svg><span class="logo-shine" aria-hidden="true"></span></div>
     <div>
       <div class="logo-name">World<span>qo</span> Ratings</div>
-      <div class="logo-tag">World + Quick Opinion — rate anything, honestly.</div>
+      <div class="logo-tag">Rate anything. <span class="lt-h">Honestly.</span></div>
     </div>
   </a>
   <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light mode">🌙 Dark</button>
@@ -385,9 +395,9 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
     </div>
   </div>
   <div class="hero-stats">
-    <div class="stat"><b id="stat-items">24</b> items listed</div>
-    <div class="stat"><b>16</b> categories</div>
-    <div class="stat"><b id="stat-opinions">0</b> opinions shared</div>
+    <div class="stat" data-goto="board" role="button" tabindex="0" title="See all items"><b id="stat-items">99</b> items listed</div>
+    <div class="stat" data-goto="cats" role="button" tabindex="0" title="See the categories"><b>16</b> categories</div>
+    <div class="stat" data-goto="board" role="button" tabindex="0" title="See the board"><b id="stat-opinions">0</b> opinions shared</div>
   </div>
 </div>
 
@@ -1148,9 +1158,9 @@ if ('serviceWorker' in navigator) {
 #pwaHelp p{font-size:14.5px;line-height:1.55;color:#ddd}
 #pwaHelp .cl{margin-top:14px;width:100%;background:#C9A227;color:#171923;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}
 </style>
-<div id="pwaBar"><span class="bdisc"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#C9A227" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="t">📲 Get the <b>Worldqo</b> app — Completely Free, no Play Store needed</div><button class="go" id="pwaGo">Install</button><button class="x" id="pwaX" aria-label="Close">✕</button></div>
+<div id="pwaBar"><span class="bdisc"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#C9A227" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="t">📲 Get the <b>Worldqo</b> app — Completely Free, no Play Store needed<span style="display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:#b9bfc9">100% free. It only adds this website as an app on your phone — nothing else will be installed. No sign-up, remove anytime.</span></div><button class="go" id="pwaGo">Install</button><button class="x" id="pwaX" aria-label="Close">✕</button></div>
 <button id="pwaPill"><span class="pdisc"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#C9A227" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="#C9A227" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="plabel">Get the Worldqo App</span></button>
-<div id="pwaHelp"><div class="card"><h3>Get the Worldqo app — Completely Free</h3><p id="pwaHelpTxt"></p><button class="cl" id="pwaHelpClose">Close</button></div></div>
+<div id="pwaHelp"><div class="card"><h3>Get the Worldqo app — Completely Free</h3><p id="pwaHelpTxt"></p><p style="font-size:12.5px;line-height:1.5;color:#a9adb6;margin:10px 0 0">100% free. It only adds this website as an app on your phone — nothing else will be installed. No sign-up, remove anytime.</p><button class="cl" id="pwaHelpClose">Close</button></div></div>
 <script>
 (function(){var KEY='worldqo-install-dismissed',dp=null,bar=document.getElementById('pwaBar'),pill=document.getElementById('pwaPill'),help=document.getElementById('pwaHelp'),txt=document.getElementById('pwaHelpTxt');
 var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
@@ -1208,28 +1218,67 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
         for(var i=0;i<es.length;i++){
           if(!es[i].isIntersecting) continue;
           swept=true; io.disconnect();
+          var realVal=function(b){
+            if(b.id==="stat-items"){ try{ return ITEMS.length; }catch(e){} }
+            if(b.id==="stat-opinions"){ try{ return totalOpinions(); }catch(e){} }
+            try{ return CATEGORIES.length; }catch(e){ return parseInt(b.textContent,10)||0; }
+          };
+          var sweepDone=false;
           statsBox.querySelectorAll(".stat b").forEach(function(b){
-            var target=parseInt(b.textContent,10);
+            var target=realVal(b);
             if(isNaN(target)) return;
             var t0=null, dur=900;
             (function frame(ts){
+              if(sweepDone) return;
               if(!t0) t0=ts;
               var p=Math.min(1,(ts-t0)/dur), ease=1-Math.pow(1-p,3);
+              if(p>=1){ b.textContent=realVal(b); return; }
               b.textContent=Math.round(target*ease);
-              if(p<1) requestAnimationFrame(frame);
+              requestAnimationFrame(frame);
             })(performance.now());
           });
           setTimeout(function(){
+            sweepDone=true;
             try{
               $("stat-items").textContent=ITEMS.length;
               $("stat-opinions").textContent=totalOpinions();
               var bs=statsBox.querySelectorAll(".stat b");
               if(bs[1]) bs[1].textContent=CATEGORIES.length;
             }catch(e2){}
-          },1050);
+          },1150);
         }
       },{threshold:.35});
       io.observe(statsBox);
+    }
+  }catch(e){}
+
+  /* 1b — hero stat chips are tappable shortcuts to the board / categories */
+  try{
+    document.querySelectorAll(".hero-stats .stat").forEach(function(chip){
+      var go=function(){
+        var target=chip.getAttribute("data-goto")==="cats" ? document.querySelector(".catwrap") : $("board-view");
+        try{
+          if(typeof currentItem!=="undefined" && currentItem && typeof closeItem==="function"){
+            closeItem();
+            setTimeout(function(){ if(target) target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}); },80);
+            return;
+          }
+        }catch(e){}
+        if(target) target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+      };
+      chip.addEventListener("click",go);
+      chip.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); go(); } });
+    });
+  }catch(e){}
+
+  /* 1c — WR logo shine: one sweep on load, then only on tap/hover of the logo */
+  try{
+    var mark=document.querySelector(".logo-mark"), logoA=document.getElementById("logo-home");
+    if(mark && !reduced){
+      var shineGo=function(){ mark.classList.remove("go"); void mark.offsetWidth; mark.classList.add("go"); };
+      mark.addEventListener("animationend",function(){ mark.classList.remove("go"); });
+      setTimeout(shineGo,400);
+      if(logoA){ logoA.addEventListener("mouseenter",shineGo); logoA.addEventListener("click",shineGo); }
     }
   }catch(e){}
 
