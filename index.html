@@ -345,6 +345,29 @@ var opinions = lsGet(LS_OP,{});      /* itemId -> [ {name,stars,headline,details
 var heldPosts = lsGet(LS_HELD,{});   /* itemId -> [ held opinion ] */
 var reports = lsGet(LS_REP,{});      /* "itemId|ts" -> true */
 
+/* ---------- shared reviews API (Cloudflare Worker + D1) ---------- */
+var API_BASE="https://worldqo-api.zorvantiqzorvantiq.workers.dev";
+var remoteOpinions = {};
+var remoteLoaded = {};
+function apiReviewToOpinion(row){
+  var parts=String(row.comment||"").split("\n");
+  var headline=parts.shift()||"";
+  var details=parts.join("\n");
+  var ts=Date.parse(String(row.created_at||"").replace(" ","T")+"Z");
+  return {name:row.name,stars:row.rating,headline:headline,details:details,ts:isNaN(ts)?Date.now():ts,remoteId:row.id,remote:true};
+}
+function loadRemoteOpinions(it,cb){
+  if(typeof fetch!=="function"){ if(cb)cb(false); return; }
+  fetch(API_BASE+"/reviews?item="+encodeURIComponent(it.name))
+    .then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); })
+    .then(function(data){
+      remoteOpinions[it.id]=(data.reviews||[]).map(apiReviewToOpinion);
+      remoteLoaded[it.id]=true;
+      if(cb)cb(true);
+    })
+    .catch(function(){ if(cb)cb(false); });
+}
+
 /* ---------- moderation (client-side rules) ---------- */
 var ABUSE = ["idiot","moron","stupid","dumb","bastard","bitch","fuck","shit","whore","scumbag","loser","retard","bloody fool","shut up","hate you","son of a"];
 function hasAbuse(text){
@@ -368,7 +391,12 @@ function monogram(name){
   for(var i=0;i<words.length && out.length<2;i++){ if(/[A-Za-z]/.test(words[i].charAt(0))) out+=words[i].charAt(0).toUpperCase(); }
   return out||"W";
 }
-function itemOpinions(id){return opinions[id]||[];}
+function itemOpinions(id){
+  var out=[];
+  (remoteOpinions[id]||[]).forEach(function(op){out.push(op);});
+  (opinions[id]||[]).forEach(function(op){out.push(op);});
+  return out;
+}
 function avgStars(id){
   var list=itemOpinions(id); if(!list.length) return 0;
   var s=0; for(var i=0;i<list.length;i++) s+=list[i].stars;
@@ -379,7 +407,7 @@ function starsHTML(avg){
   for(var i=1;i<=5;i++) out+='<span class="'+(i<=full?"":"dim")+'">★</span>';
   return '<span class="stars">'+out+'</span>';
 }
-function totalOpinions(){var n=0;for(var k in opinions) n+=opinions[k].length;return n;}
+function totalOpinions(){var n=0,seen={};for(var k in opinions){seen[k]=1;n+=itemOpinions(k).length;}for(var k2 in remoteOpinions){if(!seen[k2])n+=itemOpinions(k2).length;}return n;}
 
 /* ---------- theme ---------- */
 var themeBtn=document.getElementById("theme-toggle");
@@ -497,6 +525,16 @@ starPick.querySelectorAll("button").forEach(function(b){
     });
   });
 });
+function renderDetailHead(it){
+  var n=itemOpinions(it.id).length, avg=avgStars(it.id);
+  document.getElementById("detail-head").innerHTML=
+    '<div class="monogram">'+esc(monogram(it.name))+'</div>'+
+    '<div style="flex:1;min-width:220px"><div class="sub">'+esc(it.cat)+' · '+esc(it.sub)+'</div>'+
+    '<h2>'+esc(it.name)+'</h2>'+(it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+
+    '<p>'+esc(it.blurb)+'</p></div>'+
+    '<div class="detail-score"><div class="big-num">'+(n?avg.toFixed(1):"—")+'</div>'+starsHTML(avg)+
+    '<div style="font-size:.82rem;color:var(--muted);margin-top:4px">'+(n? n+' rating'+(n===1?"":"s") : "No ratings yet")+'</div></div>';
+}
 function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
   if(!it) return;
@@ -506,15 +544,11 @@ function openItem(id){
   document.getElementById("controls").style.display="none";
   subRow.className="subbar";
   detailView.classList.add("show");
-  var n=itemOpinions(id).length, avg=avgStars(id);
-  document.getElementById("detail-head").innerHTML=
-    '<div class="monogram">'+esc(monogram(it.name))+'</div>'+
-    '<div style="flex:1;min-width:220px"><div class="sub">'+esc(it.cat)+' · '+esc(it.sub)+'</div>'+
-    '<h2>'+esc(it.name)+'</h2>'+(it.place?'<div class="place">📍 '+esc(it.place)+'</div>':'')+
-    '<p>'+esc(it.blurb)+'</p></div>'+
-    '<div class="detail-score"><div class="big-num">'+(n?avg.toFixed(1):"—")+'</div>'+starsHTML(avg)+
-    '<div style="font-size:.82rem;color:var(--muted);margin-top:4px">'+(n? n+' rating'+(n===1?"":"s") : "No ratings yet")+'</div></div>';
+  renderDetailHead(it);
   renderOpinions();
+  loadRemoteOpinions(it,function(ok){
+    if(ok && currentItem && currentItem.id===it.id){ renderDetailHead(it); renderOpinions(); }
+  });
   window.scrollTo({top:0});
 }
 function closeItem(){
@@ -534,7 +568,7 @@ function renderOpinions(){
   var ops=itemOpinions(currentItem.id).slice().sort(function(a,b){return b.ts-a.ts;});
   document.getElementById("no-opinions").style.display=ops.length?"none":"block";
   ops.forEach(function(op){
-    var key=currentItem.id+"|"+op.ts, reported=!!reports[key];
+    var key=op.remoteId ? currentItem.id+"|r"+op.remoteId : currentItem.id+"|"+op.ts, reported=!!reports[key];
     var d=document.createElement("div"); d.className="opinion";
     d.innerHTML='<div class="meta">'+starsHTML(op.stars)+'</div>'+
       '<h4>'+esc(op.headline)+'</h4>'+
@@ -546,6 +580,9 @@ function renderOpinions(){
       btn.addEventListener("click",function(){
         reports[key]=true; lsSet(LS_REP,reports);
         btn.textContent="✓ Reported"; btn.classList.add("done");
+        if(op.remoteId && typeof fetch==="function"){
+          fetch(API_BASE+"/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({review_id:op.remoteId,reason:"reported from site"})}).catch(function(){});
+        }
       });
     }
     list.appendChild(d);
@@ -581,17 +618,41 @@ form.addEventListener("submit",function(e){
     showMsg("held","⏳ Held for review: your post seems to contain a phone number or email, so it has not been published. Please remove the contact details and post again.");
     renderOpinions(); return;
   }
-  if(!opinions[currentItem.id]) opinions[currentItem.id]=[];
-  opinions[currentItem.id].push(op); lsSet(LS_OP,opinions);
-  showMsg("ok","✓ Thank you — your opinion is live below.");
-  form.reset(); pickedStars=0;
-  starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
-  openItem(currentItem.id);
-  showMsg("ok","✓ Thank you — your opinion is live below.");
+  var itemAtSubmit=currentItem;
+  function finishLocalPost(){
+    if(!opinions[itemAtSubmit.id]) opinions[itemAtSubmit.id]=[];
+    opinions[itemAtSubmit.id].push(op); lsSet(LS_OP,opinions);
+    form.reset(); pickedStars=0;
+    starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+    if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
+    showMsg("ok","✓ Thank you — your opinion is live below.");
+  }
+  function finishRemotePost(newId){
+    op.remoteId=newId; op.remote=true;
+    if(!remoteOpinions[itemAtSubmit.id]) remoteOpinions[itemAtSubmit.id]=[];
+    remoteOpinions[itemAtSubmit.id].unshift(op);
+    form.reset(); pickedStars=0;
+    starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+    if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
+    showMsg("ok","✓ Thank you — your opinion is live below for everyone.");
+  }
+  if(typeof fetch!=="function"){ finishLocalPost(); return; }
+  showMsg("ok","Posting…");
+  fetch(API_BASE+"/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({item:itemAtSubmit.name,name:name,rating:pickedStars,comment:headline+(details?"\n"+details:"")})})
+    .then(function(r){ return r.json().catch(function(){return {};}).then(function(data){ return {ok:r.ok,data:data}; }); })
+    .then(function(res){
+      if(res.ok && res.data && res.data.ok){ finishRemotePost(res.data.id); }
+      else if(res.data && res.data.error){ showMsg("err","Your opinion wasn't posted — "+res.data.error+"."); }
+      else { finishLocalPost(); }
+    })
+    .catch(function(){ finishLocalPost(); });
 });
 
 /* ---------- init ---------- */
 renderCats(); renderSubs(); renderBoard();
+ITEMS.forEach(function(it){
+  loadRemoteOpinions(it,function(ok){ if(ok) renderBoard(); });
+});
 </script>
 <script>
 if ('serviceWorker' in navigator) {
