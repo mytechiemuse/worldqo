@@ -1,1 +1,31 @@
-{"background_color":"#FAF6EE","description":"Worldqo Ratings — a public opinion board where anyone can rate any product, brand or service worldwide with honest star ratings and real opinions.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"},{"purpose":"maskable","sizes":"any","src":"icon-maskable.svg","type":"image/svg+xml"}],"lang":"en","name":"Worldqo Ratings","scope":"./","short_name":"Worldqo","start_url":"./","theme_color":"#171923"}
+{
+ "background_color": "#FAF6EE",
+ "description": "Worldqo Ratings — a public opinion board where anyone can rate any product, brand or service worldwide with honest star ratings and real opinions.",
+ "display": "standalone",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "192x192",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.svg",
+   "sizes": "512x512",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ],
+ "lang": "en",
+ "name": "Worldqo Ratings",
+ "scope": "./",
+ "short_name": "Worldqo",
+ "start_url": "./",
+ "theme_color": "#171923"
+}
