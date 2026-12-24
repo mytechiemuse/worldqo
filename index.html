@@ -240,10 +240,10 @@ html[data-theme="dark"] .submit-btn{background:var(--gold-bright);color:#171923}
 
 /* ---------- Side panels (Gearqo only — owner rule; slim, no box, no billboard) ---------- */
 .side-ad{display:none}
-@media (min-width:1700px){
-  .side-ad{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;position:fixed;top:50%;transform:translateY(-50%);width:196px;padding:6px 4px;z-index:46;background:transparent;border:0;box-shadow:none;text-decoration:none}
-  .side-ad-l{left:calc((100vw - 1180px)/4 - 98px)}
-  .side-ad-r{right:calc((100vw - 1180px)/4 - 98px)}
+@media (min-width:1800px){
+  .side-ad{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:fixed;top:50%;transform:translateY(-50%);width:250px;padding:6px 4px;z-index:46;background:transparent;border:0;box-shadow:none;text-decoration:none}
+  .side-ad-l{left:calc((100vw - 1180px)/4 - 125px)}
+  .side-ad-r{right:calc((100vw - 1180px)/4 - 125px)}
   body.detail-open .side-ad{display:none}
   .side-ad .sa-tag{font-size:.6rem;font-weight:700;letter-spacing:.18em;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:2px 7px}
   .side-ad .sa-ic{width:84px;height:84px;border-radius:20px;background:#0b1530;border:1px solid rgba(201,162,39,.45);display:flex;align-items:center;justify-content:center}
@@ -304,37 +304,41 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
 .htile:nth-child(7){background:linear-gradient(160deg,#77601A,#42330A)}
 @media (max-width:1240px){.hero{margin-left:14px;margin-right:14px}}
 @media (max-width:560px){.hero{padding:30px 16px 24px;border-radius:20px}.htile{width:72px;padding:9px 4px 8px}.htile img{width:60px;height:40px}}
-.side-promo .sp-name{font-size:1.3rem;background:linear-gradient(100deg,#8a5f10,#c9a227 45%,#a8741a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side-promo .sp-name{font-size:1.62rem;background:linear-gradient(100deg,#8a5f10,#c9a227 45%,#a8741a);-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme="dark"] .side-promo .sp-name{background:linear-gradient(100deg,#f9e27e,#eebd45 55%,#d19a26);-webkit-background-clip:text;background-clip:text;color:transparent}
 .side-promo:hover .sp-name{text-decoration:none}
-.side-promo .sp-rate{font-family:'Sora',system-ui,sans-serif;font-size:1.85rem;font-weight:800;line-height:1.1;color:#0b1530}
+.side-promo .sp-rate{font-family:'Sora',system-ui,sans-serif;font-size:2.3rem;font-weight:800;line-height:1.1;color:#0b1530}
 html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
-.side-promo .sp-star{color:var(--gold-bright);font-size:1.5rem;vertical-align:3px}
-.side-promo .sp-frame{color:var(--muted);font-size:.82rem;line-height:1.4}
-.side-promo .sp-logos{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-.side-promo .sp-t{display:flex;align-items:center;justify-content:center;background:#fdfaf2;border:1px solid #eee3c8;border-radius:10px;height:54px;padding:7px 9px;transition:transform .18s ease}
-.side-promo .sp-t img{max-width:72px;max-height:36px;width:auto;height:auto;display:block}
+.side-promo .sp-star{color:var(--gold-bright);font-size:1.85rem;vertical-align:3px}
+.side-promo .sp-frame{color:var(--muted);font-size:.95rem;line-height:1.4}
+.side-promo .sp-logos{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.side-promo .sp-t{display:flex;align-items:center;justify-content:center;background:#fdfaf2;border:1px solid #eee3c8;border-radius:12px;height:68px;padding:9px 11px;transition:transform .18s ease}
+.side-promo .sp-t img{max-width:92px;max-height:46px;width:auto;height:auto;display:block}
 .side-promo:hover .sp-t{transform:translateY(-2px)}
-.side-promo .sp-hint{color:var(--muted);font-size:.85rem;line-height:1.45}
-.side-promo .sp-tag{color:var(--gold);font-weight:800;font-size:.95rem;line-height:1.4}
+.side-promo .sp-hint{color:var(--muted);font-size:.98rem;line-height:1.45}
+.side-promo .sp-tag{color:var(--gold);font-weight:800;font-size:1.08rem;line-height:1.4}
 /* ---------- Left panel: Gearqo FREE redesign (vivid gradient, owner brief 2026-12-24) ---------- */
-@media (min-width:1700px){
-  .side-gear{background:linear-gradient(165deg,#6d28d9 0%,#2563eb 34%,#0891b2 62%,#059669 84%,#d97706 118%);border-radius:20px;padding:16px 12px 18px;color:#fff;box-shadow:0 14px 34px rgba(11,21,48,.30)}
+@media (min-width:1800px){
+  .side-gear{background:linear-gradient(165deg,#6d28d9 0%,#2563eb 34%,#0891b2 62%,#059669 84%,#d97706 118%);border-radius:24px;padding:20px 16px 22px;color:#fff;box-shadow:0 0 46px rgba(255,176,52,.38),0 26px 50px rgba(11,21,48,.40),0 6px 16px rgba(11,21,48,.26),inset 0 1px 0 rgba(255,255,255,.50),inset 0 -16px 28px rgba(0,0,0,.16)}
+  .side-gear::before{content:"";position:absolute;left:-18px;right:-18px;top:-34px;height:64px;border-radius:34px;background:radial-gradient(ellipse at 50% 32%,rgba(255,196,64,.55),rgba(255,170,40,.22) 55%,rgba(255,170,40,0) 78%);z-index:-1;pointer-events:none}
   .side-gear .sa-tag{color:#fff;border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.16)}
-  .side-gear .gq-lift{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;transition:transform .25s ease}
+  .side-gear .gq-lift{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;transition:transform .25s ease}
   .side-gear:hover .gq-lift{transform:translateY(-3px)}
-  .side-gear .gq-name{font-family:'Sora',system-ui,sans-serif;font-size:1.5rem;font-weight:800;line-height:1.05;color:#fff;letter-spacing:.01em}
-  .side-gear .gq-head{font-size:.92rem;font-weight:600;line-height:1.3;color:rgba(255,255,255,.94)}
-  .side-gear .gq-free{font-family:'Sora',system-ui,sans-serif;font-size:2.85rem;font-weight:800;line-height:.95;letter-spacing:.01em;color:#ffe259;text-shadow:0 2px 16px rgba(0,0,0,.28)}
-  .side-gear .gq-line{font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.95)}
-  .side-gear .gq-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
-  .side-gear .gq-chip{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.68rem;font-weight:700;padding:5px 3px;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;white-space:nowrap}
-  .side-gear .gq-chip svg{width:13px;height:13px;flex:none}
-  .side-gear .gq-cta{margin-top:2px;background:#fff;color:#1d2a52;font-weight:800;font-size:.95rem;line-height:1;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .side-gear .gq-name{font-family:'Sora',system-ui,sans-serif;font-size:1.85rem;font-weight:800;line-height:1.05;color:#fff;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.30),0 0 12px rgba(255,255,255,.18)}
+  .side-gear .gq-head{font-size:1.05rem;font-weight:600;line-height:1.3;color:rgba(255,255,255,.94)}
+  .side-gear .gq-free{font-family:'Sora',system-ui,sans-serif;font-size:3.6rem;font-weight:800;line-height:.95;letter-spacing:.01em;color:#ffe259;text-shadow:0 0 14px rgba(255,214,80,.65),0 0 38px rgba(255,176,52,.45),0 2px 10px rgba(0,0,0,.30)}
+  .side-gear .gq-line{font-size:.98rem;line-height:1.5;color:rgba(255,255,255,.95)}
+  .side-gear .gq-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .side-gear .gq-chip{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;font-weight:700;padding:7px 4px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.28);box-shadow:0 3px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.40),inset 0 -1px 0 rgba(0,0,0,.10);color:#fff;white-space:nowrap}
+  .side-gear .gq-chip svg{width:15px;height:15px;flex:none}
+  .side-gear .gq-cta{margin-top:2px;background:linear-gradient(180deg,#ffffff 0%,#fdf3d8 55%,#f5df9e 100%);color:#1d2a52;font-weight:800;font-size:1.08rem;line-height:1;padding:13px 24px;border-radius:999px;box-shadow:0 5px 0 #b98a1e,0 12px 24px rgba(0,0,0,.32),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(185,138,30,.35);transition:transform .12s ease,box-shadow .12s ease}
+  .side-gear:active .gq-cta{transform:translateY(3px);box-shadow:0 2px 0 #b98a1e,0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(185,138,30,.35)}
 }
 @media (prefers-reduced-motion:reduce){
   .side-gear .gq-lift{transition:none}
   .side-gear:hover .gq-lift{transform:none}
+  .side-gear .gq-cta{transition:none}
+  .side-gear:active .gq-cta{transform:none}
 }
 </style>
 </head>
