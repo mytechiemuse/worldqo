@@ -211,12 +211,14 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
   <div class="search-wrap">
     <input type="search" id="search" placeholder="Search anything — a phone, a brand, a restaurant…" aria-label="Search items">
   </div>
+  <select id="country-filter" aria-label="Filter by country">
+    <option value="">🌍 All countries</option>
+  </select>
 </div>
 
 <div class="catbar">
   <div class="catwrap"><span class="catslot"><button class="sarrow l" id="catL" type="button" aria-label="Scroll categories left">&#8249;</button></span><div class="catbar-inner" id="cat-row"></div><span class="catslot"><button class="sarrow r" id="catR" type="button" aria-label="Scroll categories right">&#8250;</button></span></div>
 </div>
-<div class="catbar" id="country-bar"><div class="catwrap"><span class="catslot"><button class="sarrow l" id="ctryL" type="button" aria-label="Scroll countries left">&#8249;</button></span><div class="catbar-inner" id="ctry-row"></div><span class="catslot"><button class="sarrow r" id="ctryR" type="button" aria-label="Scroll countries right">&#8250;</button></span></div></div>
 <div class="subbar" id="sub-row"></div>
 
 <main>
@@ -304,7 +306,7 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
 /* ================= Worldqo Ratings — static board ================= */
 var CATEGORIES = ["Movies","Mobiles & Electronics","Fashion Brands","Online Shopping","Food & Restaurants","Apps & Services","Cars & Bikes","Hotels, Airlines & Travel","Home Appliances","Hospitals & Healthcare","Insurance","Companies & MNCs","Banks & Finance","Education","Real Estate","Other"];
 var EXTRA_SUBCHIPS = {"Hotels, Airlines & Travel":["Flights","Hotels","Holiday Packages","Travel Booking Sites"]};
-var COUNTRIES = ["Worldwide","UAE","India","USA","UK","Saudi Arabia","Qatar","Kuwait","Oman","Singapore","Malaysia","Sri Lanka","Pakistan","Bangladesh","Canada","Australia"];
+var COUNTRIES = ["Worldwide","Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czechia","Denmark","Djibouti","Dominica","Dominican Republic","DR Congo","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","UAE","UK","USA","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
 
 var ITEMS = [
 {id:"xiaomi-17t",country:"Worldwide",name:"Xiaomi 17T",cat:"Mobiles & Electronics",sub:"Phones",blurb:"A flagship-style smartphone — rate the phone itself: battery, camera, screen, value for money."},
@@ -450,18 +452,10 @@ var grid=document.getElementById("grid"), emptyState=document.getElementById("em
     boardTitle=document.getElementById("board-title"), boardView=document.getElementById("board-view"),
     detailView=document.getElementById("detail-view"), subRow=document.getElementById("sub-row");
 
-/* country filter chips (All + curated countries) */
-var ctryRow=document.getElementById("ctry-row");
-function renderCountries(){
-  ctryRow.innerHTML="";
-  [{v:"",t:"🌍 All countries"}].concat(COUNTRIES.map(function(c){return{v:c,t:c};})).forEach(function(o){
-    var b=document.createElement("button");
-    b.type="button"; b.className="chip"+(state.country===o.v?" active":""); b.textContent=o.t;
-    b.addEventListener("click",function(){state.country=o.v;renderCountries();renderBoard();});
-    ctryRow.appendChild(b);
-  });
-}
-renderCountries();
+/* country filter options (full world list) */
+var countrySel=document.getElementById("country-filter");
+COUNTRIES.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c;countrySel.appendChild(o);});
+countrySel.addEventListener("change",function(){state.country=this.value;renderBoard();});
 document.getElementById("search").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();renderBoard();});
 
 /* ---------- category chips ---------- */
@@ -686,7 +680,7 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script>
-(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);function pos(el){return el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;}function step(d){var kids=row.children,stops=[],i,cur=row.scrollLeft,target=null;for(i=0;i<kids.length;i++){stops.push(Math.max(0,pos(kids[i])-6));}if(d>0){for(i=0;i<stops.length;i++){if(stops[i]>cur+4){target=stops[i];break;}}}else{for(i=stops.length-1;i>=0;i--){if(stops[i]<cur-4){target=stops[i];break;}}}if(target===null){target=d>0?row.scrollWidth-row.clientWidth:0;}row.scrollTo({left:target,behavior:'smooth'});setTimeout(function(){if(Math.abs(row.scrollLeft-target)>2){row.scrollTo({left:target,behavior:'auto'});if(Math.abs(row.scrollLeft-target)>2){row.scrollLeft=target;}}},500);}l.addEventListener('click',function(){step(-1);});r.addEventListener('click',function(){step(1);});u();setTimeout(u,400);setTimeout(u,1200);setTimeout(u,2500);}wire(document.getElementById('cat-row'),document.getElementById('catL'),document.getElementById('catR'));wire(document.getElementById('ctry-row'),document.getElementById('ctryL'),document.getElementById('ctryR'));})();
+(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);function pos(el){return el.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;}function step(d){var kids=row.children,stops=[],i,cur=row.scrollLeft,target=null;for(i=0;i<kids.length;i++){stops.push(Math.max(0,pos(kids[i])-6));}if(d>0){for(i=0;i<stops.length;i++){if(stops[i]>cur+4){target=stops[i];break;}}}else{for(i=stops.length-1;i>=0;i--){if(stops[i]<cur-4){target=stops[i];break;}}}if(target===null){target=d>0?row.scrollWidth-row.clientWidth:0;}row.scrollTo({left:target,behavior:'smooth'});setTimeout(function(){if(Math.abs(row.scrollLeft-target)>2){row.scrollTo({left:target,behavior:'auto'});if(Math.abs(row.scrollLeft-target)>2){row.scrollLeft=target;}}},500);}l.addEventListener('click',function(){step(-1);});r.addEventListener('click',function(){step(1);});u();setTimeout(u,400);setTimeout(u,1200);setTimeout(u,2500);}wire(document.getElementById('cat-row'),document.getElementById('catL'),document.getElementById('catR'));})();
 </script>
 
 <style>
