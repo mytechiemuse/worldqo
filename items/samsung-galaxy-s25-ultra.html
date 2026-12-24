@@ -145,6 +145,34 @@ ratings: every score on the board was posted by a real visitor, and new opinions
     <li>Post it — your rating helps the next person choose well.</li>
   </ol>
   <a class="cta" href="../?item=samsung-galaxy-s25-ultra">★ Rate Samsung Galaxy S25 Ultra on Worldqo</a>
+  <style>
+.share-row{margin:8px 0 2px}
+.share-btn{display:inline-block;background:var(--surface);color:var(--ink);border:1.5px solid var(--gold-bright);font-weight:700;font-family:Sora,sans-serif;font-size:.92rem;padding:9px 16px;border-radius:10px;cursor:pointer;box-shadow:var(--shadow)}
+.share-btn:hover{filter:brightness(1.04)}
+.share-fb{font-size:.92rem;margin-left:8px}
+.share-link{background:none;border:none;color:var(--gold);font-weight:700;cursor:pointer;font-size:.92rem;padding:0;text-decoration:underline;font-family:inherit}
+#wq-share-done{color:#2E7D32;font-weight:700}
+</style>
+  <p class="share-row"><button type="button" class="share-btn" id="wq-share" data-name="Samsung Galaxy S25 Ultra" data-url="https://mytechiemuse.github.io/worldqo/?item=samsung-galaxy-s25-ultra">&#8599; Share</button><span class="share-fb" id="wq-share-fb" hidden> <a href="https://wa.me/?text=Rate%20Samsung%20Galaxy%20S25%20Ultra%20on%20Worldqo%20Ratings%20%E2%AD%90%20https%3A//mytechiemuse.github.io/worldqo/%3Fitem%3Dsamsung-galaxy-s25-ultra" target="_blank" rel="noopener">Share on WhatsApp</a> &middot; <button type="button" class="share-link" id="wq-share-copy">Copy link</button> <span id="wq-share-done" hidden>Copied &#10003;</span></span></p>
+
+<script>
+(function(){
+  var btn=document.getElementById('wq-share'); if(!btn) return;
+  var url=btn.getAttribute('data-url'), name=btn.getAttribute('data-name');
+  var text='Rate '+name+' on Worldqo Ratings \u2B50';
+  btn.addEventListener('click',function(){
+    if(navigator.share){ navigator.share({title:'Worldqo Ratings',text:text,url:url}).catch(function(){}); return; }
+    var fb=document.getElementById('wq-share-fb'); if(fb) fb.hidden=false;
+  });
+  var cp=document.getElementById('wq-share-copy');
+  if(cp){ cp.addEventListener('click',function(){
+    function done(){ var d=document.getElementById('wq-share-done'); if(d){ d.hidden=false; setTimeout(function(){d.hidden=true;},2000); } }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(ta); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(fallback); } else { fallback(); }
+  });}
+})();
+</script>
+
 </div>
 <h2>More in Mobiles &amp; Electronics</h2>
 <div class="cards"><div class="card"><div class="nm"><a href="../items/xiaomi-17t.html">Xiaomi 17T</a></div><div class="sb">Phones</div><p>A flagship-style smartphone — rate the phone itself: battery, camera, screen, value for money.</p><a href="../items/xiaomi-17t.html">Read reviews &amp; rate →</a></div></div>
