@@ -317,6 +317,25 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
 .side-promo:hover .sp-t{transform:translateY(-2px)}
 .side-promo .sp-hint{color:var(--muted);font-size:.85rem;line-height:1.45}
 .side-promo .sp-tag{color:var(--gold);font-weight:800;font-size:.95rem;line-height:1.4}
+/* ---------- Left panel: Gearqo FREE redesign (vivid gradient, owner brief 2026-12-24) ---------- */
+@media (min-width:1700px){
+  .side-gear{background:linear-gradient(165deg,#6d28d9 0%,#2563eb 34%,#0891b2 62%,#059669 84%,#d97706 118%);border-radius:20px;padding:16px 12px 18px;color:#fff;box-shadow:0 14px 34px rgba(11,21,48,.30)}
+  .side-gear .sa-tag{color:#fff;border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.16)}
+  .side-gear .gq-lift{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;transition:transform .25s ease}
+  .side-gear:hover .gq-lift{transform:translateY(-3px)}
+  .side-gear .gq-name{font-family:'Sora',system-ui,sans-serif;font-size:1.5rem;font-weight:800;line-height:1.05;color:#fff;letter-spacing:.01em}
+  .side-gear .gq-head{font-size:.92rem;font-weight:600;line-height:1.3;color:rgba(255,255,255,.94)}
+  .side-gear .gq-free{font-family:'Sora',system-ui,sans-serif;font-size:2.85rem;font-weight:800;line-height:.95;letter-spacing:.01em;color:#ffe259;text-shadow:0 2px 16px rgba(0,0,0,.28)}
+  .side-gear .gq-line{font-size:.85rem;line-height:1.5;color:rgba(255,255,255,.95)}
+  .side-gear .gq-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .side-gear .gq-chip{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.68rem;font-weight:700;padding:5px 3px;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;white-space:nowrap}
+  .side-gear .gq-chip svg{width:13px;height:13px;flex:none}
+  .side-gear .gq-cta{margin-top:2px;background:#fff;color:#1d2a52;font-weight:800;font-size:.95rem;line-height:1;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+}
+@media (prefers-reduced-motion:reduce){
+  .side-gear .gq-lift{transition:none}
+  .side-gear:hover .gq-lift{transform:none}
+}
 </style>
 </head>
 <body>
@@ -468,12 +487,21 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
   </section>
 </main>
 
-<a class="side-ad side-ad-l" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 100+ free tools for every profession">
+<a class="side-ad side-ad-l side-gear" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 161 tools, all free">
   <span class="sa-tag">AD</span>
-  <span class="sa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e9c883" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg></span>
-  <span class="sa-name">Gearqo</span>
-  <span class="sa-line">100+ free tools for every profession</span>
-  <span class="sa-cta">Try it free →</span>
+  <span class="gq-lift">
+    <span class="gq-name">Gearqo</span>
+    <span class="gq-head">Every tool you need is</span>
+    <span class="gq-free">FREE!</span>
+    <span class="gq-line"><strong>161 tools</strong> — free for everyone.<br>No sign-up. No catch.</span>
+    <span class="gq-chips">
+      <span class="gq-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/></svg>PDF Tools</span>
+      <span class="gq-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5-9 9"/></svg>Images</span>
+      <span class="gq-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculators</span>
+      <span class="gq-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/></svg>Converters</span>
+    </span>
+    <span class="gq-cta">Try it free →</span>
+  </span>
 </a>
 <a class="side-ad side-ad-r side-promo" href="#board-view" aria-label="Worldqo Ratings — rate anything, honestly">
   <span class="sa-name sp-name">Worldqo Ratings</span>
@@ -723,10 +751,15 @@ function itemMatches(it){
   }
   return true;
 }
+/* Prominence order (owner, 2026-12-24): biggest global brands/products first in every
+   listing. Lower number = shown earlier. Items not listed here sort after ranked ones,
+   keeping their ITEMS order. Give new items a rank here to slot them in. */
+var PROM={"amazon":1,"kfc":2,"mcdonalds":3,"netflix":4,"samsung-galaxy-s25-ultra":5,"emirates":6,"rolex":7,"louis-vuitton":8,"toyota-innova":9,"avengers-endgame":10,"temu":11,"amazon-prime-video":12,"dyson-v15-detect":13,"philips-air-fryer":14,"cartier":15,"casio":16,"omega":17,"burberry":18,"seiko":19,"tcs":20,"hdfc-bank":21,"xiaomi-17t":22,"coursera":23,"emaar-properties":24,"emirates-nbd":25,"noon":26,"talabat":27,"jailer":28,"britannia-biscuits":29,"aster-hospital":30,"apollo-pharmacy":31,"tanishq":32,"joyalukkas":33,"sukoon-insurance":34,"chicking":35};
+function promRank(it){var r=PROM[it.id];return (typeof r==="number")?r:9999;}
 function renderBoard(){
   document.getElementById("stat-opinions").textContent=totalOpinions();
   document.getElementById("stat-items").textContent=ITEMS.length;
-  var list=ITEMS.filter(itemMatches);
+  var list=ITEMS.filter(itemMatches).sort(function(a,b){var d=promRank(a)-promRank(b);return d!==0?d:ITEMS.indexOf(a)-ITEMS.indexOf(b);});
   boardTitle.textContent = state.cat==="All" ? (state.q?"Search results":"All items") : state.cat;
   grid.innerHTML="";
   list.forEach(function(it){
