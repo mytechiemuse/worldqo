@@ -241,7 +241,7 @@ html[data-theme="dark"] .submit-btn{background:var(--gold-bright);color:#171923}
 /* ---------- Side panels (Gearqo only — owner rule; slim, no box, no billboard) ---------- */
 .side-ad{display:none}
 @media (min-width:1800px){
-  .side-ad{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:fixed;top:50%;transform:translateY(-50%);width:250px;padding:6px 4px;z-index:46;background:transparent;border:0;box-shadow:none;text-decoration:none}
+  .side-ad{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;position:fixed;top:717px;width:250px;padding:6px 4px;z-index:46;background:transparent;border:0;box-shadow:none;text-decoration:none}
   .side-ad-l{left:calc((100vw - 1180px)/4 - 125px)}
   .side-ad-r{right:calc((100vw - 1180px)/4 - 125px)}
   body.detail-open .side-ad{display:none}
@@ -1325,6 +1325,36 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
       });
     }
   }catch(e){}
+})();
+</script>
+<script>
+/* Side panels: tops align with the board grid's first row; on scroll they stick
+   below the sticky category bar for the whole page (owner brief 2026-12-24). */
+(function(){
+  var panels = [].slice.call(document.querySelectorAll('.side-ad'));
+  var grid = document.getElementById('grid');
+  var bar = document.querySelector('.catbar');
+  if(!panels.length || !grid || !bar) return;
+  var ticking = false;
+  function place(){
+    ticking = false;
+    if(document.body.classList.contains('detail-open')) return;
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var gridTop = grid.getBoundingClientRect().top + sy;
+    var floor = bar.offsetHeight + 12;
+    for(var i=0;i<panels.length;i++){
+      var p = panels[i];
+      if(window.getComputedStyle(p).display === 'none') continue;
+      var y = gridTop - sy;
+      if(y < floor) y = floor;
+      p.style.top = y + 'px';
+    }
+  }
+  function onScroll(){ if(!ticking){ ticking = true; window.requestAnimationFrame(place); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', place);
+  place();
 })();
 </script>
 </body>
