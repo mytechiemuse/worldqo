@@ -365,6 +365,267 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
 }
 </style>
 <script src="./logos.js" defer></script>
+<style id="wq-dark">
+:root{
+  --bg:#0E0F14; --surface:#191B23; --surface2:#12141B; --ink:#F3F0E6; --muted:#9BA1B5;
+  --gold:#E4C46A; --gold-bright:#F0D488; --border:#262B3A; --chip:#1E212C; --chip-ink:#E9E5D6;
+  --star:#E4C46A; --danger:#E07A6E; --ok:#6FCF97; --held:#2E2A18;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 28px rgba(0,0,0,.50),0 28px 54px -14px rgba(0,0,0,.60);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 26px 56px rgba(0,0,0,.60),0 44px 76px -18px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(180deg,#1D2029,#16181F);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --glow-a:rgba(228,196,106,.10); --glow-b:rgba(64,86,160,.12);
+}
+html[data-theme="dark"]{
+  --bg:#0E0F14; --surface:#191B23; --surface2:#12141B; --ink:#F3F0E6; --muted:#9BA1B5;
+  --gold:#E4C46A; --gold-bright:#F0D488; --border:#262B3A; --chip:#1E212C; --chip-ink:#E9E5D6;
+  --star:#E4C46A; --danger:#E07A6E; --ok:#6FCF97; --held:#2E2A18;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 28px rgba(0,0,0,.50),0 28px 54px -14px rgba(0,0,0,.60);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 26px 56px rgba(0,0,0,.60),0 44px 76px -18px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(180deg,#1D2029,#16181F);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --glow-a:rgba(228,196,106,.10); --glow-b:rgba(64,86,160,.12);
+}
+
+/* ===== Worldqo premium dark — PREVIEW overrides ===== */
+#theme-toggle{display:none!important}
+body{background-color:#0E0F14}
+.topbar{background:#07080C;color:#C9CEDD}
+.hero{
+  background-image:radial-gradient(660px 320px at 88% -70px,rgba(228,196,106,.16),transparent 62%),
+    radial-gradient(580px 320px at 4% 118%,rgba(70,96,180,.14),transparent 62%),
+    linear-gradient(155deg,#171B28,#0C0E13 65%,#090A0E);
+  border-color:rgba(228,196,106,.35); color:#F3F0E6;
+}
+.hero p{color:#B9BED2}
+.stat{border-color:rgba(228,196,106,.25)}
+.wq-head-actions{display:flex;gap:10px;align-items:center;flex:none}
+.wq-write-btn{
+  background:linear-gradient(180deg,#F0D488,#E4C46A); color:#171923; border:none; border-radius:999px;
+  padding:10px 18px; font-family:'Sora',sans-serif; font-weight:700; font-size:.92rem; cursor:pointer;
+  box-shadow:0 6px 18px rgba(228,196,106,.35); white-space:nowrap;
+}
+.wq-write-btn:active{transform:scale(.97)}
+/* large search */
+.controls .search-wrap input#search{
+  padding:16px 20px; font-size:1.05rem; border-radius:14px; background:#101218; border-color:#2C3145;
+}
+.controls .search-wrap input#search:focus{border-color:var(--gold); outline:none; box-shadow:0 0 0 3px rgba(228,196,106,.25)}
+select#country-filter{background:#101218;border-color:#2C3145}
+/* gold submit / CTA buttons */
+.submit-btn{
+  background:linear-gradient(180deg,#F0D488,#E4C46A); color:#171923;
+  box-shadow:0 8px 22px rgba(228,196,106,.30);
+}
+/* featured item */
+.wq-featured{max-width:1180px;margin:22px auto 0;padding:0 16px}
+.wq-f-card{
+  position:relative; background:var(--card-bg); border:1px solid rgba(228,196,106,.45); border-radius:20px;
+  padding:20px; box-shadow:var(--shadow-lg), var(--card-inset); cursor:pointer;
+}
+.wq-f-tag{
+  position:absolute; top:14px; right:14px; background:linear-gradient(180deg,#F0D488,#E4C46A); color:#171923;
+  font-family:'Sora',sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.04em;
+  padding:5px 11px; border-radius:999px;
+}
+.wq-f-main{display:flex; gap:16px; align-items:flex-start}
+.wq-f-logo{width:84px!important;height:84px!important;border-radius:18px!important;flex:none}
+.wq-f-logo img{max-width:100%;max-height:100%}
+.wq-f-name{font-family:'Sora',sans-serif;font-weight:800;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+.wq-f-meta{color:var(--muted);font-size:.85rem;font-weight:600;margin-top:3px}
+.wq-f-stars{color:var(--gold);font-size:1.08rem;letter-spacing:.06em;margin-top:6px}
+.wq-f-stars b{color:var(--ink);letter-spacing:0}
+.wq-f-blurb{color:var(--muted);font-size:.93rem;line-height:1.5;margin:7px 0 0;max-width:560px}
+.wq-f-cta{
+  margin-top:16px; background:linear-gradient(180deg,#F0D488,#E4C46A); color:#171923; border:none;
+  border-radius:12px; padding:12px 22px; font-family:'Sora',sans-serif; font-weight:700; font-size:.95rem; cursor:pointer;
+  box-shadow:0 6px 18px rgba(228,196,106,.30);
+}
+/* photo category tiles (relocated hero tiles) */
+.wq-cats{max-width:1180px;margin:28px auto 0;padding:0 16px}
+.wq-cats .hero-tiles{margin-top:2px}
+/* house promo: keep dark, gold frame to match */
+.house-ad{background:linear-gradient(135deg,#101319,#0B0D12);border-color:rgba(228,196,106,.45)}
+@media (max-width:560px){
+  .wq-write-btn{padding:8px 13px;font-size:.82rem}
+  .logo-name{font-size:1.22rem}
+  .logo-mark{width:44px;height:44px}
+  .wq-f-logo{width:68px!important;height:68px!important}
+  .wq-f-name{font-size:1.25rem}
+  .wq-f-cta{width:100%}
+}
+</style>
+<style id="wq-dark-v2">
+:root{
+  --shadow:0 1px 2px rgba(0,0,0,.50),0 10px 24px rgba(0,0,0,.42),0 26px 50px -12px rgba(0,0,0,.55);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.55),0 52px 90px -20px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(165deg,#232630 0%,#191B23 52%,#12141B 100%);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35);
+}
+html[data-theme="dark"]{
+  --shadow:0 1px 2px rgba(0,0,0,.50),0 10px 24px rgba(0,0,0,.42),0 26px 50px -12px rgba(0,0,0,.55);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.55),0 52px 90px -20px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(165deg,#232630 0%,#191B23 52%,#12141B 100%);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35);
+}
+
+/* ===== Worldqo premium dark v2 — elevation layer ===== */
+
+/* ---- HEADER: grander WR mark + richer gold button ---- */
+.logo-mark{
+  width:64px;height:64px;border-radius:18px;font-size:1.85rem;
+  background:radial-gradient(130% 130% at 28% 16%,#31364F 0%,#1D2030 52%,#12141D 100%);
+  border:1px solid rgba(228,196,106,.55);color:#F0D488;
+  box-shadow:0 14px 30px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 7px rgba(0,0,0,.45),
+    0 0 24px rgba(228,196,106,.13);
+}
+.logo-name{font-size:1.5rem;letter-spacing:-.01em}
+.wq-write-btn{
+  background:linear-gradient(180deg,#F7E38B 0%,#EBCB6D 42%,#D9B558 78%,#C49A3F 100%);
+  box-shadow:0 10px 24px rgba(228,196,106,.38),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(122,84,8,.40);
+  padding:11px 20px;font-size:.95rem;
+}
+
+/* ---- HERO: layered stage, gold glow, bigger headline, one-time shine ---- */
+.hero{
+  background-image:
+    radial-gradient(720px 340px at 50% -90px,rgba(228,196,106,.30),transparent 62%),
+    radial-gradient(560px 260px at 50% 34%,rgba(228,196,106,.08),transparent 65%),
+    radial-gradient(660px 320px at 90% -70px,rgba(228,196,106,.13),transparent 62%),
+    radial-gradient(580px 340px at 2% 118%,rgba(70,96,180,.15),transparent 62%),
+    linear-gradient(158deg,#181C29 0%,#0D0F16 62%,#090A0E 100%);
+  border-color:rgba(228,196,106,.45);
+  box-shadow:0 34px 68px rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.40),
+    inset 0 1px 0 rgba(246,226,122,.28),inset 0 -22px 38px rgba(0,0,0,.28);
+  padding:48px 24px 36px;
+}
+.hero h1{
+  font-size:clamp(2.4rem,9vw,3.7rem);line-height:1.07;letter-spacing:-.018em;
+  text-shadow:0 3px 26px rgba(0,0,0,.50);
+}
+.hero h1 em{
+  background:linear-gradient(100deg,#B9892E 0%,#E4C46A 32%,#F7E38B 50%,#E4C46A 68%,#C49A3F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 em .shine-txt{opacity:1;animation:wq2shine 1.9s cubic-bezier(.35,0,.2,1) .5s 1 both}
+@keyframes wq2shine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+@media (prefers-reduced-motion: reduce){
+  .shine-txt{animation:none!important;opacity:0!important}
+}
+.hero p{font-size:1.02rem;line-height:1.62;color:#C3C9DA}
+
+/* ---- stat chips: glassy pills, gold-gradient numerals ---- */
+.stat{
+  border-radius:999px;padding:11px 20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 55%,rgba(228,196,106,.07));
+  border:1px solid rgba(228,196,106,.40);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -8px 14px rgba(0,0,0,.20),0 12px 26px rgba(0,0,0,.38);
+}
+.stat b{
+  font-size:1.18rem;
+  background:linear-gradient(180deg,#F7E38B 0%,#E4C46A 58%,#C49A3F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ---- search: deeper well, gold focus halo ---- */
+.controls .search-wrap input#search{
+  padding:18px 22px;font-size:1.08rem;border-radius:16px;
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.50),0 12px 26px rgba(0,0,0,.35);
+}
+.controls .search-wrap input#search:focus{box-shadow:0 0 0 4px rgba(228,196,106,.22),inset 0 2px 7px rgba(0,0,0,.50)}
+
+/* ---- CARDS: gradient surface, layered depth, glowing gold stars, refined logo ring ---- */
+#grid .card{
+  border-radius:20px;border-color:#2B3044;
+  box-shadow:var(--card-inset),var(--shadow);
+}
+.card .stars{color:var(--gold);font-size:1.06rem;text-shadow:0 0 12px rgba(228,196,106,.45),0 0 3px rgba(228,196,106,.55)}
+.card .stars .dim{text-shadow:none}
+.monogram.logo{
+  border:1px solid rgba(228,196,106,.38);
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),0 9px 20px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(255,255,255,.95),inset 0 -3px 6px rgba(122,95,32,.14);
+}
+.monogram{
+  background:linear-gradient(145deg,#2E3247,#1B1E2B);
+  border-color:rgba(228,196,106,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -3px 6px rgba(0,0,0,.35),0 9px 20px rgba(0,0,0,.42);
+}
+
+/* ---- FEATURED: grander stage, corner ribbon, bigger tile + star row ---- */
+.wq-f-card{
+  overflow:hidden;padding:28px 26px;border-radius:24px;
+  background:
+    radial-gradient(640px 240px at 88% -70px,rgba(228,196,106,.16),transparent 62%),
+    linear-gradient(165deg,#242834 0%,#191B23 55%,#12141B 100%);
+  border-color:rgba(228,196,106,.55);
+  box-shadow:var(--shadow-lg),var(--card-inset);
+}
+.wq-f-tag{
+  top:24px;right:-42px;left:auto;transform:rotate(38deg);
+  padding:6px 44px;border-radius:0;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  background:linear-gradient(180deg,#F7E38B 0%,#E4C46A 55%,#C49A3F 100%);color:#171923;
+  box-shadow:0 5px 12px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.wq-f-logo{width:104px!important;height:104px!important;border-radius:22px!important}
+.wq-f-name{font-size:1.68rem}
+.wq-f-meta{margin-top:5px}
+.wq-f-stars{font-size:1.3rem;margin-top:9px;text-shadow:0 0 14px rgba(228,196,106,.40)}
+.wq-f-stars b{font-size:1.22rem}
+.wq-f-blurb{font-size:.97rem;margin-top:10px;max-width:600px}
+.wq-f-cta{
+  margin-top:20px;padding:14px 28px;border-radius:14px;font-size:1rem;
+  background:linear-gradient(180deg,#F7E38B 0%,#EBCB6D 42%,#D9B558 78%,#C49A3F 100%);
+  box-shadow:0 10px 24px rgba(228,196,106,.35),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(122,84,8,.40);
+}
+
+/* ---- CATEGORY TILES: full-bleed photo, dark gradient, label baked at bottom ---- */
+.htile{
+  position:relative;width:108px;height:122px;padding:0;border-radius:22px;overflow:hidden;flex:none;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 26px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.htile img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;
+}
+.htile::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,9,15,.02) 34%,rgba(8,8,14,.46) 68%,rgba(5,5,10,.90) 100%);
+}
+.htile span{
+  position:absolute;left:5px;right:5px;bottom:10px;z-index:2;text-align:center;
+  font-size:.66rem;letter-spacing:.15em;color:#FFF6DC;text-shadow:0 1px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);
+}
+
+/* ---- section headings: gold rule ---- */
+.section-title{position:relative;padding-left:17px;font-size:1.42rem}
+.section-title::before{
+  content:'';position:absolute;left:0;top:.16em;bottom:.16em;width:4px;border-radius:3px;
+  background:linear-gradient(180deg,#F7E38B,#C49A3F);box-shadow:0 0 12px rgba(228,196,106,.40);
+}
+
+/* ---- house promo + footer: matching gold hairlines ---- */
+.house-ad{box-shadow:var(--shadow),0 0 0 1px rgba(0,0,0,.3),0 0 26px rgba(228,196,106,.07)}
+footer{border-top:1px solid rgba(228,196,106,.20)}
+
+@media (max-width:560px){
+  .logo-mark{width:50px;height:50px;border-radius:15px;font-size:1.45rem}
+  .logo-name{font-size:1.3rem}
+  .hero{padding:38px 18px 30px}
+  .wq-f-card{padding:24px 20px}
+  .wq-f-logo{width:78px!important;height:78px!important;border-radius:19px!important}
+  .wq-f-name{font-size:1.38rem}
+  .wq-f-stars{font-size:1.14rem}
+  .wq-f-tag{top:19px;right:-40px;padding:5px 40px}
+  .htile{width:98px;height:112px;border-radius:20px}
+}
+
+/* live: cookie banner accent aligned to the premium-dark gold */
+#wq-consent{border-color:rgba(228,196,106,.38)}
+#wq-consent a{color:#F0D488}
+#wq-consent .ok{background:linear-gradient(180deg,#F7E38B,#E4C46A 55%,#C49A3F);border-color:#C49A3F;color:#171923}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -382,11 +643,11 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
       <div class="logo-tag">Rate anything. <span class="lt-h">Honestly.</span></div>
     </div>
   </a>
-  <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light mode">🌙 Dark</button>
+  <div class="wq-head-actions"><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light mode">🌙 Dark</button><button class="wq-write-btn" id="wq-write" type="button" aria-label="Write a review">&#9998; Write a review</button></div>
 </div>
 
 <div class="hero" id="hero">
-  <h1>Rate Anything. <em>Honestly.<span class="shine-clip" aria-hidden="true"><span class="shine-txt">Honestly.</span></span></em></h1>
+  <h1>Know before you <em>choose.<span class="shine-clip" aria-hidden="true"><span class="shine-txt">choose.</span></span></em></h1>
   <p>Phones, food, airlines, hospitals, apps, jewellery — if people buy it or use it, it can be rated here. Read real opinions, share yours, help the next person choose well.</p>
   <div class="hero-tiles" aria-hidden="true">
     <div class="htrack">
@@ -1945,5 +2206,84 @@ document.getElementById('wq-consent-ok').addEventListener('click',function(){don
 document.getElementById('wq-consent-no').addEventListener('click',function(){done('declined');});
 })();
 </script>
+
+<script id="wq-preview-js">
+(function(){
+  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  function openIt(id){ if(typeof openItem==='function'){ openItem(id); } else { location.assign('?item='+encodeURIComponent(id)); } }
+  ready(function(){ setTimeout(function(){
+    var controls = document.getElementById('controls');
+    if(!controls || !controls.parentNode) return;
+    /* ---- (4) Featured item: Xiaomi 17T (the only item with a real review) ---- */
+    var logoHtml = '<div class="monogram wq-f-logo">X</div>';
+    try{ if(typeof LOGOS!=='undefined' && LOGOS['xiaomi-17t']){
+      logoHtml = '<div class="monogram logo wq-f-logo"><img src="'+LOGOS['xiaomi-17t']+'" alt="Xiaomi logo"></div>';
+    }}catch(e){}
+    var feat = document.createElement('section');
+    feat.className = 'wq-featured'; feat.id = 'wq-featured'; feat.setAttribute('aria-label','Featured item');
+    feat.innerHTML =
+      '<div class="wq-f-card" id="wq-f-card">' +
+        '<div class="wq-f-tag">&#9733; Featured</div>' +
+        '<div class="wq-f-main">' + logoHtml +
+          '<div class="wq-f-txt">' +
+            '<div class="wq-f-name">Xiaomi 17T</div>' +
+            '<div class="wq-f-meta">Mobiles &amp; Electronics &middot; Phones &middot; &#127758; Worldwide</div>' +
+            '<div class="wq-f-stars" id="wq-f-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <b>5.0</b> &middot; 1 rating</div>' +
+            '<p class="wq-f-blurb">A flagship-style smartphone \u2014 rate the phone itself: battery, camera, screen, value for money.</p>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="wq-f-cta" id="wq-f-cta">&#9733; Rate Xiaomi 17T</button>' +
+      '</div>';
+    controls.parentNode.insertBefore(feat, controls.nextSibling);
+    /* paint the featured stars from the real /summary data (same values the cards use) */
+    fetch('https://worldqo-api.zorvantiqzorvantiq.workers.dev/summary')
+      .then(function(r){ return r.json(); })
+      .then(function(s){
+        var it = s && s.items && s.items['Xiaomi 17T']; var el = document.getElementById('wq-f-stars');
+        if(it && el){
+          var full = Math.max(0, Math.min(5, Math.round(it.average)));
+          var stars = '\u2605'.repeat(full) + '\u2606'.repeat(5-full);
+          el.innerHTML = stars + ' <b>' + Number(it.average).toFixed(1) + '</b> &middot; ' + it.count + (it.count===1 ? ' rating' : ' ratings');
+        }
+      }).catch(function(){});
+    document.getElementById('wq-f-card').addEventListener('click', function(){ openIt('xiaomi-17t'); });
+    /* ---- (5) Photo category tiles: relocate the hero photo strip below Featured ---- */
+    var tiles = document.querySelector('.hero-tiles');
+    if(tiles){
+      var sec = document.createElement('section');
+      sec.className = 'wq-cats'; sec.id = 'wq-cats';
+      sec.innerHTML = '<h2 class="section-title">Browse categories</h2>';
+      feat.parentNode.insertBefore(sec, feat.nextSibling);
+      tiles.removeAttribute('aria-hidden');
+      sec.appendChild(tiles);
+      var map = {'Movies':'Movies','Phones':'Mobiles & Electronics','Food':'Food & Restaurants',
+                 'Cars':'Cars & Bikes','Hotels':'Hotels, Airlines & Travel','Shopping':'Online Shopping'};
+      tiles.querySelectorAll('.htile').forEach(function(t){
+        var sp = t.querySelector('span'); var label = sp ? sp.textContent.trim() : '';
+        t.style.cursor = 'pointer'; t.setAttribute('role','button'); t.setAttribute('tabindex','0');
+        t.addEventListener('click', function(){
+          if(label === 'Top rated'){
+            var s2 = document.getElementById('top-rated-sec');
+            if(s2) s2.scrollIntoView({behavior:'smooth'});
+            return;
+          }
+          var cat = map[label]; if(!cat) return;
+          document.querySelectorAll('#cat-row .chip').forEach(function(c){
+            if(c.textContent.trim() === cat){
+              c.click();
+              var bar = document.querySelector('.catbar');
+              if(bar) bar.scrollIntoView({behavior:'smooth'});
+            }
+          });
+        });
+      });
+    }
+    /* ---- header "Write a review" -> opens the featured item's review form ---- */
+    var wb = document.getElementById('wq-write');
+    if(wb) wb.addEventListener('click', function(){ openIt('xiaomi-17t'); });
+  }, 80); });
+})();
+</script>
+
 </body>
 </html>
