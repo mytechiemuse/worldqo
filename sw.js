@@ -5,7 +5,7 @@
    Cross-origin requests go straight to the network, never intercepted. */
 'use strict';
 
-var CACHE = 'worldqo-v46';
+var CACHE = 'worldqo-v47';
 var CORE = [
   './',
   './index.html',
