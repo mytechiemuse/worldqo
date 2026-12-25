@@ -35,8 +35,9 @@
   }
 }
 </script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('wqCookieConsent')==='accepted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S4CNQYR9S9"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S4CNQYR9S9');</script>
+<script>gtag('js',new Date());gtag('config','G-S4CNQYR9S9');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-568221988675690" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1928,7 +1929,7 @@ function lift(){var bar=document.getElementById('pwaBar');if(bar&&bar.style.disp
 lift();
 requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('show');});});
 var iv=setInterval(lift,1200);
-function done(v){try{localStorage.setItem(K,v);}catch(e){}clearInterval(iv);b.classList.remove('show');setTimeout(function(){b.hidden=true;},380);}
+function done(v){try{localStorage.setItem(K,v);}catch(e){}if(window.gtag){gtag('consent','update',v==='accepted'?{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}:{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}clearInterval(iv);b.classList.remove('show');setTimeout(function(){b.hidden=true;},380);}
 document.getElementById('wq-consent-ok').addEventListener('click',function(){done('accepted');});
 document.getElementById('wq-consent-no').addEventListener('click',function(){done('declined');});
 })();
