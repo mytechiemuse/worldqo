@@ -580,6 +580,12 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
       <li>See something wrong? Use the Report button on any opinion and it will be checked.</li>
     </ul>
     <p class="disclaimer">Worldqo Ratings is a public opinion board. All ratings and opinions published here are the views of their individual authors, not of Worldqo, and Worldqo does not endorse or verify them. Ratings reflect personal experiences, which can differ from person to person. Brand logos and names belong to their respective owners; their use here identifies the subject of public reviews only and implies no affiliation or endorsement.</p>
+    <nav class="foot-pages" aria-label="Site information">
+      <p class="fc-links"><a href="privacy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms of Use</a> ·
+      <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a></p>
+    </nav>
     <p class="foot-brand">© <span id="year"></span> <b>Worldqo Ratings</b> — World Quick Opinion. Built for honest buyers, everywhere.</p>
   </div>
 </footer>
@@ -1898,6 +1904,33 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
   window.addEventListener('resize', onScroll);
   window.addEventListener('load', place);
   place();
+})();
+</script>
+<style>
+#wq-consent[hidden]{display:none}
+#wq-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:880px;margin:0 auto;background:#171923;color:#F2EDDF;border:1px solid #3A3F55;border-radius:14px;box-shadow:0 12px 32px rgba(23,25,35,.28);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+#wq-consent.show{opacity:1;transform:translateY(0)}
+#wq-consent p{margin:0;flex:1 1 250px;font-size:.92rem;line-height:1.5}
+#wq-consent a{color:#E9CE7A}
+#wq-consent .row{display:flex;gap:8px}
+#wq-consent button{font-family:Sora,sans-serif;font-weight:700;font-size:.9rem;border-radius:10px;padding:9px 16px;cursor:pointer}
+#wq-consent .ok{background:#C9A227;color:#171923;border:1px solid #C9A227}
+#wq-consent .no{background:transparent;color:#F2EDDF;border:1px solid #5D6172}
+</style>
+<div id="wq-consent" role="region" aria-label="Cookie notice" hidden>
+  <p>We use cookies for visitor analytics (Google Analytics) and ads (Google AdSense). See our <a href="privacy.html">Privacy Policy</a>.</p>
+  <div class="row"><button type="button" class="ok" id="wq-consent-ok">Accept</button><button type="button" class="no" id="wq-consent-no">Decline</button></div>
+</div>
+<script>
+(function(){var K='wqCookieConsent';try{if(localStorage.getItem(K))return;}catch(e){return;}
+var b=document.getElementById('wq-consent');if(!b)return;b.hidden=false;
+function lift(){var bar=document.getElementById('pwaBar');if(bar&&bar.style.display==='flex'){b.style.bottom=(bar.offsetHeight+22)+'px';}else{b.style.bottom='12px';}}
+lift();
+requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('show');});});
+var iv=setInterval(lift,1200);
+function done(v){try{localStorage.setItem(K,v);}catch(e){}clearInterval(iv);b.classList.remove('show');setTimeout(function(){b.hidden=true;},380);}
+document.getElementById('wq-consent-ok').addEventListener('click',function(){done('accepted');});
+document.getElementById('wq-consent-no').addEventListener('click',function(){done('declined');});
 })();
 </script>
 </body>

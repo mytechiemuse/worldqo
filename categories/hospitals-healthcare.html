@@ -202,9 +202,35 @@ footer.site nav a{margin-right:6px;white-space:nowrap}
 </main>
 <footer class="site">
   <nav aria-label="Browse categories"><strong>Browse categories:</strong> <a href="../categories/movies.html">Movies</a> · <a href="../categories/mobiles-electronics.html">Mobiles &amp; Electronics</a> · <a href="../categories/fashion-brands.html">Fashion Brands</a> · <a href="../categories/online-shopping.html">Online Shopping</a> · <a href="../categories/food-restaurants.html">Food &amp; Restaurants</a> · <a href="../categories/apps-services.html">Apps &amp; Services</a> · <a href="../categories/cars-bikes.html">Cars &amp; Bikes</a> · <a href="../categories/hotels-airlines-travel.html">Hotels, Airlines &amp; Travel</a> · <a href="../categories/home-appliances.html">Home Appliances</a> · <a href="../categories/hospitals-healthcare.html">Hospitals &amp; Healthcare</a> · <a href="../categories/insurance.html">Insurance</a> · <a href="../categories/companies-mncs.html">Companies &amp; MNCs</a> · <a href="../categories/banks-finance.html">Banks &amp; Finance</a> · <a href="../categories/education.html">Education</a> · <a href="../categories/real-estate.html">Real Estate</a> · <a href="../categories/other.html">Other</a></nav>
+  <nav aria-label="Site information"><strong>Site information:</strong> <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Use</a> · <a href="../about.html">About</a> · <a href="../contact.html">Contact</a></nav>
   <p>Worldqo Ratings is a public opinion board. Ratings and opinions published there are the views of their individual authors; Worldqo does not endorse or verify them, and never buys, fakes or edits ratings.</p>
   <p>© 2026 <strong>Worldqo Ratings</strong> — World + Quick Opinion. <a href="../">Back to the board</a></p>
 </footer>
 </div>
+
+<style>
+#wq-consent[hidden]{display:none}
+#wq-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;max-width:880px;margin:0 auto;background:#171923;color:#F2EDDF;border:1px solid #3A3F55;border-radius:14px;box-shadow:0 12px 32px rgba(23,25,35,.28);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+#wq-consent.show{opacity:1;transform:translateY(0)}
+#wq-consent p{margin:0;flex:1 1 250px;font-size:.92rem;line-height:1.5}
+#wq-consent a{color:#E9CE7A}
+#wq-consent .row{display:flex;gap:8px}
+#wq-consent button{font-family:Sora,sans-serif;font-weight:700;font-size:.9rem;border-radius:10px;padding:9px 16px;cursor:pointer}
+#wq-consent .ok{background:#C9A227;color:#171923;border:1px solid #C9A227}
+#wq-consent .no{background:transparent;color:#F2EDDF;border:1px solid #5D6172}
+</style>
+<div id="wq-consent" role="region" aria-label="Cookie notice" hidden>
+  <p>We use cookies for visitor analytics (Google Analytics) and ads (Google AdSense). See our <a href="../privacy.html">Privacy Policy</a>.</p>
+  <div class="row"><button type="button" class="ok" id="wq-consent-ok">Accept</button><button type="button" class="no" id="wq-consent-no">Decline</button></div>
+</div>
+<script>
+(function(){var K='wqCookieConsent';try{if(localStorage.getItem(K))return;}catch(e){return;}
+var b=document.getElementById('wq-consent');if(!b)return;b.hidden=false;
+requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('show');});});
+function done(v){try{localStorage.setItem(K,v);}catch(e){}b.classList.remove('show');setTimeout(function(){b.hidden=true;},380);}
+document.getElementById('wq-consent-ok').addEventListener('click',function(){done('accepted');});
+document.getElementById('wq-consent-no').addEventListener('click',function(){done('declined');});
+})();
+</script>
 </body>
 </html>
