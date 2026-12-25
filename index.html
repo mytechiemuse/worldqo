@@ -144,6 +144,9 @@ html[data-theme="dark"] .monogram{background:linear-gradient(145deg,#2A2E42,#1B1
 .rate-line{display:flex;align-items:center;gap:8px;font-size:.85rem}
 .rate-line .num{font-weight:800}
 .rate-line .cnt{color:var(--muted)}
+.home-sec{margin-top:36px}
+.opinion.clickable{cursor:pointer}
+.opinion .who{color:var(--muted)}
 .place{font-size:.8rem;color:var(--muted)}
 .empty{background:var(--surface2);border:1px dashed var(--border);border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted)}
 .empty .big{font-family:'Sora',system-ui,sans-serif;font-size:1.2rem;color:var(--ink);margin-bottom:6px}
@@ -426,6 +429,16 @@ html[data-theme="dark"] .side-promo .sp-rate{color:#fff}
     <div class="empty" id="empty-state" style="display:none">
       <div class="big">No items yet</div>
       <div>Nothing is listed here yet. New items are added every day — check back soon, or browse another category.</div>
+    </div>
+    <div id="home-sections" style="display:none">
+      <section class="home-sec" id="top-rated-sec" style="display:none" aria-label="Top rated">
+        <h2 class="section-title">Top rated</h2>
+        <div class="grid" id="top-rated-grid"></div>
+      </section>
+      <section class="home-sec" id="latest-sec" style="display:none" aria-label="Latest opinions">
+        <h2 class="section-title">Latest opinions</h2>
+        <div id="latest-list"></div>
+      </section>
     </div>
     <a class="house-ad" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 100+ free tools for every profession">
       <span class="ad-tag">AD</span>
@@ -933,6 +946,98 @@ function loadRemoteOpinions(it,cb){
     .catch(function(){ if(cb)cb(false); });
 }
 
+/* ---------- home ratings summary (one /summary call feeds the board) ----------
+   The shared database is the source of truth for what visitors see on the
+   home page: the "opinions shared" total, the Top rated section and the
+   Latest opinions section all come from the API. If the API cannot be
+   reached, nothing here runs and the page behaves exactly as before —
+   no number is ever invented. */
+var apiOpinionsTotal=null;   /* grand total of shared opinions, from /summary */
+var summaryByName={};        /* item name -> {count, average} */
+var latestOpinions=[];       /* newest shared opinions across all items */
+function displayOpinionsTotal(){ return apiOpinionsTotal!=null ? apiOpinionsTotal : totalOpinions(); }
+function itemByName(name){ var f=null; ITEMS.forEach(function(x){ if(x.name===name) f=x; }); return f; }
+function syncHomeSections(){
+  var wrap=document.getElementById("home-sections");
+  if(!wrap) return;
+  var homeState = state.cat==="All" && state.sub==="All" && state.brand==="All" && !state.q && !state.country;
+  var tr=document.getElementById("top-rated-sec"), lt=document.getElementById("latest-sec");
+  var anyData = (tr && tr.style.display!=="none") || (lt && lt.style.display!=="none");
+  wrap.style.display=(homeState && anyData)?"":"none";
+}
+function renderTopRated(){
+  var sec=document.getElementById("top-rated-sec"), g=document.getElementById("top-rated-grid");
+  if(!sec||!g) return;
+  var rows=[];
+  ITEMS.forEach(function(it){ var s=summaryByName[it.name]; if(s && s.count>0) rows.push({it:it,count:s.count,average:s.average}); });
+  rows.sort(function(a,b){ var d=b.average-a.average; return d!==0?d:(b.count-a.count); });
+  rows=rows.slice(0,10);
+  g.innerHTML="";
+  rows.forEach(function(r){
+    var card=document.createElement("button");
+    card.type="button"; card.className="card";
+    card.innerHTML=
+      '<div class="card-top">'+logoTile(r.it)+'</div>'+
+      '<div><h3>'+esc(r.it.name)+'</h3><div class="sub">'+esc(r.it.sub)+'</div></div>'+
+      '<div class="rate-line">'+starsHTML(r.average)+
+      '<span class="num">'+r.average.toFixed(1)+'</span><span class="cnt">'+r.count+' opinion'+(r.count===1?"":"s")+'</span></div>';
+    card.addEventListener("click",function(){ openItem(r.it.id); });
+    g.appendChild(card);
+  });
+  sec.style.display=rows.length?"":"none";
+  syncHomeSections();
+}
+function renderLatest(){
+  var sec=document.getElementById("latest-sec"), box=document.getElementById("latest-list");
+  if(!sec||!box) return;
+  box.innerHTML="";
+  latestOpinions.slice(0,6).forEach(function(row){
+    var op=apiReviewToOpinion(row);
+    var it=itemByName(row.item);
+    var text=op.headline||"";
+    if(op.details) text+=(text?" — ":"")+op.details;
+    var d=document.createElement("div");
+    d.className="opinion"+(it?" clickable":"");
+    d.innerHTML='<h4>'+esc(row.item)+'</h4>'+
+      '<div class="meta">'+starsHTML(op.stars)+' <span class="who">by '+esc(op.name)+'</span></div>'+
+      (text?'<p>'+esc(text)+'</p>':'');
+    if(it) d.addEventListener("click",function(){ openItem(it.id); });
+    box.appendChild(d);
+  });
+  sec.style.display=latestOpinions.length?"":"none";
+  syncHomeSections();
+}
+function loadAllRemoteOpinions(){
+  ITEMS.forEach(function(it){ loadRemoteOpinions(it,function(ok){ if(ok) renderBoard(); }); });
+}
+function loadSummaryAndLatest(){
+  if(typeof fetch!=="function"){ loadAllRemoteOpinions(); return; }
+  fetch(API_BASE+"/summary")
+    .then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); })
+    .then(function(data){
+      apiOpinionsTotal=(typeof data.total==="number")?data.total:0;
+      summaryByName=data.items||{};
+      /* Load the actual opinions only for items that HAVE shared reviews,
+         so card averages/counts are exact (and dedupe against this
+         browser's local copies) without fetching every item on the board. */
+      var pending=0, finished=false;
+      function finish(){ if(finished) return; finished=true; renderBoard(); renderTopRated(); }
+      ITEMS.forEach(function(it){
+        var s=summaryByName[it.name];
+        if(s && s.count>0 && !remoteLoaded[it.id]){
+          pending++;
+          loadRemoteOpinions(it,function(){ pending--; if(pending===0) finish(); });
+        }
+      });
+      if(pending===0) finish(); else renderBoard();
+    })
+    .catch(function(){ loadAllRemoteOpinions(); });
+  fetch(API_BASE+"/reviews?limit=6")
+    .then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); })
+    .then(function(data){ latestOpinions=data.reviews||[]; renderLatest(); })
+    .catch(function(){});
+}
+
 /* ---------- moderation (client-side rules) ---------- */
 var ABUSE = ["idiot","moron","stupid","dumb","bastard","bitch","fuck","shit","whore","scumbag","loser","retard","bloody fool","shut up","hate you","son of a"];
 function hasAbuse(text){
@@ -1121,7 +1226,7 @@ function itemMatches(it){
 var PROM={"amazon":1,"kfc":2,"mcdonalds":3,"netflix":4,"samsung-galaxy-s25-ultra":5,"emirates":6,"rolex":7,"louis-vuitton":8,"toyota-innova":9,"avengers-endgame":10,"temu":11,"amazon-prime-video":12,"dyson-v15-detect":13,"philips-air-fryer":14,"cartier":15,"casio":16,"omega":17,"burberry":18,"seiko":19,"tcs":20,"hdfc-bank":21,"xiaomi-17t":22,"coursera":23,"emaar-properties":24,"emirates-nbd":25,"noon":26,"talabat":27,"jailer":28,"britannia-biscuits":29,"aster-hospital":30,"apollo-pharmacy":31,"tanishq":32,"joyalukkas":33,"sukoon-insurance":34,"chicking":35,"iphone-18-pro-max":36,"iphone-18-pro":37,"iphone-duo":38,"iphone-air":39,"3-idiots":40,"accenture":41,"adcb":42,"aldar-properties":43,"allianz":44,"asus-rog-phone-9":45,"axa":46,"bosch":47,"cleveland-clinic":48,"damac-properties":49,"dangal":50,"dominos":51,"ebay":52,"etihad-airways":53,"google-pixel-10":54,"google-pixel-10-pro":55,"harvard-university":56,"hilton":57,"honda-civic":58,"honor-magic-7-pro":59,"hyundai-tucson":60,"ikea":61,"inception":62,"infinix-note-50-pro":63,"infosys":64,"iphone-17":65,"iphone-17-pro":66,"iphone-17-pro-max":67,"iqoo-13":68,"marriott":69,"mashreq":70,"mayo-clinic":71,"mediclinic":72,"metlife":73,"microsoft":74,"motorola-edge-60-pro":75,"nissan-patrol":76,"nothing-phone-3":77,"oneplus-13":78,"oppo-find-x8-pro":79,"poco-f7":80,"qatar-airways":81,"realme-gt-7-pro":82,"redmi-note-14-pro":83,"samsung-galaxy-s25":84,"samsung-galaxy-z-fold-7":85,"sony-xperia-1-vii":86,"spotify":87,"stanford-university":88,"starbucks":89,"tecno-camon-40-pro":90,"titanic":91,"toyota-land-cruiser":92,"university-of-cambridge":93,"university-of-oxford":94,"vivo-x200-pro":95,"whirlpool":96,"wipro":97,"xiaomi-17-pro-max":98,"youtube":99,"samsung-galaxy-z-trifold":100,"xiaomi-17-pro":101,"xiaomi-17":102,"honor-magic-8-pro":103,"oneplus-15":104,"oppo-find-x9-pro":105,"vivo-x300-pro":106,"google-pixel-10-pro-fold":107,"adidas":108,"aetna":109,"aia":110,"air-india":111,"airbnb":112,"airpods-pro-3":113,"aliexpress":114,"apollo-hospitals":115,"apple":116,"apple-watch-se-3":117,"apple-watch-series-11":118,"apple-watch-ultra-3":119,"asos":120,"audi-q7":121,"avatar":122,"avatar-fire-and-ash":123,"avatar-the-way-of-water":124,"baahubali-2-the-conclusion":125,"balenciaga":126,"bank-of-america":127,"barbie":128,"binghatti":129,"bmw-x5":130,"booking-com":131,"british-airways":132,"bupa":133,"burger-king":134,"calvin-klein":135,"canva":136,"cbre":137,"chanel":138,"charit":139,"chatgpt":140,"chipotle":141,"cigna":142,"citibank":143,"coca-cola":144,"costa-coffee":145,"costco":146,"daikin":147,"delonghi":148,"decathlon":149,"deloitte":150,"delta-air-lines":151,"dhl":152,"dhurandhar":153,"dior":154,"disney":155,"dji-mini-5-pro":156,"dune-part-two":157,"dunkin":158,"duolingo":159,"dyson-airwrap":160,"edx":161,"eth-zurich":162,"etsy":163,"expedia":164,"five-guys":165,"five-nights-at-freddys-2":166,"flipkart":167,"flydubai":168,"ford-f-150":169,"forrest-gump":170,"four-seasons":171,"frozen":172,"geico":173,"google":174,"google-pixel-10-pro-xl":175,"google-pixel-watch-4":176,"great-ormond-street-hospital":177,"gucci":178,"h-m":179,"herm-s":180,"honor-magic-v3":181,"hsbc":182,"hyatt":183,"hyundai-creta":184,"icici-bank":185,"imperial-college-london":186,"instagram":187,"instant-pot-duo":188,"interstellar":189,"iphone-16":190,"iphone-16-pro":191,"iphone-16-pro-max":192,"iqoo-15":193,"johns-hopkins-hospital":194,"joker":195,"jpmorgan-chase":196,"jurassic-park":197,"jurassic-world-rebirth":198,"kantara-chapter-1":199,"khan-academy":200,"kia-seltos":201,"kitchenaid":202,"knight-frank":203,"lazada":204,"lego":205,"levis":206,"lg":207,"lic":208,"lufthansa":209,"macbook-air-m3":210,"massachusetts-institute-of-technology":211,"mercedes-benz-g-class":212,"meta":213,"miele":214,"motorola-edge-70":215,"mount-sinai-hospital":216,"muji":217,"nakheel":218,"nandos":219,"national-university-of-singapore":220,"nespresso":221,"nestl":222,"nike":223,"nintendo-switch-2":224,"nmc-healthcare":225,"nothing-phone-3a":226,"nothing-phone-3a-pro":227,"notion":228,"now-you-see-me-now-you-dont":229,"nvidia":230,"one-battle-after-another":231,"oneplus-13r":232,"oppenheimer":233,"oppo-find-x9":234,"oracle":235,"panasonic":236,"parasite":237,"paypal":238,"ping-an":239,"pinterest":240,"pizza-hut":241,"playstation-5":242,"porsche-911":243,"prada":244,"predator-badlands":245,"princeton-university":246,"progressive":247,"prudential":248,"puma":249,"rakuten":250,"ralph-lauren":251,"range-rover":252,"ray-ban":253,"reliance-industries":254,"revolut":255,"rightmove":256,"roborock-s8":257,"royal-enfield-classic-350":258,"royal-melbourne-hospital":259,"samsung":260,"samsung-galaxy-a56":261,"samsung-galaxy-s24-ultra":262,"samsung-galaxy-s25-edge":263,"samsung-galaxy-s25-fe":264,"samsung-galaxy-tab-s11-ultra":265,"samsung-galaxy-watch-8":266,"samsung-galaxy-watch-8-classic":267,"samsung-galaxy-xr":268,"samsung-galaxy-z-flip-7":269,"savills":270,"sephora":271,"shake-shack":272,"shein":273,"shopee":274,"siemens":275,"singapore-airlines":276,"singapore-general-hospital":277,"slack":278,"snapchat":279,"sobha-realty":280,"sony-wh-1000xm5":281,"sony-wh-1000xm6":282,"spider-man-no-way-home":283,"standard-chartered":284,"subway":285,"superman":286,"taco-bell":287,"telegram":288,"tesla":289,"tesla-model-3":290,"tesla-model-y":291,"the-body-shop":292,"the-dark-knight":293,"the-fantastic-four-first-steps":294,"the-godfather":295,"the-running-man":296,"the-shawshank-redemption":297,"tiktok":298,"tim-hortons":299,"toyota-corolla":300,"tron-ares":301,"turkish-airlines":302,"uber":303,"udemy":304,"unilever":305,"uniqlo":306,"university-of-tokyo":307,"university-of-toronto":308,"versace":309,"walmart":310,"wells-fargo":311,"wendys":312,"whatsapp":313,"wicked-for-good":314,"xbox-series-x":315,"xiaomi-15":316,"yale-university":317,"yamaha-yzf-r1":318,"zara":319,"zillow":320,"zoom":321,"zootopia-2":322};
 function promRank(it){var r=PROM[it.id];return (typeof r==="number")?r:9999;}
 function renderBoard(){
-  document.getElementById("stat-opinions").textContent=totalOpinions();
+  document.getElementById("stat-opinions").textContent=displayOpinionsTotal();
   document.getElementById("stat-items").textContent=ITEMS.length;
   var list=ITEMS.filter(itemMatches).sort(function(a,b){var d=promRank(a)-promRank(b);return d!==0?d:ITEMS.indexOf(a)-ITEMS.indexOf(b);});
   boardTitle.textContent = state.cat==="All" ? (state.q?"Search results":"All items") : state.cat;
@@ -1143,6 +1248,7 @@ function renderBoard(){
   });
   emptyState.style.display=list.length?"none":"block";
   grid.style.display=list.length?"grid":"none";
+  syncHomeSections();
 }
 
 /* ---------- detail view ---------- */
@@ -1348,6 +1454,18 @@ form.addEventListener("submit",function(e){
     op.remoteId=newId; op.remote=true;
     if(!remoteOpinions[itemAtSubmit.id]) remoteOpinions[itemAtSubmit.id]=[];
     remoteOpinions[itemAtSubmit.id].unshift(op);
+    if(apiOpinionsTotal!=null){
+      /* Keep the home-page summary honest after a fresh post: bump the
+         shared total, refresh this item's aggregate from its shared
+         opinions, and put the new opinion at the top of Latest opinions. */
+      apiOpinionsTotal++;
+      var rops=remoteOpinions[itemAtSubmit.id]||[], rsum=0;
+      rops.forEach(function(o){ rsum+=o.stars; });
+      summaryByName[itemAtSubmit.name]={count:rops.length,average:rops.length?Math.round((rsum/rops.length)*10)/10:0};
+      latestOpinions.unshift({id:newId,item:itemAtSubmit.name,name:op.name,rating:op.stars,comment:(op.headline&&op.details)?op.headline+"\n"+op.details:(op.headline||op.details),created_at:new Date().toISOString().slice(0,19).replace("T"," ")});
+      renderTopRated(); renderLatest();
+      var soEl=document.getElementById("stat-opinions"); if(soEl) soEl.textContent=displayOpinionsTotal();
+    }
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
     if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
@@ -1367,9 +1485,7 @@ form.addEventListener("submit",function(e){
 
 /* ---------- init ---------- */
 renderCats(); renderSubs(); renderBrands(); renderBoard();
-ITEMS.forEach(function(it){
-  loadRemoteOpinions(it,function(ok){ if(ok) renderBoard(); });
-});
+loadSummaryAndLatest();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
@@ -1496,7 +1612,7 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
           swept=true; io.disconnect();
           var realVal=function(b){
             if(b.id==="stat-items"){ try{ return ITEMS.length; }catch(e){} }
-            if(b.id==="stat-opinions"){ try{ return totalOpinions(); }catch(e){} }
+            if(b.id==="stat-opinions"){ try{ return displayOpinionsTotal(); }catch(e){} }
             try{ return CATEGORIES.length; }catch(e){ return parseInt(b.textContent,10)||0; }
           };
           var sweepDone=false;
@@ -1517,7 +1633,7 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
             sweepDone=true;
             try{
               $("stat-items").textContent=ITEMS.length;
-              $("stat-opinions").textContent=totalOpinions();
+              $("stat-opinions").textContent=displayOpinionsTotal();
               var bs=statsBox.querySelectorAll(".stat b");
               if(bs[1]) bs[1].textContent=CATEGORIES.length;
             }catch(e2){}
