@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mytechiemuse.github.io/worldqo/items/university-of-oxford.html">
 <meta property="og:site_name" content="Worldqo Ratings">
-<meta property="og:image" content="https://mytechiemuse.github.io/worldqo/icon.svg">
+<meta property="og:image" content="https://worldqo-api.zorvantiqzorvantiq.workers.dev/og-image.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="University of Oxford Reviews, Ratings &amp; Opinions — Worldqo Ratings">
 <meta name="twitter:description" content="Read honest reviews, star ratings and real people&#x27;s opinions for University of Oxford on Worldqo Ratings. A world-famous university — teaching, campus and value, rated by students and alumni.">
@@ -56,6 +56,88 @@ p.lede{font-size:1.05rem;color:#333747}
 footer.site{border-top:1px solid var(--border);margin-top:40px;padding-top:18px;font-size:.88rem;color:var(--muted)}
 footer.site nav a{margin-right:6px;white-space:nowrap}
 .small{font-size:.85rem;color:var(--muted)}
+</style>
+<style>:root{
+  --bg:#0E0F14; --surface:#191B23; --surface2:#12141B; --ink:#F3F0E6; --muted:#9BA1B5;
+  --gold:#E4C46A; --gold-bright:#F0D488; --border:#262B3A; --chip:#1E212C; --chip-ink:#E9E5D6;
+  --star:#E4C46A; --danger:#E07A6E; --ok:#6FCF97; --held:#2E2A18;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 28px rgba(0,0,0,.50),0 28px 54px -14px rgba(0,0,0,.60);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 26px 56px rgba(0,0,0,.60),0 44px 76px -18px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(180deg,#1D2029,#16181F);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --glow-a:rgba(228,196,106,.10); --glow-b:rgba(64,86,160,.12);
+}
+html[data-theme="dark"]{
+  --bg:#0E0F14; --surface:#191B23; --surface2:#12141B; --ink:#F3F0E6; --muted:#9BA1B5;
+  --gold:#E4C46A; --gold-bright:#F0D488; --border:#262B3A; --chip:#1E212C; --chip-ink:#E9E5D6;
+  --star:#E4C46A; --danger:#E07A6E; --ok:#6FCF97; --held:#2E2A18;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 28px rgba(0,0,0,.50),0 28px 54px -14px rgba(0,0,0,.60);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 26px 56px rgba(0,0,0,.60),0 44px 76px -18px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(180deg,#1D2029,#16181F);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --glow-a:rgba(228,196,106,.10); --glow-b:rgba(64,86,160,.12);
+}
+
+/* ===== Worldqo premium dark — PREVIEW overrides (item page) ===== */
+body{background:#0E0F14}
+.chip{color:var(--chip-ink)}
+p.lede{color:#C6CAD8}
+.card p{color:#A7ADC2}
+#wq-share-done{color:#6FCF97}
+a{color:var(--gold-bright)}
+.crumbs a{color:var(--gold-bright)}
+.cta{background:linear-gradient(180deg,#F0D488,#E4C46A);color:#171923}
+.share-btn{background:var(--surface);color:var(--ink);border-color:var(--gold)}
+:root{
+  --shadow:0 1px 2px rgba(0,0,0,.50),0 10px 24px rgba(0,0,0,.42),0 26px 50px -12px rgba(0,0,0,.55);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.55),0 52px 90px -20px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(165deg,#232630 0%,#191B23 52%,#12141B 100%);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35);
+}
+html[data-theme="dark"]{
+  --shadow:0 1px 2px rgba(0,0,0,.50),0 10px 24px rgba(0,0,0,.42),0 26px 50px -12px rgba(0,0,0,.55);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.55),0 30px 60px rgba(0,0,0,.55),0 52px 90px -20px rgba(0,0,0,.65);
+  --card-bg:linear-gradient(165deg,#232630 0%,#191B23 52%,#12141B 100%);
+  --card-inset:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.35);
+}
+
+/* ===== Worldqo premium dark v2 — item page elevation ===== */
+.item-head{
+  border-radius:20px;padding:26px;border-color:rgba(228,196,106,.42);
+  background:
+    radial-gradient(560px 220px at 92% -60px,rgba(228,196,106,.13),transparent 62%),
+    linear-gradient(165deg,#232630 0%,#191B23 55%,#12141B 100%);
+  box-shadow:var(--shadow-lg),var(--card-inset);
+}
+.item-head .monogram{
+  width:86px;height:86px;border-radius:19px;font-size:1.9rem;
+  background:linear-gradient(145deg,#2E3247,#1B1E2B);
+  border:1px solid rgba(228,196,106,.5);color:#F0D488;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -3px 6px rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.45);
+}
+h1{font-size:2.25rem;letter-spacing:-.015em;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.chip{border-color:rgba(228,196,106,.35)}
+.rev,.card{
+  border-radius:18px;border-color:#2B3044;
+  background:linear-gradient(165deg,#22252F 0%,#171922 60%,#12141B 100%);
+  box-shadow:var(--card-inset),var(--shadow);
+}
+.rev .stars,.card .stars{color:var(--gold);text-shadow:0 0 12px rgba(228,196,106,.45),0 0 3px rgba(228,196,106,.55)}
+.rev .stars .dim,.card .stars .dim{text-shadow:none}
+.cta{
+  background:linear-gradient(180deg,#F7E38B 0%,#EBCB6D 42%,#D9B558 78%,#C49A3F 100%);color:#171923;
+  box-shadow:0 10px 24px rgba(228,196,106,.35),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(122,84,8,.40);
+}
+h2{position:relative;padding-left:16px}
+h2::before{
+  content:'';position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:3px;
+  background:linear-gradient(180deg,#F7E38B,#C49A3F);box-shadow:0 0 12px rgba(228,196,106,.40);
+}
+@media (max-width:560px){
+  .item-head{padding:20px}
+  .item-head .monogram{width:70px;height:70px;border-radius:16px;font-size:1.55rem}
+  h1{font-size:1.8rem}
+}
 </style>
 <script type="application/ld+json">
 {
