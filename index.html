@@ -855,7 +855,7 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
 <script>
 "use strict";
 /* ================= Worldqo Ratings — static board ================= */
-var CATEGORIES = ["Movies","Mobiles & Electronics","Fashion Brands","Online Shopping","Food & Restaurants","Apps & Services","Cars & Bikes","Hotels, Airlines & Travel","Home Appliances","Hospitals & Healthcare","Insurance","Companies & MNCs","Banks & Finance","Education","Real Estate","Other"];
+var CATEGORIES = ["Movies","Mobiles & Electronics","Fashion Brands","Jewellery","Online Shopping","Food & Restaurants","Apps & Services","Cars & Bikes","Hotels, Airlines & Travel","Home Appliances","Hospitals & Healthcare","Insurance","Companies & MNCs","Banks & Finance","Education","Real Estate","Other"];
 var EXTRA_SUBCHIPS = {"Hotels, Airlines & Travel":["Flights","Hotels","Holiday Packages","Travel Booking Sites"]};
 var COUNTRIES = ["Worldwide","Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czechia","Denmark","Djibouti","Dominica","Dominican Republic","DR Congo","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","UAE","UK","USA","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
 
@@ -881,9 +881,9 @@ var ITEMS = [
 {id:"omega",country:"Worldwide",name:"Omega",cat:"Fashion Brands",sub:"Watches",blurb:"A Swiss luxury watchmaker — movements, design and value, rated by owners."},
 {id:"seiko",country:"Worldwide",name:"Seiko",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — from everyday quartz to Grand Seiko, rated by owners."},
 {id:"casio",country:"Worldwide",name:"Casio",cat:"Fashion Brands",sub:"Watches",blurb:"A Japanese watchmaker — G-Shock toughness and everyday value, rated by owners."},
-{id:"tanishq",country:"India",name:"Tanishq",cat:"Fashion Brands",sub:"Jewellery",blurb:"An Indian jewellery house — gold, diamonds, making charges and exchange value, rated by buyers."},
-{id:"joyalukkas",country:"India",name:"Joyalukkas",cat:"Fashion Brands",sub:"Jewellery",blurb:"A jewellery house with stores across the Gulf and India — gold rates, designs and service, rated by buyers."},
-{id:"cartier",country:"Worldwide",name:"Cartier",cat:"Fashion Brands",sub:"Jewellery",blurb:"A French luxury jewellery house — pieces, boutiques and after-sales care, rated by buyers."},
+{id:"tanishq",country:"India",name:"Tanishq",cat:"Jewellery",sub:"Jewellery",blurb:"An Indian jewellery house — gold, diamonds, making charges and exchange value, rated by buyers."},
+{id:"joyalukkas",country:"India",name:"Joyalukkas",cat:"Jewellery",sub:"Jewellery",blurb:"A jewellery house with stores across the Gulf and India — gold rates, designs and service, rated by buyers."},
+{id:"cartier",country:"Worldwide",name:"Cartier",cat:"Jewellery",sub:"Jewellery",blurb:"A French luxury jewellery house — pieces, boutiques and after-sales care, rated by buyers."},
 {id:"jailer",country:"India",name:"Jailer",cat:"Movies",sub:"Tamil Cinema",blurb:"Rajinikanth's blockbuster — story, songs, mass moments and the theatre experience, rated by fans."},
 {id:"avengers-endgame",country:"Worldwide",name:"Avengers: Endgame",cat:"Movies",sub:"Hollywood",blurb:"The Marvel finale — story, spectacle and rewatch value, rated by moviegoers."},
 {id:"dyson-v15-detect",country:"Worldwide",name:"Dyson V15 Detect",cat:"Home Appliances",sub:"Vacuum Cleaners",blurb:"A cordless vacuum — suction, battery and price, rated by owners."},
@@ -1281,7 +1281,7 @@ var ITEMS = [
 {id:"national-geographic",country:"Worldwide",name:"National Geographic",cat:"Other",sub:"Media",blurb:"Media brand — content, magazine and streaming, rated by readers and viewers."},
 {id:"new-balance",country:"Worldwide",name:"New Balance",cat:"Fashion Brands",sub:"Sportswear",blurb:"Trainers and sportswear — comfort, quality and price, rated by buyers."},
 {id:"ninja",country:"Worldwide",name:"Ninja",cat:"Home Appliances",sub:"Kitchen Appliances",blurb:"Air fryers and kitchen appliances — performance, quality and price, rated by owners."},
-{id:"pandora",country:"Worldwide",name:"Pandora",cat:"Fashion Brands",sub:"Jewellery",blurb:"Jewellery and charms — design, quality and price, rated by buyers."},
+{id:"pandora",country:"Worldwide",name:"Pandora",cat:"Jewellery",sub:"Jewellery",blurb:"Jewellery and charms — design, quality and price, rated by buyers."},
 {id:"peking-university",country:"China",name:"Peking University",cat:"Education",sub:"Universities",blurb:"A top world university — teaching, campus and value, rated by students."},
 {id:"pepsi",country:"Worldwide",name:"Pepsi",cat:"Food & Restaurants",sub:"Grocery & Snacks",blurb:"The drinks brand — taste and value, rated by customers."},
 {id:"perplexity",country:"Worldwide",name:"Perplexity",cat:"Apps & Services",sub:"AI",blurb:"AI search service — answer quality and value, rated by users."},
@@ -1305,7 +1305,7 @@ var ITEMS = [
 {id:"st-thomas-hospital",country:"UK",name:"St Thomas' Hospital",cat:"Hospitals & Healthcare",sub:"Hospitals",blurb:"A hospital — care, waiting times and billing, rated by patients."},
 {id:"state-farm",country:"USA",name:"State Farm",cat:"Insurance",sub:"General Insurance",blurb:"Insurance — claims, cover and service, rated by customers."},
 {id:"stockx",country:"Worldwide",name:"StockX",cat:"Online Shopping",sub:"Marketplaces",blurb:"Sneaker marketplace — authenticity, prices and delivery, rated by shoppers."},
-{id:"swarovski",country:"Worldwide",name:"Swarovski",cat:"Fashion Brands",sub:"Jewellery",blurb:"Jewellery and crystal brand — quality, design and price, rated by buyers."},
+{id:"swarovski",country:"Worldwide",name:"Swarovski",cat:"Jewellery",sub:"Jewellery",blurb:"Jewellery and crystal brand — quality, design and price, rated by buyers."},
 {id:"tag-heuer",country:"Worldwide",name:"TAG Heuer",cat:"Fashion Brands",sub:"Watches",blurb:"Swiss watches — design, movement and value, rated by owners."},
 {id:"target",country:"USA",name:"Target",cat:"Other",sub:"Retail",blurb:"Retail stores — prices, quality and service, rated by shoppers."},
 {id:"tefal",country:"Worldwide",name:"Tefal",cat:"Home Appliances",sub:"Kitchen Appliances",blurb:"Cookware and appliances — quality and value, rated by buyers."},
@@ -1315,7 +1315,7 @@ var ITEMS = [
 {id:"the-north-face",country:"Worldwide",name:"The North Face",cat:"Fashion Brands",sub:"Clothing",blurb:"Outdoor jackets and gear — warmth, quality and price, rated by buyers."},
 {id:"the-ritz-carlton",country:"Worldwide",name:"The Ritz-Carlton",cat:"Hotels, Airlines & Travel",sub:"Hotels",blurb:"Luxury hotels — rooms, service and value, rated by guests."},
 {id:"the-wild-robot",country:"Worldwide",name:"The Wild Robot",cat:"Movies",sub:"Hollywood",blurb:"The animated film — story, visuals and heart, rated by viewers."},
-{id:"tiffany-co",country:"Worldwide",name:"Tiffany & Co.",cat:"Fashion Brands",sub:"Jewellery",blurb:"Jewellery — design, quality and service, rated by buyers."},
+{id:"tiffany-co",country:"Worldwide",name:"Tiffany & Co.",cat:"Jewellery",sub:"Jewellery",blurb:"Jewellery — design, quality and service, rated by buyers."},
 {id:"tokio-marine",country:"Japan",name:"Tokio Marine",cat:"Insurance",sub:"General Insurance",blurb:"An insurer — claims, cover and service, rated by customers."},
 {id:"tommy-hilfiger",country:"Worldwide",name:"Tommy Hilfiger",cat:"Fashion Brands",sub:"Clothing",blurb:"Fashion brand — quality, style and price, rated by buyers."},
 {id:"toronto-general-hospital",country:"Canada",name:"Toronto General Hospital",cat:"Hospitals & Healthcare",sub:"Hospitals",blurb:"A hospital — care, billing and how patients are treated, rated by patients."},
