@@ -220,6 +220,44 @@ h2::before{
 star ratings and written opinions about Gucci — what is good, what is not, and whether they would
 choose it again — so the next person can decide with open eyes. Worldqo never buys, fakes or edits
 ratings: every score on the board was posted by a real visitor, and new opinions appear as people share them.</p>
+<style>
+.rev-list{display:grid;gap:12px;margin:12px 0}
+.rev{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.rev .stars{color:var(--star);font-size:1.05rem;letter-spacing:.08em}
+.rev .who{font-weight:700}
+.rev .when{color:var(--muted);font-size:.82rem}
+.rev p{margin:.45em 0 0}
+.rev-empty{background:var(--surface2);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;margin:12px 0}
+</style>
+<div id="wq-reviews" data-mode="bare"></div>
+<script>
+(function(){
+  var box=document.getElementById('wq-reviews'); if(!box||typeof fetch!=='function') return;
+  var NAME="Gucci", SLUG="gucci";
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function stars(r){r=parseInt(r,10)||0; if(r<0)r=0; if(r>5)r=5; var o=''; for(var i=0;i<5;i++) o+=(i<r?'★':'☆'); return o;}
+  fetch('https://worldqo-api.zorvantiqzorvantiq.workers.dev/reviews?item='+encodeURIComponent(NAME))
+    .then(function(r){ if(!r.ok) throw new Error('api'); return r.json(); })
+    .then(function(d){
+      var revs=d.reviews||[];
+      if(!revs.length){
+        if(box.getAttribute('data-mode')==='full'){
+          box.innerHTML='<h2>Reviews of '+esc(NAME)+'</h2><div class="rev-empty"><p>No reviews yet — be the first to share your opinion.</p><p><a href="../?item='+SLUG+'">Rate '+esc(NAME)+' on Worldqo →</a></p></div>';
+        } else { box.innerHTML=''; }
+        return;
+      }
+      var cnt=d.count||revs.length, avg=d.average;
+      var avgTxt=(typeof avg==='number')?String(avg):esc(avg);
+      var h='<h2>Reviews of '+esc(NAME)+'</h2><p class="small">Rated <strong>'+avgTxt+' out of 5</strong> from '+cnt+(cnt===1?' review':' reviews')+' posted on Worldqo Ratings.</p><div class="rev-list">';
+      revs.forEach(function(rv){
+        var rn=parseInt(rv.rating,10)||0;
+        h+='<div class="rev"><span class="stars" aria-label="'+rn+' out of 5 stars">'+stars(rn)+'</span> <span class="who">'+esc(rv.name||'Anonymous')+'</span> <span class="when">'+esc(String(rv.created_at||'').slice(0,10))+'</span><p>'+esc(rv.comment||'')+'</p></div>';
+      });
+      box.innerHTML=h+'</div>';
+    })
+    .catch(function(){});
+})();
+</script>
 <div class="steps">
   <strong>How to rate Gucci</strong>
   <ol>
