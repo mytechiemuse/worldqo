@@ -627,6 +627,18 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
 #wq-consent{border-color:rgba(228,196,106,.38)}
 #wq-consent a{color:#F0D488}
 #wq-consent .ok{background:linear-gradient(180deg,#F7E38B,#E4C46A 55%,#C49A3F);border-color:#C49A3F;color:#171923}
+
+/* ---- Latest opinions: item attribution chip — every opinion names its item ---- */
+#latest-list .opinion .op-item{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;
+  padding:4px 11px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(228,196,106,.16),rgba(228,196,106,.07));
+  border:1px solid rgba(228,196,106,.45);
+  font-size:.78rem;font-weight:600;letter-spacing:.02em;color:#C3C9DA;
+}
+#latest-list .opinion .op-item b{color:#F0D488;font-weight:800}
+#latest-list .opinion .op-item .op-go{color:#E4C46A;font-weight:800}
+#latest-list .opinion.clickable:hover .op-item{border-color:rgba(228,196,106,.8)}
 </style>
 </head>
 <body>
@@ -1430,7 +1442,7 @@ function renderLatest(){
     if(op.details) text+=(text?" — ":"")+op.details;
     var d=document.createElement("div");
     d.className="opinion"+(it?" clickable":"");
-    d.innerHTML='<h4>'+esc(row.item)+'</h4>'+
+    d.innerHTML='<div class="op-item">on <b>'+esc(row.item)+'</b>'+(it?' <span class="op-go" aria-hidden="true">›</span>':'')+'</div>'+
       '<div class="meta">'+starsHTML(op.stars)+' <span class="who">by '+esc(op.name)+'</span></div>'+
       (text?'<p>'+esc(text)+'</p>':'');
     if(it) d.addEventListener("click",function(){ openItem(it.id); });
