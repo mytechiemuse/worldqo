@@ -559,6 +559,12 @@ html[data-theme="dark"]{
 .monogram.logo.poster{padding:0!important;background:#0B0C12!important;overflow:hidden;height:78px}
 .monogram.logo.poster img{object-fit:cover}
 .detail-head .monogram.logo.poster{height:96px}
+/* Phone models carry real product PHOTOS (owner rule 2026-12-27): same
+   portrait cover tile as posters, scoped by the .photo class which
+   logoTile() adds only for ids in window.WQ_PHOTOS (logos.js). */
+.monogram.logo.photo{padding:0!important;background:#0B0C12!important;overflow:hidden;height:78px}
+.monogram.logo.photo img{object-fit:cover}
+.detail-head .monogram.logo.photo{height:96px}
 .monogram{
   background:linear-gradient(145deg,#2E3247,#1B1E2B);
   border-color:rgba(228,196,106,.5);
@@ -1996,7 +2002,7 @@ function refreshLogoTiles(){
   try{ if(currentItem) renderDetailHead(currentItem); }catch(e){}
 }
 window.__wqLogosReady = function(){ LOGOS = window.LOGOS || LOGOS; refreshLogoTiles(); };
-function logoTile(it){var u=LOGOS[it.id];if(u){var mv=it.cat==="Movies";return '<div class="monogram logo'+(mv?" poster":"")+'"><img src="'+u+'" alt="'+esc(it.name)+(mv?" poster":" logo")+'" loading="lazy" decoding="async"></div>';}return '<div class="monogram">'+esc(monogram(it.name))+'</div>';}
+function logoTile(it){var u=LOGOS[it.id];if(u){var mv=it.cat==="Movies";var ph=!mv&&window.WQ_PHOTOS&&window.WQ_PHOTOS[it.id];return '<div class="monogram logo'+(mv?" poster":(ph?" photo":""))+'"><img src="'+u+'" alt="'+esc(it.name)+(mv?" poster":(ph?" photo":" logo"))+'" loading="lazy" decoding="async"></div>';}return '<div class="monogram">'+esc(monogram(it.name))+'</div>';}
 /* ---------- helpers ---------- */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function monogram(name){
