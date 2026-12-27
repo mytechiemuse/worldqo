@@ -688,6 +688,29 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
    the board where the rated items end and the unrated items begin ---- */
 .rate-divider{grid-column:1/-1;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px 20px;border:1px solid rgba(228,196,106,.5);border-radius:14px;background:linear-gradient(165deg,#22252F 0%,#171922 60%,#12141B 100%);color:#E9E5D6;font-family:'Sora',sans-serif;font-size:.98rem;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.35)}
 </style>
+
+<style id="wq-logo-variant-c">
+/* ===== Logo Variant C (owner-approved 2026-12-27): enlarged WR tile lifted to the
+   top of the brand text block, gold outline + soft static glow. The one-time shine
+   sweep on load + tap/hover in the base .logo-mark rules is unchanged; no loop. ===== */
+.logo{gap:14px;align-items:flex-start}
+.logo-mark{
+  width:96px;height:96px;border-radius:24px;
+  border:2px solid rgba(228,196,106,.9);
+  box-shadow:0 14px 30px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 7px rgba(0,0,0,.45),
+    0 0 0 4px rgba(228,196,106,.12),0 0 30px rgba(228,196,106,.28);
+}
+.logo-name{font-size:2.25rem;line-height:1.02}
+.logo-tag{font-size:.95rem;margin-top:5px}
+@media (max-width:560px){
+  .brandbar{padding:16px 6px 8px;gap:8px}
+  .logo{gap:10px}
+  .logo-mark{width:74px;height:74px;border-radius:20px}
+  .logo-name{font-size:1.6rem}
+  .logo-tag{font-size:.88rem}
+}
+</style>
 </head>
 <body>
 <div class="topbar">
