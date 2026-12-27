@@ -549,12 +549,16 @@ html[data-theme="dark"]{
   box-shadow:0 0 0 1px rgba(0,0,0,.35),0 9px 20px rgba(0,0,0,.48),
     inset 0 1px 0 rgba(255,255,255,.95),inset 0 -3px 6px rgba(122,95,32,.14);
 }
-/* Movie posters fill the whole tile edge-to-edge (owner request, 2026-12-27):
-   no padding, no cream letterbox — the poster covers the full box and
-   overflow:hidden keeps its corners on the tile's radius. Brand/product
-   logos keep the contain + padding + cream treatment above, unchanged. */
-.monogram.logo.poster{padding:0!important;background:#0B0C12!important;overflow:hidden}
+/* Movie posters get a portrait box in the poster's own shape (owner
+   refinement, 2026-12-27): 52x78 (2:3) instead of the square tile, the
+   poster filling it edge-to-edge — no padding, no cream letterbox —
+   with the tile's usual curved corners (border-radius from .monogram,
+   clipped by overflow:hidden). The detail header shows the same box at
+   64x96. Brand/product logos keep the square contain + padding + cream
+   treatment above, unchanged. */
+.monogram.logo.poster{padding:0!important;background:#0B0C12!important;overflow:hidden;height:78px}
 .monogram.logo.poster img{object-fit:cover}
+.detail-head .monogram.logo.poster{height:96px}
 .monogram{
   background:linear-gradient(145deg,#2E3247,#1B1E2B);
   border-color:rgba(228,196,106,.5);
