@@ -676,6 +676,29 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
 #all-op-list .opinion .op-item b{color:#F0D488;font-weight:800}
 #all-op-list .opinion .op-item .op-go{color:#E4C46A;font-weight:800}
 #all-op-list .opinion.clickable:hover .op-item{border-color:rgba(228,196,106,.8)}
+/* ---- Item-attribution chip: item-detail Opinions list (owner rule
+   2026-12-27 — EVERY opinion card names its item, on every surface) ---- */
+#opinion-list .opinion .op-item{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;
+  padding:4px 11px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(180deg,rgba(228,196,106,.16),rgba(228,196,106,.07));
+  border:1px solid rgba(228,196,106,.45);
+  font-size:.78rem;font-weight:600;letter-spacing:.02em;color:#C3C9DA;
+}
+#opinion-list .opinion .op-item b{color:#F0D488;font-weight:800}
+#opinion-list .opinion .op-item .op-go{color:#E4C46A;font-weight:800}
+#opinion-list .opinion .op-item:hover{border-color:rgba(228,196,106,.8)}
+/* ---- Share search (owner spec 2026-12-27): inside the share section
+   below the opinions — search any item, tap it, review it ---- */
+.share-search{margin:0 0 18px}
+.share-search-results{display:grid;gap:8px;margin-top:10px}
+.ssr-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:12px;border:1px solid rgba(228,196,106,.35);background:#12141C;color:#E8EAF2;font-family:'Manrope',sans-serif;cursor:pointer;transition:border-color .15s ease}
+.ssr-item:hover{border-color:rgba(228,196,106,.85)}
+.ssr-item .monogram{width:38px;height:38px;border-radius:10px;font-size:.95rem;flex:none}
+.ssr-item .monogram.logo.poster,.ssr-item .monogram.logo.photo{height:38px;width:38px}
+.ssr-item .ssr-name{font-weight:700;font-size:.95rem}
+.ssr-item .ssr-sub{color:#8A90A6;font-size:.78rem;font-weight:600}
+.ssr-item .ssr-go{margin-left:auto;color:#E4C46A;font-weight:800}
 .all-op-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:0 20px;height:44px;border-radius:12px;border:1px solid rgba(228,196,106,.45);background:#191B23;color:#F0D488;font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:border-color .15s ease}
 .all-op-toggle:hover{border-color:rgba(228,196,106,.9)}
 #all-opinions{margin-top:16px}
@@ -821,7 +844,22 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
       </div>
     </div>
 
+    <div class="opinions">
+      <h3 class="serif" style="font-size:1.3rem;margin:0 0 14px">Opinions</h3>
+      <div id="held-list"></div>
+      <div id="opinion-list"></div>
+      <nav class="pagination" id="opinion-pagination" style="display:none" aria-label="Opinion pages"></nav>
+      <div class="empty" id="no-opinions">
+        <div class="big">No opinions yet</div>
+        <div>Nobody has rated this yet. Be the first to share an honest opinion.</div>
+      </div>
+    </div>
+
     <div class="form-card">
+      <div class="share-search">
+        <input type="search" class="all-op-search" id="share-search" placeholder="Which product do you want to review?" aria-label="Search for an item to review">
+        <div class="share-search-results" id="share-search-results" style="display:none"></div>
+      </div>
       <h3>Share your opinion</h3>
       <p class="hint">Used it? Bought it? Visited it? Tell people the truth about it — good or bad. Keep it honest and respectful.</p>
       <form id="opinion-form" novalidate>
@@ -858,16 +896,6 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
       <div class="nb-row">
         <button type="button" class="submit-btn" id="next-btn"></button>
         <button type="button" class="nb-back" id="next-back">All items</button>
-      </div>
-    </div>
-
-    <div class="opinions">
-      <h3 class="serif" style="font-size:1.3rem;margin:0 0 14px">Opinions</h3>
-      <div id="held-list"></div>
-      <div id="opinion-list"></div>
-      <div class="empty" id="no-opinions">
-        <div class="big">No opinions yet</div>
-        <div>Nobody has rated this yet. Be the first to share an honest opinion.</div>
       </div>
     </div>
     <div class="related" id="related-sec" style="display:none">
@@ -2445,6 +2473,9 @@ function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
   if(!it) return;
   currentItem=it; state.item=id;
+  opPage=1;
+  var ssIn=document.getElementById("share-search"), ssRes=document.getElementById("share-search-results");
+  if(ssIn) ssIn.value=""; if(ssRes){ ssRes.innerHTML=""; ssRes.style.display="none"; }
   boardView.style.display="none";
   var pgEl=document.getElementById("pagination"); if(pgEl) pgEl.style.display="none";
   document.getElementById("hero").style.display="none";
@@ -2478,16 +2509,22 @@ function isLocalOp(op){
   for(var i=0;i<arr.length;i++){ if(arr[i]===op) return true; }
   return false;
 }
+var OP_PAGE_SIZE=10;
+var opPage=1;
 function renderOpinions(){
   var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list");
   list.innerHTML=""; heldBox.innerHTML="";
   var ops=itemOpinions(currentItem.id).slice().sort(function(a,b){return b.ts-a.ts;});
+  var opTotalPages=Math.max(1,Math.ceil(ops.length/OP_PAGE_SIZE));
+  if(opPage>opTotalPages) opPage=opTotalPages;
+  if(opPage<1) opPage=1;
   document.getElementById("no-opinions").style.display=ops.length?"none":"block";
-  ops.forEach(function(op){
+  ops.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(op){
     var key=op.remoteId ? currentItem.id+"|r"+op.remoteId : currentItem.id+"|"+op.ts, reported=!!reports[key];
     var mine=isLocalOp(op);
     var d=document.createElement("div"); d.className="opinion";
-    d.innerHTML='<div class="meta">'+starsHTML(op.stars)+'</div>'+
+    d.innerHTML='<div class="op-item">on <b>'+esc(currentItem.name)+'</b> <span class="op-go" aria-hidden="true">›</span></div>'+
+      '<div class="meta">'+starsHTML(op.stars)+'</div>'+
       (op.headline?'<h4>'+esc(op.headline)+'</h4>':'')+
       '<div class="meta">by '+esc(op.name)+' · '+new Date(op.ts).toLocaleDateString()+(op.edited?' · <span class="edited-mark">edited</span>':'')+'</div>'+
       (op.details?'<p>'+esc(op.details)+'</p>':'')+
@@ -2495,6 +2532,8 @@ function renderOpinions(){
       '<button type="button" class="report-btn'+(reported?" done":"")+'">'+(reported?"✓ Reported":"⚑ Report")+'</button>'+
       (mine?'<button type="button" class="own-btn edit-btn">✎ Edit</button><button type="button" class="own-btn danger del-btn">🗑 Delete</button>':'')+
       '</div>';
+    var chipEl=d.querySelector(".op-item");
+    if(chipEl) chipEl.addEventListener("click",function(){ openItem(currentItem.id); });
     var btn=d.querySelector(".report-btn");
     if(!reported){
       btn.addEventListener("click",function(){
@@ -2511,6 +2550,7 @@ function renderOpinions(){
     }
     list.appendChild(d);
   });
+  renderOpPagination(opTotalPages,ops.length);
   (heldPosts[currentItem.id]||[]).forEach(function(op){
     var d=document.createElement("div"); d.className="held-box";
     d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion"+(op.headline?" (“"+esc(op.headline)+"”)":"")+" appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
@@ -2520,6 +2560,72 @@ function renderOpinions(){
     heldBox.appendChild(d);
   });
 }
+
+function renderOpPagination(totalPages,totalItems){
+  var el=document.getElementById("opinion-pagination");
+  if(!el) return;
+  if(totalItems<=OP_PAGE_SIZE || totalPages<=1){ el.style.display="none"; el.innerHTML=""; return; }
+  var cur=opPage, cand=[1,totalPages,cur-1,cur,cur+1], seen={}, nums=[], i, n;
+  for(i=0;i<cand.length;i++){ n=cand[i]; if(n>=1 && n<=totalPages && !seen[n]){ seen[n]=1; nums.push(n); } }
+  nums.sort(function(a,b){return a-b;});
+  el.innerHTML="";
+  function addBtn(label,page,opts){
+    opts=opts||{};
+    var b=document.createElement("button");
+    b.type="button"; b.className="pg-btn"+(opts.cur?" cur":"");
+    b.innerHTML=label;
+    if(opts.label) b.setAttribute("aria-label",opts.label);
+    if(opts.cur) b.setAttribute("aria-current","page");
+    if(opts.disabled){ b.disabled=true; }
+    else{ b.addEventListener("click",function(){ goToOpPage(page); }); }
+    el.appendChild(b);
+  }
+  addBtn("&#8249; Prev",cur-1,{disabled:cur<=1,label:"Previous page"});
+  var prevN=0;
+  nums.forEach(function(n){
+    if(prevN && n-prevN>1){ var s=document.createElement("span"); s.className="pg-gap"; s.textContent="\u2026"; el.appendChild(s); }
+    addBtn(String(n),n,{cur:n===cur,label:"Page "+n});
+    prevN=n;
+  });
+  addBtn("Next &#8250;",cur+1,{disabled:cur>=totalPages,label:"Next page"});
+  el.style.display="";
+}
+function goToOpPage(p){
+  opPage=p;
+  renderOpinions();
+  var t=document.querySelector("#detail-view .opinions");
+  if(t){ var y=t.getBoundingClientRect().top+window.pageYOffset-76; window.scrollTo({top:y>0?y:0,behavior:"smooth"}); }
+}
+/* ---------- share search (owner spec 2026-12-27): from the share
+   section below the opinions, search any item by name / sub / category
+   and jump to its detail view to review it ---------- */
+(function(){
+  var input=document.getElementById("share-search"), res=document.getElementById("share-search-results");
+  if(!input||!res) return;
+  input.addEventListener("input",function(){
+    var q=input.value.trim().toLowerCase();
+    res.innerHTML="";
+    if(!q){ res.style.display="none"; return; }
+    var matches=[];
+    ITEMS.forEach(function(it){
+      if(it.name.toLowerCase().indexOf(q)>=0 || (it.sub||"").toLowerCase().indexOf(q)>=0 || (it.cat||"").toLowerCase().indexOf(q)>=0) matches.push(it);
+    });
+    matches=matches.slice(0,8);
+    if(!matches.length){
+      var none=document.createElement("div");
+      none.className="all-op-empty"; none.textContent="No item matches your search. Try another name or word.";
+      res.appendChild(none);
+    }
+    matches.forEach(function(it){
+      var b=document.createElement("button");
+      b.type="button"; b.className="ssr-item";
+      b.innerHTML=logoTile(it)+'<span><span class="ssr-name">'+esc(it.name)+'</span><br><span class="ssr-sub">'+esc(it.cat)+' \u00B7 '+esc(it.sub)+'</span></span><span class="ssr-go" aria-hidden="true">\u203A</span>';
+      b.addEventListener("click",function(){ openItem(it.id); });
+      res.appendChild(b);
+    });
+    res.style.display="";
+  });
+})();
 
 /* ---------- edit / delete your own opinions (posts saved in this browser) ---------- */
 function removeFrom(arr,op){
@@ -2620,7 +2726,7 @@ form.addEventListener("submit",function(e){
     opinions[itemAtSubmit.id].push(op); lsSet(LS_OP,opinions);
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
-    if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
+    if(currentItem && currentItem.id===itemAtSubmit.id){ opPage=1; renderDetailHead(itemAtSubmit); renderOpinions(); }
     showMsg("ok","✓ Thank you — your opinion is live below."); showNextBar();
   }
   function finishRemotePost(newId){
@@ -2642,7 +2748,7 @@ form.addEventListener("submit",function(e){
     }
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
-    if(currentItem && currentItem.id===itemAtSubmit.id){ renderDetailHead(itemAtSubmit); renderOpinions(); }
+    if(currentItem && currentItem.id===itemAtSubmit.id){ opPage=1; renderDetailHead(itemAtSubmit); renderOpinions(); }
     showMsg("ok","✓ Thank you — your opinion is live below for everyone."); showNextBar();
   }
   if(typeof fetch!=="function"){ finishLocalPost(); return; }
