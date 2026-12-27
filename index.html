@@ -658,6 +658,26 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
 .pg-btn:disabled{opacity:.35;cursor:default}
 .pg-gap{color:#8A90A6;font-weight:700;padding:0 1px}
 #related-sec{margin-top:34px}
+/* ---- All opinions view (owner spec 2026-12-27): every opinion in one
+   place, searchable, 10 per page with numbered pages ---- */
+#all-op-list .opinion .op-item{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;
+  padding:4px 11px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(228,196,106,.16),rgba(228,196,106,.07));
+  border:1px solid rgba(228,196,106,.45);
+  font-size:.78rem;font-weight:600;letter-spacing:.02em;color:#C3C9DA;
+}
+#all-op-list .opinion .op-item b{color:#F0D488;font-weight:800}
+#all-op-list .opinion .op-item .op-go{color:#E4C46A;font-weight:800}
+#all-op-list .opinion.clickable:hover .op-item{border-color:rgba(228,196,106,.8)}
+.all-op-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:0 20px;height:44px;border-radius:12px;border:1px solid rgba(228,196,106,.45);background:#191B23;color:#F0D488;font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:border-color .15s ease}
+.all-op-toggle:hover{border-color:rgba(228,196,106,.9)}
+#all-opinions{margin-top:16px}
+.all-op-search{width:100%;box-sizing:border-box;height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(228,196,106,.35);background:#12141C;color:#E8EAF2;font-family:'Manrope',sans-serif;font-size:1rem;outline:none}
+.all-op-search:focus{border-color:rgba(228,196,106,.85)}
+.all-op-search::placeholder{color:#8A90A6}
+.all-op-count{margin:12px 2px 14px;color:#8A90A6;font-size:.9rem;font-weight:600}
+.all-op-empty{padding:22px 18px;border:1px dashed rgba(228,196,106,.35);border-radius:14px;color:#C3C9DA;text-align:center}
 </style>
 </head>
 <body>
@@ -736,6 +756,14 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
       <section class="home-sec" id="latest-sec" style="display:none" aria-label="Latest opinions">
         <h2 class="section-title">Latest opinions</h2>
         <div id="latest-list"></div>
+        <button type="button" class="all-op-toggle" id="all-op-toggle" aria-expanded="false" aria-controls="all-opinions">View all opinions</button>
+        <div id="all-opinions" style="display:none">
+          <input type="search" class="all-op-search" id="all-op-search" placeholder="Search opinions &mdash; an item, a name, or a word&#8230;" aria-label="Search all opinions">
+          <div class="all-op-count" id="all-op-count" role="status"></div>
+          <div id="all-op-list"></div>
+          <div class="all-op-empty" id="all-op-empty" style="display:none">No opinions match your search. Try another item, name or word.</div>
+          <nav class="pagination" id="all-op-pagination" style="display:none" aria-label="All opinion pages"></nav>
+        </div>
       </section>
     </div>
     <a class="house-ad" href="https://mytechiemuse.github.io/gearqo/" target="_blank" rel="noopener" aria-label="Advertisement: Gearqo — 164 free tools for every profession">
@@ -1793,6 +1821,117 @@ function renderLatest(){
   sec.style.display=latestOpinions.length?"":"none";
   syncHomeSections();
 }
+/* ---------- All opinions view (owner spec 2026-12-27) ----------
+   Every shared opinion in one place: fetched once from /reviews?all=1,
+   listed newest first, 10 per page with numbered pages (same pattern as
+   the board pagination), plus a search box matching item name, reviewer
+   name and opinion text. The default Latest opinions list (latest 6)
+   above is untouched; this view only appears when a visitor opens it. */
+var ALL_OP_SIZE=10;
+var allOpinions=null;      /* null = not fetched yet (or last fetch failed) */
+var allOpLoading=false;
+var allOpOpen=false;
+var allOpPage=1;
+var allOpQuery="";
+function allOpFiltered(){
+  if(!allOpinions) return [];
+  if(!allOpQuery) return allOpinions;
+  var q=allOpQuery.toLowerCase();
+  return allOpinions.filter(function(row){
+    return String(row.item||"").toLowerCase().indexOf(q)>=0
+        || String(row.name||"").toLowerCase().indexOf(q)>=0
+        || String(row.comment||"").toLowerCase().indexOf(q)>=0;
+  });
+}
+function renderAllOpinions(){
+  var listEl=document.getElementById("all-op-list"), countEl=document.getElementById("all-op-count"),
+      emptyEl=document.getElementById("all-op-empty"), pgEl=document.getElementById("all-op-pagination");
+  if(!listEl||!countEl||!emptyEl||!pgEl) return;
+  if(allOpLoading){ countEl.textContent="Loading opinions\u2026"; listEl.innerHTML=""; emptyEl.style.display="none"; pgEl.style.display="none"; pgEl.innerHTML=""; return; }
+  if(!allOpinions){ countEl.textContent=""; listEl.innerHTML=""; emptyEl.textContent="Opinions could not be loaded just now \u2014 close this and try again."; emptyEl.style.display=""; pgEl.style.display="none"; pgEl.innerHTML=""; return; }
+  emptyEl.textContent="No opinions match your search. Try another item, name or word.";
+  var list=allOpFiltered();
+  var totalPages=Math.max(1,Math.ceil(list.length/ALL_OP_SIZE));
+  if(allOpPage>totalPages) allOpPage=totalPages;
+  if(allOpPage<1) allOpPage=1;
+  countEl.textContent=list.length+" opinion"+(list.length===1?"":"s")+(allOpQuery?" matching \u201C"+allOpQuery+"\u201D":"");
+  listEl.innerHTML="";
+  list.slice((allOpPage-1)*ALL_OP_SIZE, allOpPage*ALL_OP_SIZE).forEach(function(row){
+    var op=apiReviewToOpinion(row);
+    var it=itemByName(row.item);
+    var text=op.headline||"";
+    if(op.details) text+=(text?" \u2014 ":"")+op.details;
+    var d=document.createElement("div");
+    d.className="opinion"+(it?" clickable":"");
+    d.innerHTML='<div class="op-item">on <b>'+esc(row.item)+'</b>'+(it?' <span class="op-go" aria-hidden="true">\u203A</span>':'')+'</div>'+
+      '<div class="meta">'+starsHTML(op.stars)+' <span class="who">by '+esc(op.name)+'</span> \u00B7 '+new Date(op.ts).toLocaleDateString()+'</div>'+
+      (text?'<p>'+esc(text)+'</p>':'');
+    if(it) d.addEventListener("click",function(){ openItem(it.id); });
+    listEl.appendChild(d);
+  });
+  emptyEl.style.display=list.length?"none":"";
+  renderAllOpPagination(totalPages,list.length);
+}
+function renderAllOpPagination(totalPages,totalItems){
+  var el=document.getElementById("all-op-pagination");
+  if(!el) return;
+  if(totalItems<=ALL_OP_SIZE || totalPages<=1){ el.style.display="none"; el.innerHTML=""; return; }
+  var cur=allOpPage, cand=[1,totalPages,cur-1,cur,cur+1], seen={}, nums=[], i, n;
+  for(i=0;i<cand.length;i++){ n=cand[i]; if(n>=1 && n<=totalPages && !seen[n]){ seen[n]=1; nums.push(n); } }
+  nums.sort(function(a,b){return a-b;});
+  el.innerHTML="";
+  function addBtn(label,page,opts){
+    opts=opts||{};
+    var b=document.createElement("button");
+    b.type="button"; b.className="pg-btn"+(opts.cur?" cur":"");
+    b.innerHTML=label;
+    if(opts.label) b.setAttribute("aria-label",opts.label);
+    if(opts.cur) b.setAttribute("aria-current","page");
+    if(opts.disabled){ b.disabled=true; }
+    else{ b.addEventListener("click",function(){ goToAllOpPage(page); }); }
+    el.appendChild(b);
+  }
+  addBtn("&#8249; Prev",cur-1,{disabled:cur<=1,label:"Previous page"});
+  var prevN=0;
+  nums.forEach(function(n){
+    if(prevN && n-prevN>1){ var s=document.createElement("span"); s.className="pg-gap"; s.textContent="\u2026"; el.appendChild(s); }
+    addBtn(String(n),n,{cur:n===cur,label:"Page "+n});
+    prevN=n;
+  });
+  addBtn("Next &#8250;",cur+1,{disabled:cur>=totalPages,label:"Next page"});
+  el.style.display="";
+}
+function goToAllOpPage(p){
+  allOpPage=p;
+  renderAllOpinions();
+  var t=document.getElementById("all-opinions");
+  if(t){ var y=t.getBoundingClientRect().top+window.pageYOffset-76; window.scrollTo({top:y>0?y:0,behavior:"smooth"}); }
+}
+function loadAllOpinions(){
+  if(allOpinions || allOpLoading){ renderAllOpinions(); return; }
+  if(typeof fetch!=="function"){ renderAllOpinions(); return; }
+  allOpLoading=true; renderAllOpinions();
+  fetch(API_BASE+"/reviews?all=1")
+    .then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); })
+    .then(function(data){ allOpLoading=false; allOpinions=data.reviews||[]; renderAllOpinions(); })
+    .catch(function(){ allOpLoading=false; allOpinions=null; renderAllOpinions(); });
+}
+function setAllOpOpen(open){
+  allOpOpen=open;
+  var panel=document.getElementById("all-opinions"), btn=document.getElementById("all-op-toggle"), latest=document.getElementById("latest-list");
+  if(!panel||!btn) return;
+  panel.style.display=open?"":"none";
+  if(latest) latest.style.display=open?"none":"";
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.textContent=open?"Hide all opinions":"View all opinions";
+  if(open) loadAllOpinions();
+}
+(function(){
+  var btn=document.getElementById("all-op-toggle"), search=document.getElementById("all-op-search");
+  if(btn) btn.addEventListener("click",function(){ setAllOpOpen(!allOpOpen); });
+  if(search) search.addEventListener("input",function(){ allOpQuery=search.value.trim(); allOpPage=1; renderAllOpinions(); });
+})();
+
 function loadAllRemoteOpinions(){
   ITEMS.forEach(function(it){ loadRemoteOpinions(it,function(ok){ if(ok) renderBoard(); }); });
 }
@@ -2412,6 +2551,7 @@ form.addEventListener("submit",function(e){
       summaryByName[itemAtSubmit.name]={count:rops.length,average:rops.length?Math.round((rsum/rops.length)*10)/10:0};
       latestOpinions.unshift({id:newId,item:itemAtSubmit.name,name:op.name,rating:op.stars,comment:(op.headline&&op.details)?op.headline+"\n"+op.details:(op.headline||op.details),created_at:new Date().toISOString().slice(0,19).replace("T"," ")});
       renderTopRated(); renderLatest();
+      allOpinions=null; if(allOpOpen) loadAllOpinions();
       var soEl=document.getElementById("stat-opinions"); if(soEl) soEl.textContent=displayOpinionsTotal();
     }
     form.reset(); pickedStars=0;
