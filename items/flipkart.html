@@ -232,12 +232,15 @@ ratings: every score on the board was posted by a real visitor, and new opinions
 .rev .who{font-weight:700}
 .rev .when{color:var(--muted);font-size:.82rem}
 .rev p{margin:.45em 0 0}
+.rev .op-item{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:4px 11px;border-radius:999px;background:linear-gradient(180deg,rgba(228,196,106,.16),rgba(228,196,106,.07));border:1px solid rgba(228,196,106,.45);font-size:.78rem;font-weight:600;letter-spacing:.02em;color:#C3C9DA;text-decoration:none}
+.rev .op-item b{color:#F0D488;font-weight:800}
+.rev .op-item .op-go{color:#E4C46A;font-weight:800}
 .rev-empty{background:var(--surface2);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;margin:12px 0}
 </style>
 <div id="wq-reviews" data-mode="full">
 <h2>Reviews of Flipkart</h2>
 <p class="small">Rated <strong>5 out of 5</strong> from 1 review posted on Worldqo Ratings.</p>
-<div class="rev-list"><div class="rev"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> <span class="who">ShinyManikandan</span> <span class="when">2026-12-26</span><p></p></div></div>
+<div class="rev-list"><div class="rev"><div><a class="op-item" href="../?item=flipkart">on <b>Flipkart</b> <span class="op-go" aria-hidden="true">›</span></a></div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> <span class="who">ShinyManikandan</span> <span class="when">2026-12-26</span><p></p></div></div>
 </div>
 <script>
 (function(){
@@ -260,7 +263,7 @@ ratings: every score on the board was posted by a real visitor, and new opinions
       var h='<h2>Reviews of '+esc(NAME)+'</h2><p class="small">Rated <strong>'+avgTxt+' out of 5</strong> from '+cnt+(cnt===1?' review':' reviews')+' posted on Worldqo Ratings.</p><div class="rev-list">';
       revs.forEach(function(rv){
         var rn=parseInt(rv.rating,10)||0;
-        h+='<div class="rev"><span class="stars" aria-label="'+rn+' out of 5 stars">'+stars(rn)+'</span> <span class="who">'+esc(rv.name||'Anonymous')+'</span> <span class="when">'+esc(String(rv.created_at||'').slice(0,10))+'</span><p>'+esc(rv.comment||'')+'</p></div>';
+        h+='<div class="rev"><div><a class="op-item" href="../?item='+SLUG+'">on <b>'+esc(NAME)+'</b> <span class="op-go" aria-hidden="true">›</span></a></div><span class="stars" aria-label="'+rn+' out of 5 stars">'+stars(rn)+'</span> <span class="who">'+esc(rv.name||'Anonymous')+'</span> <span class="when">'+esc(String(rv.created_at||'').slice(0,10))+'</span><p>'+esc(rv.comment||'')+'</p></div>';
       });
       box.innerHTML=h+'</div>';
     })
