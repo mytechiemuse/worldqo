@@ -549,6 +549,12 @@ html[data-theme="dark"]{
   box-shadow:0 0 0 1px rgba(0,0,0,.35),0 9px 20px rgba(0,0,0,.48),
     inset 0 1px 0 rgba(255,255,255,.95),inset 0 -3px 6px rgba(122,95,32,.14);
 }
+/* Movie posters fill the whole tile edge-to-edge (owner request, 2026-12-27):
+   no padding, no cream letterbox — the poster covers the full box and
+   overflow:hidden keeps its corners on the tile's radius. Brand/product
+   logos keep the contain + padding + cream treatment above, unchanged. */
+.monogram.logo.poster{padding:0!important;background:#0B0C12!important;overflow:hidden}
+.monogram.logo.poster img{object-fit:cover}
 .monogram{
   background:linear-gradient(145deg,#2E3247,#1B1E2B);
   border-color:rgba(228,196,106,.5);
@@ -1847,7 +1853,7 @@ function refreshLogoTiles(){
   try{ if(currentItem) renderDetailHead(currentItem); }catch(e){}
 }
 window.__wqLogosReady = function(){ LOGOS = window.LOGOS || LOGOS; refreshLogoTiles(); };
-function logoTile(it){var u=LOGOS[it.id];if(u)return '<div class="monogram logo"><img src="'+u+'" alt="'+esc(it.name)+' logo" loading="lazy" decoding="async"></div>';return '<div class="monogram">'+esc(monogram(it.name))+'</div>';}
+function logoTile(it){var u=LOGOS[it.id];if(u){var mv=it.cat==="Movies";return '<div class="monogram logo'+(mv?" poster":"")+'"><img src="'+u+'" alt="'+esc(it.name)+(mv?" poster":" logo")+'" loading="lazy" decoding="async"></div>';}return '<div class="monogram">'+esc(monogram(it.name))+'</div>';}
 /* ---------- helpers ---------- */
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function monogram(name){
