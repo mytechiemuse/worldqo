@@ -1,11 +1,11 @@
-/* Worldqo Ratings — service worker (worldqo-v102)
+/* Worldqo Ratings — service worker (worldqo-v103)
    The board must never get stuck stale: the document is NETWORK-FIRST
    (fresh page wins whenever online; the cache is only an offline fallback).
    Same-origin static assets (icons, manifest) are cache-first.
    Cross-origin requests go straight to the network, never intercepted. */
 'use strict';
 
-var CACHE = 'worldqo-v102';
+var CACHE = 'worldqo-v103';
 var CORE = [
   './',
   './index.html',
