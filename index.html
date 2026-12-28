@@ -2281,12 +2281,22 @@ document.getElementById("search").addEventListener("input",function(){state.q=th
 
 /* ---------- category chips ---------- */
 var catRow=document.getElementById("cat-row");
+/* Board-filter navigation (category / sub / brand chips — and the
+   Browse categories tiles, which click these chips) must always LAND
+   on the board. If the visitor is on an item page or has the All
+   Opinions panel open, leave that view first: one click on a category
+   switches the view immediately (owner 2026-12-28 — the category's
+   items must appear at once, no "Back to all items" detour). */
+function leaveToBoard(){
+  if(allOpOpen) setAllOpOpen(false);
+  if(currentItem) closeItem();
+}
 function renderCats(){
   catRow.innerHTML="";
   ["All"].concat(CATEGORIES).forEach(function(c){
     var b=document.createElement("button");
     b.type="button"; b.className="chip"+(state.cat===c?" active":""); b.textContent=c;
-    b.addEventListener("click",function(){state.cat=c;state.sub="All";state.brand="All";renderCats();renderSubs();renderBrands();renderBoard();});
+    b.addEventListener("click",function(){leaveToBoard();state.cat=c;state.sub="All";state.brand="All";renderCats();renderSubs();renderBrands();renderBoard();});
     catRow.appendChild(b);
   });
 }
@@ -2305,7 +2315,7 @@ function renderSubs(){
   ["All"].concat(subs).forEach(function(s){
     var b=document.createElement("button");
     b.type="button"; b.className="subchip"+(state.sub===s?" active":""); b.textContent=s==="All"?"All in "+state.cat:s;
-    b.addEventListener("click",function(){state.sub=s;renderSubs();renderBoard();});
+    b.addEventListener("click",function(){leaveToBoard();state.sub=s;renderSubs();renderBoard();});
     subRow.appendChild(b);
   });
 }
@@ -2392,7 +2402,7 @@ function renderBrands(){
     var b=document.createElement("button");
     b.type="button"; b.className="subchip"+(state.brand===e.brand?" active":"");
     b.textContent = e.brand==="All" ? "All brands" : e.brand+" \u00B7 "+e.count;
-    b.addEventListener("click",function(){ state.brand=e.brand; renderBrands(); renderBoard(); });
+    b.addEventListener("click",function(){ leaveToBoard(); state.brand=e.brand; renderBrands(); renderBoard(); });
     brandRow.appendChild(b);
   });
 }
