@@ -2019,6 +2019,7 @@ function renderLatest(){
 var ALL_OP_SIZE=10;
 var allOpinions=null;      /* null = not fetched yet (or last fetch failed) */
 var allOpLoading=false;
+var allOpFailed=false;     /* last all-opinions fetch failed (item view reads this) */
 var allOpOpen=false;
 var allOpPage=1;
 var allOpQuery="";
@@ -2031,6 +2032,23 @@ function allOpFiltered(){
         || String(row.name||"").toLowerCase().indexOf(q)>=0
         || String(row.comment||"").toLowerCase().indexOf(q)>=0;
   });
+}
+/* One shared opinion card (gold item-name chip, stars, reviewer, date,
+   text; click opens that item) — used by the All Opinions view AND the
+   item page's Opinions section (owner spec 2026-12-28: the item page
+   lists every shared opinion too, not just its own). */
+function allOpCardEl(row){
+  var op=apiReviewToOpinion(row);
+  var it=itemByName(row.item);
+  var text=op.headline||"";
+  if(op.details) text+=(text?" \u2014 ":"")+op.details;
+  var d=document.createElement("div");
+  d.className="opinion"+(it?" clickable":"");
+  d.innerHTML='<div class="op-item">on <b>'+esc(row.item)+'</b>'+(it?' <span class="op-go" aria-hidden="true">\u203A</span>':'')+'</div>'+
+    '<div class="meta">'+starsHTML(op.stars)+' <span class="who">by '+esc(op.name)+'</span> \u00B7 '+new Date(op.ts).toLocaleDateString()+'</div>'+
+    (text?'<p>'+esc(text)+'</p>':'');
+  if(it) d.addEventListener("click",function(){ openItem(it.id); });
+  return d;
 }
 function renderAllOpinions(){
   var listEl=document.getElementById("all-op-list"), countEl=document.getElementById("all-op-count"),
@@ -2046,17 +2064,7 @@ function renderAllOpinions(){
   countEl.textContent=list.length+" opinion"+(list.length===1?"":"s")+(allOpQuery?" matching \u201C"+allOpQuery+"\u201D":"");
   listEl.innerHTML="";
   list.slice((allOpPage-1)*ALL_OP_SIZE, allOpPage*ALL_OP_SIZE).forEach(function(row){
-    var op=apiReviewToOpinion(row);
-    var it=itemByName(row.item);
-    var text=op.headline||"";
-    if(op.details) text+=(text?" \u2014 ":"")+op.details;
-    var d=document.createElement("div");
-    d.className="opinion"+(it?" clickable":"");
-    d.innerHTML='<div class="op-item">on <b>'+esc(row.item)+'</b>'+(it?' <span class="op-go" aria-hidden="true">\u203A</span>':'')+'</div>'+
-      '<div class="meta">'+starsHTML(op.stars)+' <span class="who">by '+esc(op.name)+'</span> \u00B7 '+new Date(op.ts).toLocaleDateString()+'</div>'+
-      (text?'<p>'+esc(text)+'</p>':'');
-    if(it) d.addEventListener("click",function(){ openItem(it.id); });
-    listEl.appendChild(d);
+    listEl.appendChild(allOpCardEl(row));
   });
   emptyEl.style.display=list.length?"none":"";
   renderAllOpPagination(totalPages,list.length);
@@ -2099,11 +2107,11 @@ function goToAllOpPage(p){
 function loadAllOpinions(){
   if(allOpinions || allOpLoading){ renderAllOpinions(); return; }
   if(typeof fetch!=="function"){ renderAllOpinions(); return; }
-  allOpLoading=true; renderAllOpinions();
+  allOpLoading=true; allOpFailed=false; renderAllOpinions();
   fetch(API_BASE+"/reviews?all=1")
     .then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); })
-    .then(function(data){ allOpLoading=false; allOpinions=data.reviews||[]; renderAllOpinions(); })
-    .catch(function(){ allOpLoading=false; allOpinions=null; renderAllOpinions(); });
+    .then(function(data){ allOpLoading=false; allOpinions=data.reviews||[]; renderAllOpinions(); if(currentItem) renderOpinions(); })
+    .catch(function(){ allOpLoading=false; allOpinions=null; allOpFailed=true; renderAllOpinions(); if(currentItem) renderOpinions(); });
 }
 function setAllOpOpen(open){
   allOpOpen=open;
@@ -2599,7 +2607,7 @@ function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
   if(!it) return;
   currentItem=it; state.item=id;
-  opPage=1;
+  opPage=1; allOpFailed=false;   /* fresh item open = one fresh opinions try */
   var ssIn=document.getElementById("share-search"), ssRes=document.getElementById("share-search-results");
   if(ssIn) ssIn.value=""; if(ssRes){ ssRes.innerHTML=""; ssRes.style.display="none"; }
   boardView.style.display="none";
@@ -2638,45 +2646,11 @@ function isLocalOp(op){
 var OP_PAGE_SIZE=10;
 var opPage=1;
 function renderOpinions(){
-  var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list");
+  var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list"),
+      emptyEl=document.getElementById("no-opinions"), pgEl=document.getElementById("opinion-pagination");
   list.innerHTML=""; heldBox.innerHTML="";
-  var ops=itemOpinions(currentItem.id).slice().sort(function(a,b){return b.ts-a.ts;});
-  var opTotalPages=Math.max(1,Math.ceil(ops.length/OP_PAGE_SIZE));
-  if(opPage>opTotalPages) opPage=opTotalPages;
-  if(opPage<1) opPage=1;
-  document.getElementById("no-opinions").style.display=ops.length?"none":"block";
-  ops.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(op){
-    var key=op.remoteId ? currentItem.id+"|r"+op.remoteId : currentItem.id+"|"+op.ts, reported=!!reports[key];
-    var mine=isLocalOp(op);
-    var d=document.createElement("div"); d.className="opinion";
-    d.innerHTML='<div class="op-item">on <b>'+esc(currentItem.name)+'</b> <span class="op-go" aria-hidden="true">›</span></div>'+
-      '<div class="meta">'+starsHTML(op.stars)+'</div>'+
-      (op.headline?'<h4>'+esc(op.headline)+'</h4>':'')+
-      '<div class="meta">by '+esc(op.name)+' · '+new Date(op.ts).toLocaleDateString()+(op.edited?' · <span class="edited-mark">edited</span>':'')+'</div>'+
-      (op.details?'<p>'+esc(op.details)+'</p>':'')+
-      '<div class="own-actions">'+
-      '<button type="button" class="report-btn'+(reported?" done":"")+'">'+(reported?"✓ Reported":"⚑ Report")+'</button>'+
-      (mine?'<button type="button" class="own-btn edit-btn">✎ Edit</button><button type="button" class="own-btn danger del-btn">🗑 Delete</button>':'')+
-      '</div>';
-    var chipEl=d.querySelector(".op-item");
-    if(chipEl) chipEl.addEventListener("click",function(){ openItem(currentItem.id); });
-    var btn=d.querySelector(".report-btn");
-    if(!reported){
-      btn.addEventListener("click",function(){
-        reports[key]=true; lsSet(LS_REP,reports);
-        btn.textContent="✓ Reported"; btn.classList.add("done");
-        if(op.remoteId && typeof fetch==="function"){
-          fetch(API_BASE+"/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({review_id:op.remoteId,reason:"reported from site"})}).catch(function(){});
-        }
-      });
-    }
-    if(mine){
-      d.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"local"); });
-      d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"local"); });
-    }
-    list.appendChild(d);
-  });
-  renderOpPagination(opTotalPages,ops.length);
+  /* This visitor's own held posts for this item stay on top (unchanged
+     safety behaviour — they are not published opinions). */
   (heldPosts[currentItem.id]||[]).forEach(function(op){
     var d=document.createElement("div"); d.className="held-box";
     d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion"+(op.headline?" (“"+esc(op.headline)+"”)":"")+" appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
@@ -2685,8 +2659,41 @@ function renderOpinions(){
     d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"held"); });
     heldBox.appendChild(d);
   });
+  /* Owner spec 2026-12-28: the item page's Opinions section lists EVERY
+     shared opinion across the whole site — the same /reviews?all=1 data
+     (allOpinions) and the same cards (allOpCardEl) as the All Opinions
+     view — newest first, 10 per page with the numbered pager. The item's
+     own rating summary stays in the detail head above; the share form
+     stays below. Fallback mirrors the All Opinions view exactly: while
+     loading say so, and if the shared opinions cannot be loaded, say so
+     plainly — opinions are never invented. */
+  function opMsg(big,sub){
+    emptyEl.children[0].textContent=big;
+    emptyEl.children[1].textContent=sub;
+    emptyEl.style.display="block";
+    if(pgEl){ pgEl.style.display="none"; pgEl.innerHTML=""; }
+  }
+  if(allOpLoading){ opMsg("Loading opinions…",""); return; }
+  if(!allOpinions){
+    if(allOpFailed){ opMsg("Opinions could not be loaded just now","Close this and try again."); return; }
+    loadAllOpinions();
+    if(allOpLoading){ opMsg("Loading opinions…",""); }
+    else{ opMsg("Opinions could not be loaded just now","Close this and try again."); }
+    return;
+  }
+  var rows=allOpinions.map(function(row){ return {row:row,ts:apiReviewToOpinion(row).ts}; })
+    .sort(function(a,b){ return b.ts-a.ts; })
+    .map(function(x){ return x.row; });
+  var opTotalPages=Math.max(1,Math.ceil(rows.length/OP_PAGE_SIZE));
+  if(opPage>opTotalPages) opPage=opTotalPages;
+  if(opPage<1) opPage=1;
+  if(!rows.length){ opMsg("No opinions yet","Nobody has rated this yet. Be the first to share an honest opinion."); return; }
+  emptyEl.style.display="none";
+  rows.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(row){
+    list.appendChild(allOpCardEl(row));
+  });
+  renderOpPagination(opTotalPages,rows.length);
 }
-
 function renderOpPagination(totalPages,totalItems){
   var el=document.getElementById("opinion-pagination");
   if(!el) return;
