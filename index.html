@@ -2019,7 +2019,7 @@ function renderLatest(){
 var ALL_OP_SIZE=10;
 var allOpinions=null;      /* null = not fetched yet (or last fetch failed) */
 var allOpLoading=false;
-var allOpFailed=false;     /* last all-opinions fetch failed (item view reads this) */
+var allOpFailed=false;     /* last all-opinions fetch failed */
 var allOpOpen=false;
 var allOpPage=1;
 var allOpQuery="";
@@ -2034,9 +2034,7 @@ function allOpFiltered(){
   });
 }
 /* One shared opinion card (gold item-name chip, stars, reviewer, date,
-   text; click opens that item) — used by the All Opinions view AND the
-   item page's Opinions section (owner spec 2026-12-28: the item page
-   lists every shared opinion too, not just its own). */
+   text; click opens that item) — used by the All Opinions view. */
 function allOpCardEl(row){
   var op=apiReviewToOpinion(row);
   var it=itemByName(row.item);
@@ -2110,8 +2108,8 @@ function loadAllOpinions(){
   allOpLoading=true; allOpFailed=false; renderAllOpinions();
   fetch(API_BASE+"/reviews?all=1")
     .then(function(r){ if(!r.ok) throw new Error("api"); return r.json(); })
-    .then(function(data){ allOpLoading=false; allOpinions=data.reviews||[]; renderAllOpinions(); if(currentItem) renderOpinions(); })
-    .catch(function(){ allOpLoading=false; allOpinions=null; allOpFailed=true; renderAllOpinions(); if(currentItem) renderOpinions(); });
+    .then(function(data){ allOpLoading=false; allOpinions=data.reviews||[]; renderAllOpinions(); })
+    .catch(function(){ allOpLoading=false; allOpinions=null; allOpFailed=true; renderAllOpinions(); });
 }
 function setAllOpOpen(open){
   allOpOpen=open;
@@ -2607,7 +2605,7 @@ function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
   if(!it) return;
   currentItem=it; state.item=id;
-  opPage=1; allOpFailed=false;   /* fresh item open = one fresh opinions try */
+  opPage=1;
   var ssIn=document.getElementById("share-search"), ssRes=document.getElementById("share-search-results");
   if(ssIn) ssIn.value=""; if(ssRes){ ssRes.innerHTML=""; ssRes.style.display="none"; }
   boardView.style.display="none";
@@ -2645,6 +2643,38 @@ function isLocalOp(op){
 }
 var OP_PAGE_SIZE=10;
 var opPage=1;
+/* One of THIS item's own opinion cards \u2014 the pre-v107 item-page card
+   (stars, headline, reviewer, date, details, Report button, and Edit /
+   Delete on this browser's own posts). No product chip: every card here
+   belongs to the item being viewed. */
+function ownOpCardEl(op){
+  var key=op.remoteId ? currentItem.id+"|r"+op.remoteId : currentItem.id+"|"+op.ts, reported=!!reports[key];
+  var mine=isLocalOp(op);
+  var d=document.createElement("div"); d.className="opinion";
+  d.innerHTML='<div class="meta">'+starsHTML(op.stars)+'</div>'+
+    '<h4>'+esc(op.headline)+'</h4>'+
+    '<div class="meta">by '+esc(op.name)+' \u00B7 '+new Date(op.ts).toLocaleDateString()+(op.edited?' \u00B7 <span class="edited-mark">edited</span>':'')+'</div>'+
+    (op.details?'<p>'+esc(op.details)+'</p>':'')+
+    '<div class="own-actions">'+
+    '<button type="button" class="report-btn'+(reported?" done":"")+'">'+(reported?"\u2713 Reported":"\u2691 Report")+'</button>'+
+    (mine?'<button type="button" class="own-btn edit-btn">\u270E Edit</button><button type="button" class="own-btn danger del-btn">\uD83D\uDDD1 Delete</button>':'')+
+    '</div>';
+  var btn=d.querySelector(".report-btn");
+  if(!reported){
+    btn.addEventListener("click",function(){
+      reports[key]=true; lsSet(LS_REP,reports);
+      btn.textContent="\u2713 Reported"; btn.classList.add("done");
+      if(op.remoteId && typeof fetch==="function"){
+        fetch(API_BASE+"/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({review_id:op.remoteId,reason:"reported from site"})}).catch(function(){});
+      }
+    });
+  }
+  if(mine){
+    d.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"local"); });
+    d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"local"); });
+  }
+  return d;
+}
 function renderOpinions(){
   var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list"),
       emptyEl=document.getElementById("no-opinions"), pgEl=document.getElementById("opinion-pagination");
@@ -2659,40 +2689,27 @@ function renderOpinions(){
     d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"held"); });
     heldBox.appendChild(d);
   });
-  /* Owner spec 2026-12-28: the item page's Opinions section lists EVERY
-     shared opinion across the whole site — the same /reviews?all=1 data
-     (allOpinions) and the same cards (allOpCardEl) as the All Opinions
-     view — newest first, 10 per page with the numbered pager. The item's
-     own rating summary stays in the detail head above; the share form
-     stays below. Fallback mirrors the All Opinions view exactly: while
-     loading say so, and if the shared opinions cannot be loaded, say so
-     plainly — opinions are never invented. */
-  function opMsg(big,sub){
-    emptyEl.children[0].textContent=big;
-    emptyEl.children[1].textContent=sub;
-    emptyEl.style.display="block";
-    if(pgEl){ pgEl.style.display="none"; pgEl.innerHTML=""; }
-  }
-  if(allOpLoading){ opMsg("Loading opinions…",""); return; }
-  if(!allOpinions){
-    if(allOpFailed){ opMsg("Opinions could not be loaded just now","Close this and try again."); return; }
-    loadAllOpinions();
-    if(allOpLoading){ opMsg("Loading opinions…",""); }
-    else{ opMsg("Opinions could not be loaded just now","Close this and try again."); }
-    return;
-  }
-  var rows=allOpinions.map(function(row){ return {row:row,ts:apiReviewToOpinion(row).ts}; })
-    .sort(function(a,b){ return b.ts-a.ts; })
-    .map(function(x){ return x.row; });
-  var opTotalPages=Math.max(1,Math.ceil(rows.length/OP_PAGE_SIZE));
+  /* Owner correction 2026-12-28: the item page's Opinions section lists
+     THIS ITEM'S OWN opinions only \u2014 every one of them \u2014 newest first,
+     exactly 10 per page with the numbered pager (the 11th opinion goes to
+     page 2). Data = itemOpinions(): this item's shared reviews
+     (remoteOpinions, fetched per item by loadRemoteOpinions) merged with
+     this browser's local posts for the item, deduped. The All Opinions
+     view is a separate view and still lists the whole site's opinions. */
+  var ops=itemOpinions(currentItem.id).slice().sort(function(a,b){return b.ts-a.ts;});
+  var opTotalPages=Math.max(1,Math.ceil(ops.length/OP_PAGE_SIZE));
   if(opPage>opTotalPages) opPage=opTotalPages;
   if(opPage<1) opPage=1;
-  if(!rows.length){ opMsg("No opinions yet","Nobody has rated this yet. Be the first to share an honest opinion."); return; }
+  if(!ops.length){
+    emptyEl.style.display="block";
+    if(pgEl){ pgEl.style.display="none"; pgEl.innerHTML=""; }
+    return;
+  }
   emptyEl.style.display="none";
-  rows.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(row){
-    list.appendChild(allOpCardEl(row));
+  ops.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(op){
+    list.appendChild(ownOpCardEl(op));
   });
-  renderOpPagination(opTotalPages,rows.length);
+  renderOpPagination(opTotalPages,ops.length);
 }
 function renderOpPagination(totalPages,totalItems){
   var el=document.getElementById("opinion-pagination");
