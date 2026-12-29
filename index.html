@@ -293,6 +293,17 @@ footer{border-top:1px solid var(--border);margin-top:36px;background:var(--surfa
 .card{background:var(--card-bg);box-shadow:var(--card-inset),var(--shadow)}
 .card:hover{box-shadow:var(--card-inset),var(--shadow-lg)}
 .detail-head,.form-card,.opinion{background:var(--card-bg);box-shadow:var(--card-inset),var(--shadow)}
+/* ---------- Unified item card (v113, owner 2026-12-29): ONE box on
+   the item page — item info, Share, the rating form and the opinions
+   expander all live inside .item-card; the inner blocks lose their
+   own card chrome ---------- */
+.item-card{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--card-inset),var(--shadow)}
+.item-card .detail-head{background:none;border:none;border-radius:0;padding:0;box-shadow:none}
+.item-card .share-row{margin-top:14px}
+.item-card .form-card{background:none;border:none;border-radius:0;padding:0;box-shadow:none;margin-top:0}
+.item-card .form-card h3{font-size:1.08rem;margin:0 0 4px}
+.item-card .opinions{margin-top:0}
+.card-divider{border:none;border-top:1px solid var(--border);margin:20px 0}
 .next-bar{box-shadow:var(--card-inset),var(--shadow-lg)}
 .monogram{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(0,0,0,.30),0 8px 18px rgba(10,12,20,.26)}
 .search-wrap input[type="search"],.controls select{box-shadow:inset 0 1px 3px rgba(23,25,35,.07),var(--shadow)}
@@ -836,8 +847,9 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
 
   <section class="detail" id="detail-view">
     <button class="back-btn" id="back-btn" type="button">← Back to all items</button>
-    <div class="detail-head" id="detail-head"></div>
-    <div class="share-row">
+    <div class="item-card" id="item-card">
+      <div class="detail-head" id="detail-head"></div>
+      <div class="share-row">
       <button type="button" class="share-btn" id="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Share</button>
       <div class="share-menu" id="share-menu" hidden>
         <a id="share-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
@@ -846,8 +858,9 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
       </div>
     </div>
 
-    <div class="form-card" id="rate-card">
-      <h3 id="rate-title">Rate this item</h3>
+      <hr class="card-divider">
+      <div class="form-card" id="rate-card">
+      <h3 id="rate-title">Rate this</h3>
       <p class="hint">Used it? Bought it? Visited it? Tap the stars and tell people the truth about it — good or bad. Keep it honest and respectful.</p>
       <form id="opinion-form" novalidate>
         <div class="field">
@@ -877,7 +890,8 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
       </form>
     </div>
 
-    <div class="opinions">
+      <hr class="card-divider">
+      <div class="opinions">
       <button type="button" class="all-op-toggle" id="item-op-toggle" aria-expanded="false" aria-controls="item-opinions">View opinions</button>
       <div id="item-opinions" style="display:none">
         <div id="held-list"></div>
@@ -888,6 +902,8 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
           <div>Nobody has rated this yet. Be the first to share an honest opinion.</div>
         </div>
       </div>
+    </div>
+
     </div>
 
     <div class="share-search">
@@ -2802,7 +2818,7 @@ function renderDetailHead(it){
     '<div class="detail-score"><div class="big-num">'+(n?avg.toFixed(1):"—")+'</div>'+starsHTML(avg)+
     '<div style="font-size:.82rem;color:var(--muted);margin-top:4px">'+(n? n+' rating'+(n===1?"":"s") : "No ratings yet")+'</div></div>';
   var rt=document.getElementById("rate-title");
-  if(rt) rt.textContent="Rate "+it.name;
+  if(rt) rt.textContent="Rate this"; /* v113: the item name already heads the unified card — never repeat it */
 }
 function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
@@ -2849,16 +2865,18 @@ function isLocalOp(op){
 var OP_PAGE_SIZE=10;
 var opPage=1;
 /* ---------- item-page Opinions (owner spec 2026-12-29, supersedes
-   the 2026-12-28 all-site list) ----------
-   Rating comes FIRST on an item page: the rating form sits directly
-   under the item header. The Opinions list is tucked behind the
-   "Opinions" toggle — nothing renders until the visitor asks for it —
-   and when opened it shows THIS item's opinions only, newest first,
-   10 per page with the numbered pager. This visitor's own held posts
-   for the current item stay on top of the list (unchanged safety
-   behaviour), and posting an opinion opens the list so the poster
-   sees it live. The separate All Opinions view (home page, all site
-   opinions with product-tag chips, search) is untouched. */
+   the 2026-12-28 all-site list; v113 unified card) ----------
+   EVERYTHING for an item happens inside ONE card (.item-card):
+   item info, Share, then a divider, then the rating form, then a
+   divider, then the Opinions expander. The Opinions list is tucked
+   behind the "Opinions" toggle — nothing renders until the visitor
+   asks for it — and when opened it shows THIS item's opinions only,
+   newest first, 10 per page with the numbered pager. This visitor's
+   own held posts for the current item stay on top of the list
+   (unchanged safety behaviour), and posting an opinion opens the
+   list so the poster sees it live. The separate All Opinions view
+   (home page, all site opinions with product-tag chips, search) is
+   untouched, and the search-another-item box stays below the card. */
 var itemOpOpen=false;
 function paintItemOpToggle(){
   var btn=document.getElementById("item-op-toggle"), panel=document.getElementById("item-opinions");
