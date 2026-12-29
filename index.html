@@ -702,6 +702,8 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
 .all-op-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:0 20px;height:44px;border-radius:12px;border:1px solid rgba(228,196,106,.45);background:#191B23;color:#F0D488;font-family:'Manrope',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:border-color .15s ease}
 .all-op-toggle:hover{border-color:rgba(228,196,106,.9)}
 #all-opinions{margin-top:16px}
+#item-opinions{margin-top:16px}
+#detail-view .share-search{margin-top:22px}
 .all-op-search{width:100%;box-sizing:border-box;height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(228,196,106,.35);background:#12141C;color:#E8EAF2;font-family:'Manrope',sans-serif;font-size:1rem;outline:none}
 .all-op-search:focus{border-color:rgba(228,196,106,.85)}
 .all-op-search::placeholder{color:#8A90A6}
@@ -844,29 +846,10 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
       </div>
     </div>
 
-    <div class="opinions">
-      <h3 class="serif" style="font-size:1.3rem;margin:0 0 14px">Opinions</h3>
-      <div id="held-list"></div>
-      <div id="opinion-list"></div>
-      <nav class="pagination" id="opinion-pagination" style="display:none" aria-label="Opinion pages"></nav>
-      <div class="empty" id="no-opinions">
-        <div class="big">No opinions yet</div>
-        <div>Nobody has rated this yet. Be the first to share an honest opinion.</div>
-      </div>
-    </div>
-
-    <div class="form-card">
-      <div class="share-search">
-        <input type="search" class="all-op-search" id="share-search" placeholder="Which product do you want to review?" aria-label="Search for an item to review">
-        <div class="share-search-results" id="share-search-results" style="display:none"></div>
-      </div>
-      <h3>Share your opinion</h3>
-      <p class="hint">Used it? Bought it? Visited it? Tell people the truth about it — good or bad. Keep it honest and respectful.</p>
+    <div class="form-card" id="rate-card">
+      <h3 id="rate-title">Rate this item</h3>
+      <p class="hint">Used it? Bought it? Visited it? Tap the stars and tell people the truth about it — good or bad. Keep it honest and respectful.</p>
       <form id="opinion-form" novalidate>
-        <div class="field">
-          <label for="f-name">Your display name</label>
-          <input type="text" id="f-name" maxlength="40" autocomplete="off">
-        </div>
         <div class="field">
           <label>Your rating</label>
           <div class="star-pick" id="star-pick" role="radiogroup" aria-label="Choose a star rating">
@@ -876,6 +859,10 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
             <button type="button" data-v="4" aria-label="4 stars">★</button>
             <button type="button" data-v="5" aria-label="5 stars">★</button>
           </div>
+        </div>
+        <div class="field">
+          <label for="f-name">Your display name</label>
+          <input type="text" id="f-name" maxlength="40" autocomplete="off">
         </div>
         <div class="field">
           <label for="f-headline">Headline (optional)</label>
@@ -888,6 +875,24 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
         <button class="submit-btn" type="submit">Post my opinion</button>
         <div class="form-msg" id="form-msg"></div>
       </form>
+    </div>
+
+    <div class="opinions">
+      <button type="button" class="all-op-toggle" id="item-op-toggle" aria-expanded="false" aria-controls="item-opinions">View opinions</button>
+      <div id="item-opinions" style="display:none">
+        <div id="held-list"></div>
+        <div id="opinion-list"></div>
+        <nav class="pagination" id="opinion-pagination" style="display:none" aria-label="Opinion pages"></nav>
+        <div class="empty" id="no-opinions">
+          <div class="big">No opinions yet</div>
+          <div>Nobody has rated this yet. Be the first to share an honest opinion.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="share-search">
+      <input type="search" class="all-op-search" id="share-search" placeholder="Which product do you want to review?" aria-label="Search for an item to review">
+      <div class="share-search-results" id="share-search-results" style="display:none"></div>
     </div>
 
     <div class="next-bar" id="next-bar" hidden>
@@ -2796,12 +2801,15 @@ function renderDetailHead(it){
     '<p>'+esc(it.blurb)+'</p></div>'+
     '<div class="detail-score"><div class="big-num">'+(n?avg.toFixed(1):"—")+'</div>'+starsHTML(avg)+
     '<div style="font-size:.82rem;color:var(--muted);margin-top:4px">'+(n? n+' rating'+(n===1?"":"s") : "No ratings yet")+'</div></div>';
+  var rt=document.getElementById("rate-title");
+  if(rt) rt.textContent="Rate "+it.name;
 }
 function openItem(id){
   var it=null; ITEMS.forEach(function(x){if(x.id===id)it=x;});
   if(!it) return;
   currentItem=it; state.item=id;
   opPage=1;
+  itemOpOpen=false; /* opinions start tucked away on every item page */
   allOpFailed=false; /* reopening an item retries a failed feed fetch once */
   var ssIn=document.getElementById("share-search"), ssRes=document.getElementById("share-search-results");
   if(ssIn) ssIn.value=""; if(ssRes){ ssRes.innerHTML=""; ssRes.style.display="none"; }
@@ -2840,65 +2848,94 @@ function isLocalOp(op){
 }
 var OP_PAGE_SIZE=10;
 var opPage=1;
-/* ---------- item-page Opinions (FINAL owner spec 2026-12-28) ----------
-   The item page's Opinions section lists ALL opinions from the whole
-   site — everyone who wrote an opinion appears in this list — newest
-   first, exactly 10 per page with the numbered pager (the 11th opinion
-   goes to page 2). Every card is the shared allOpCardEl: it carries a
-   gold product TAG naming the item that opinion belongs to, and
-   clicking the tag — or anywhere else on the card — opens that item's
-   page. This visitor's own held posts for the current item stay on top
-   (unchanged safety behaviour). The All Opinions view is a separate
-   view over the same feed, with search; it is untouched. */
+/* ---------- item-page Opinions (owner spec 2026-12-29, supersedes
+   the 2026-12-28 all-site list) ----------
+   Rating comes FIRST on an item page: the rating form sits directly
+   under the item header. The Opinions list is tucked behind the
+   "Opinions" toggle — nothing renders until the visitor asks for it —
+   and when opened it shows THIS item's opinions only, newest first,
+   10 per page with the numbered pager. This visitor's own held posts
+   for the current item stay on top of the list (unchanged safety
+   behaviour), and posting an opinion opens the list so the poster
+   sees it live. The separate All Opinions view (home page, all site
+   opinions with product-tag chips, search) is untouched. */
+var itemOpOpen=false;
+function paintItemOpToggle(){
+  var btn=document.getElementById("item-op-toggle"), panel=document.getElementById("item-opinions");
+  if(!btn||!panel) return;
+  var n=currentItem?itemOpinions(currentItem.id).length:0;
+  btn.textContent=itemOpOpen?"Hide opinions":("View opinions"+(n?" ("+n+")":""));
+  btn.setAttribute("aria-expanded",itemOpOpen?"true":"false");
+  panel.style.display=itemOpOpen?"":"none";
+}
+function setItemOpOpen(open){
+  itemOpOpen=!!open;
+  paintItemOpToggle();
+}
+document.getElementById("item-op-toggle").addEventListener("click",function(){
+  setItemOpOpen(!itemOpOpen);
+  if(itemOpOpen && currentItem && !remoteLoaded[currentItem.id]){
+    var it=currentItem;
+    loadRemoteOpinions(it,function(ok){
+      if(ok && currentItem && currentItem.id===it.id){ renderDetailHead(it); renderOpinions(); }
+    });
+  }
+});
+/* One opinion card for the item page's own list: headline, stars,
+   reviewer, date, text — the board's opinion card design, without the
+   product tag (every card here belongs to this item). The visitor's
+   own browser-local opinions keep their Edit / Delete actions. */
+function itemOpCardEl(op){
+  var d=document.createElement("div");
+  d.className="opinion";
+  var dateStr=op.ts?new Date(op.ts).toLocaleDateString():"";
+  d.innerHTML=(op.headline?'<h4>'+esc(op.headline)+'</h4>':'')+
+    '<div class="meta">'+starsHTML(op.stars)+' <span class="who">by '+esc(op.name)+'</span>'+(dateStr?' \u00B7 '+dateStr:'')+(op.edited?' <span class="edited-mark">(edited)</span>':'')+'</div>'+
+    (op.details?'<p>'+esc(op.details)+'</p>':'');
+  if(isLocalOp(op)){
+    var acts=document.createElement("div");
+    acts.className="own-actions";
+    acts.innerHTML='<button type="button" class="own-btn edit-btn">\u270E Edit</button><button type="button" class="own-btn danger del-btn">\uD83D\uDDD1 Delete</button>';
+    acts.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"local"); });
+    acts.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"local"); });
+    d.appendChild(acts);
+  }
+  return d;
+}
 function renderOpinions(){
+  if(!currentItem){ paintItemOpToggle(); return; }
   var list=document.getElementById("opinion-list"), heldBox=document.getElementById("held-list"),
       emptyEl=document.getElementById("no-opinions"), pgEl=document.getElementById("opinion-pagination");
   list.innerHTML=""; heldBox.innerHTML="";
   (heldPosts[currentItem.id]||[]).forEach(function(op){
     var d=document.createElement("div"); d.className="held-box";
-    d.innerHTML="<b>⏳ Held for review — not published.</b> Your opinion"+(op.headline?" (“"+esc(op.headline)+"”)":"")+" appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
-      '<div class="own-actions"><button type="button" class="own-btn edit-btn">✎ Edit</button><button type="button" class="own-btn danger del-btn">🗑 Delete</button></div>';
+    d.innerHTML="<b>\u23F3 Held for review \u2014 not published.</b> Your opinion"+(op.headline?" (\u201C"+esc(op.headline)+"\u201D)":"")+" appears to contain a phone number or email address. For everyone's safety, posts with contact details are held. You can edit it below to remove the contact details, or delete it."+
+      '<div class="own-actions"><button type="button" class="own-btn edit-btn">\u270E Edit</button><button type="button" class="own-btn danger del-btn">\uD83D\uDDD1 Delete</button></div>';
     d.querySelector(".edit-btn").addEventListener("click",function(){ openEditor(d,op,"held"); });
     d.querySelector(".del-btn").addEventListener("click",function(){ deleteOpinion(op,"held"); });
     heldBox.appendChild(d);
   });
   if(pgEl){ pgEl.style.display="none"; pgEl.innerHTML=""; }
-  if(allOpLoading){
-    emptyEl.style.display="none";
-    list.innerHTML='<div class="empty"><div>Loading opinions\u2026</div></div>';
-    return;
-  }
-  if(!allOpinions){
-    if(!allOpFailed){
-      /* First item opened: fetch the all-opinions feed now;
-         loadAllOpinions re-renders this section when it settles. */
-      loadAllOpinions();
-      emptyEl.style.display="none";
-      list.innerHTML='<div class="empty"><div>Loading opinions\u2026</div></div>';
-      return;
-    }
-    emptyEl.style.display="none";
-    list.innerHTML='<div class="empty"><div>Opinions could not be loaded just now \u2014 close this and try again.</div></div>';
-    return;
-  }
-  var rows=allOpinions.slice().sort(function(a,b){ return apiReviewToOpinion(b).ts-apiReviewToOpinion(a).ts; });
+  var rows=itemOpinions(currentItem.id).slice().sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
   var opTotalPages=Math.max(1,Math.ceil(rows.length/OP_PAGE_SIZE));
   if(opPage>opTotalPages) opPage=opTotalPages;
   if(opPage<1) opPage=1;
-  if(!rows.length){ emptyEl.style.display="block"; return; }
-  emptyEl.style.display="none";
-  rows.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(row){
-    var card=allOpCardEl(row);
-    /* The product TAG is itself clickable: tapping it opens that item,
-       exactly like tapping anywhere else on the card. */
-    var chip=card.querySelector(".op-item"), tagItem=itemByName(row.item);
-    if(chip && tagItem){
-      chip.style.cursor="pointer";
-      chip.addEventListener("click",function(e){ e.stopPropagation(); openItem(tagItem.id); });
+  if(!rows.length){
+    if(!remoteLoaded[currentItem.id]){
+      emptyEl.style.display="none";
+      list.innerHTML='<div class="empty"><div>Loading opinions\u2026</div></div>';
+    } else {
+      emptyEl.style.display="block";
     }
-    list.appendChild(card);
+    paintItemOpToggle();
+    return;
+  }
+  emptyEl.style.display="none";
+  rows.slice((opPage-1)*OP_PAGE_SIZE,opPage*OP_PAGE_SIZE).forEach(function(op){
+    list.appendChild(itemOpCardEl(op));
   });
   renderOpPagination(opTotalPages,rows.length);
+  paintItemOpToggle();
 }
 function renderOpPagination(totalPages,totalItems){
   var el=document.getElementById("opinion-pagination");
@@ -3057,7 +3094,7 @@ form.addEventListener("submit",function(e){
     if(!heldPosts[currentItem.id]) heldPosts[currentItem.id]=[];
     heldPosts[currentItem.id].push(op); lsSet(LS_HELD,heldPosts);
     showMsg("held","⏳ Held for review: your post seems to contain a phone number or email, so it has not been published. Please remove the contact details and post again.");
-    renderOpinions(); return;
+    setItemOpOpen(true); renderOpinions(); return;
   }
   var itemAtSubmit=currentItem;
   function finishLocalPost(){
@@ -3065,7 +3102,7 @@ form.addEventListener("submit",function(e){
     opinions[itemAtSubmit.id].push(op); lsSet(LS_OP,opinions);
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
-    if(currentItem && currentItem.id===itemAtSubmit.id){ opPage=1; renderDetailHead(itemAtSubmit); renderOpinions(); }
+    if(currentItem && currentItem.id===itemAtSubmit.id){ opPage=1; renderDetailHead(itemAtSubmit); setItemOpOpen(true); renderOpinions(); }
     showMsg("ok","✓ Thank you — your opinion is live below."); showNextBar();
   }
   function finishRemotePost(newId){
@@ -3087,7 +3124,7 @@ form.addEventListener("submit",function(e){
     }
     form.reset(); pickedStars=0;
     starPick.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
-    if(currentItem && currentItem.id===itemAtSubmit.id){ opPage=1; renderDetailHead(itemAtSubmit); renderOpinions(); }
+    if(currentItem && currentItem.id===itemAtSubmit.id){ opPage=1; renderDetailHead(itemAtSubmit); setItemOpOpen(true); renderOpinions(); }
     showMsg("ok","✓ Thank you — your opinion is live below for everyone."); showNextBar();
   }
   if(typeof fetch!=="function"){ finishLocalPost(); return; }
@@ -3280,7 +3317,11 @@ window.addEventListener('appinstalled',function(){bar.style.display='none';pill.
               });
               if(bestId){
                 openItem(bestId);
-                setTimeout(function(){ var ol=document.querySelector("#detail-view .opinions"); if(ol) ol.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"}); },450);
+                setTimeout(function(){
+                  var panel=document.getElementById("item-opinions"), tog=document.getElementById("item-op-toggle");
+                  if(panel && tog && panel.style.display==="none") tog.click();
+                  var ol=document.querySelector("#detail-view .opinions"); if(ol) ol.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+                },450);
                 return;
               }
             }
@@ -3613,9 +3654,22 @@ document.getElementById('wq-consent-no').addEventListener('click',function(){don
         });
       });
     }
-    /* ---- header "Write a review" -> opens the featured item's review form ---- */
+    /* ---- header "Write a review": with an item page open it goes
+       straight to THAT item's rating block; otherwise it opens the
+       featured item's review form ---- */
     var wb = document.getElementById('wq-write');
-    if(wb) wb.addEventListener('click', function(){ openIt('xiaomi-17t'); });
+    if(wb) wb.addEventListener('click', function(){
+      var dv = document.getElementById('detail-view');
+      if(dv && dv.classList.contains('show')){
+        var fc = document.getElementById('rate-card');
+        if(fc){
+          var y = fc.getBoundingClientRect().top + window.pageYOffset - 76;
+          window.scrollTo({top:y>0?y:0, behavior:'smooth'});
+          return;
+        }
+      }
+      openIt('xiaomi-17t');
+    });
   }, 80); });
 })();
 </script>
