@@ -190,7 +190,12 @@ h2::before{
       "@id": "https://mytechiemuse.github.io/worldqo/items/bhima-jewellers.html#item",
       "name": "Bhima Jewellers",
       "description": "A South Indian jewellery house — gold, diamonds, designs and service, rated by buyers.",
-      "url": "https://mytechiemuse.github.io/worldqo/items/bhima-jewellers.html"
+      "url": "https://mytechiemuse.github.io/worldqo/items/bhima-jewellers.html",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": 5,
+        "reviewCount": 1
+      }
     }
   ]
 }
@@ -232,7 +237,11 @@ ratings: every score on the board was posted by a real visitor, and new opinions
 .rev .op-item .op-go{color:#E4C46A;font-weight:800}
 .rev-empty{background:var(--surface2);border:1px dashed var(--border);border-radius:14px;padding:14px 16px;margin:12px 0}
 </style>
-<div id="wq-reviews" data-mode="bare"></div>
+<div id="wq-reviews" data-mode="full">
+<h2>Reviews of Bhima Jewellers</h2>
+<p class="small">Rated <strong>5 out of 5</strong> from 1 review posted on Worldqo Ratings.</p>
+<div class="rev-list"><div class="rev"><div><a class="op-item" href="../?item=bhima-jewellers">on <b>Bhima Jewellers</b> <span class="op-go" aria-hidden="true">›</span></a></div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> <span class="who">Arun</span> <span class="when">2026-12-30</span><p></p></div></div>
+</div>
 <script>
 (function(){
   var box=document.getElementById('wq-reviews'); if(!box||typeof fetch!=='function') return;
