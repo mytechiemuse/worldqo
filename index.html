@@ -747,12 +747,36 @@ footer{border-top:1px solid rgba(228,196,106,.20)}
   .logo-tag{font-size:.88rem}
 }
 </style>
+<style id="wq-kit-css">
+.wq-kit{display:flex;align-items:center;gap:8px}
+.wq-kit-btn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(228,196,106,.45);color:#E4C46A;border-radius:10px;font-size:1.05rem;line-height:1;cursor:pointer;padding:0 10px}
+.wq-kit-btn:active{transform:scale(.96)}
+.wq-menu-wrap{position:relative}
+.wq-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;background:#12141C;border:1px solid rgba(228,196,106,.35);border-radius:12px;padding:6px;z-index:999;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.wq-menu[hidden]{display:none!important}
+.wq-menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:#E8EAF2;text-decoration:none;font-size:.92rem;font-weight:600;border-radius:8px}
+.wq-menu a:hover,.wq-menu a:focus{background:rgba(228,196,106,.12);color:#E4C46A}
+</style>
 </head>
 <body>
 <div class="topbar">
   <div class="topbar-inner">
     <div id="today-date">—</div>
-    <div class="clock" id="live-clock">—</div>
+    <div class="wq-kit">
+      <div class="clock" id="live-clock">—</div>
+      <button class="wq-kit-btn" type="button" onclick="location.reload()" aria-label="Refresh page" title="Refresh">&#8635;</button>
+      <span class="wq-menu-wrap">
+        <button class="wq-kit-btn" type="button" id="wq-menu-btn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" title="Menu">&#9776;</button>
+        <nav class="wq-menu" id="wq-menu" hidden aria-label="Site menu">
+          <a href="./">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </span>
+    </div>
+    <script>(function(){var b=document.getElementById('wq-menu-btn'),m=document.getElementById('wq-menu');if(!b||!m)return;function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});m.addEventListener('click',close);})();</script>
   </div>
 </div>
 
@@ -3085,7 +3109,7 @@ function tickClock(){
   var h=now.getHours(), m=now.getMinutes(), s=now.getSeconds();
   var ap=h>=12?"PM":"AM"; h=h%12; if(h===0)h=12;
   function p(n){return (n<10?"0":"")+n;}
-  document.getElementById("live-clock").textContent = p(h)+":"+p(m)+":"+p(s)+" "+ap;
+  document.getElementById("live-clock").textContent = p(h)+":"+p(m)+" "+ap;
 }
 tickClock(); setInterval(tickClock,1000);
 document.getElementById("year").textContent=new Date().getFullYear();
@@ -4300,7 +4324,7 @@ document.getElementById('wq-consent-no').addEventListener('click',function(){don
     /* ---- (4) Featured item: Xiaomi 17T (the only item with a real review) ---- */
     var logoHtml = '<div class="monogram wq-f-logo">X</div>';
     try{ if(typeof LOGOS!=='undefined' && LOGOS['xiaomi-17t']){
-      logoHtml = '<div class="monogram logo wq-f-logo"><img src="'+LOGOS['xiaomi-17t']+'" alt="Xiaomi logo"></div>';
+      logoHtml = '<div class="monogram logo wq-f-logo"><img src="'+LOGOS['xiaomi-17t']+'" alt="Xiaomi logo" loading="lazy" decoding="async"></div>';
     }}catch(e){}
     var feat = document.createElement('section');
     feat.className = 'wq-featured'; feat.id = 'wq-featured'; feat.setAttribute('aria-label','Featured item');
